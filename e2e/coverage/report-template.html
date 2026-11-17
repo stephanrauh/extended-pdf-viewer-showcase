@@ -1,0 +1,387 @@
+<title>Viewer UI Coverage</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: an exploded assembly drawing. The toolbar sits on top; every panel it
+   opens hangs below on a leader line. Dots mark what the e2e tests touched. */
+:root {
+  --paper: #eef1f4;        /* drafting paper, slightly blue */
+  --sheet: #f8f9fb;        /* panels and the detail card */
+  --ink: #1d2733;          /* text */
+  --ink-soft: #5b6878;     /* captions */
+  --rule: #c7d0da;         /* hairlines */
+  --lead: #2f5d8a;         /* leader lines, ids, accent */
+  --good: #1f9d55;         /* thorough */
+  --shallow: #d63b2f;      /* shallow */
+  --untouched: #ffffff;    /* never touched */
+  --untouched-ring: #8a96a4;
+  --dim: 0.12;
+  --f-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #141a21; --sheet: #1c242d; --ink: #e3e8ee; --ink-soft: #9aa7b6; --rule: #334050;
+    --lead: #7fb0e0; --good: #3ccf7a; --shallow: #ff6a5c; --untouched: #ffffff; --untouched-ring: #6c7a8a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #141a21; --sheet: #1c242d; --ink: #e3e8ee; --ink-soft: #9aa7b6; --rule: #334050;
+  --lead: #7fb0e0; --good: #3ccf7a; --shallow: #ff6a5c; --untouched: #ffffff; --untouched-ring: #6c7a8a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink); font: 14px/1.5 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 40px;
+}
+header { display: grid; gap: 14px; max-width: 1400px; }
+h1 { font: 600 26px/1.15 var(--f-display); letter-spacing: 0.01em; margin: 0; text-wrap: balance; }
+.sub { color: var(--ink-soft); margin: 0; max-width: 70ch; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px 22px; font: 500 13px var(--f-display); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
+.stats b { font: 600 22px var(--f-display); color: var(--ink); letter-spacing: 0; margin-right: 6px; font-variant-numeric: tabular-nums; }
+.stats .s-good b { color: var(--good); } .stats .s-shallow b { color: var(--shallow); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.controls label { font: 500 12px var(--f-display); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); display: flex; gap: 6px; align-items: center; }
+select, button { font: 13px var(--f-body); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; padding: 4px 8px; }
+button { cursor: pointer; }
+button[aria-pressed="true"] { border-color: var(--lead); color: var(--lead); }
+:focus-visible { outline: 2px solid var(--lead); outline-offset: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-soft); align-items: center; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; vertical-align: -1px; margin-right: 4px; }
+.dot.good { background: var(--good); } .dot.shallow { background: var(--shallow); }
+.dot.none { background: var(--untouched); box-shadow: inset 0 0 0 1.5px var(--untouched-ring); }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; margin-top: 18px; align-items: start; }
+@media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+.stage { overflow: auto; border: 1px solid var(--rule); background: var(--paper); border-radius: 4px; position: relative;
+  background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 40px 40px; background-position: -1px -1px; }
+.stage-inner { position: relative; transform-origin: 0 0; }
+#drawing { position: absolute; left: 0; top: 0; }
+.panel { position: absolute; }
+.panel h2 { position: absolute; left: 0; top: -22px; margin: 0; font: 600 12px var(--f-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--lead); white-space: nowrap; }
+.panel img { display: block; border: 1px solid var(--rule); box-shadow: 0 1px 0 var(--rule); background: #fff; }
+.el { position: absolute; border-radius: 3px; cursor: pointer; }
+.el.untouched { outline: 1.5px dashed var(--untouched-ring); outline-offset: 0; }
+.el.good { outline: 2px solid var(--good); background: color-mix(in srgb, var(--good) 14%, transparent); }
+.el.shallow { outline: 2px solid var(--shallow); background: color-mix(in srgb, var(--shallow) 14%, transparent); }
+.el.selected { outline: 3px solid var(--lead); }
+.d { position: absolute; width: 6px; height: 6px; border-radius: 50%; cursor: pointer; }
+.d.good { background: var(--good); } .d.shallow { background: var(--shallow); }
+.d.none { background: var(--untouched); box-shadow: 0 0 0 1px var(--untouched-ring); }
+.d.faded { opacity: var(--dim); }
+.more { position: absolute; font: 500 9px var(--f-mono); color: var(--ink-soft); white-space: nowrap; }
+.zones { position: absolute; display: grid; gap: 4px; }
+.zone { display: grid; grid-template-columns: 210px auto; align-items: center; gap: 8px; font: 12px var(--f-body); cursor: pointer; padding: 2px 6px; border-radius: 3px; background: var(--sheet); border: 1px solid var(--rule); }
+.zone .zd { position: relative; height: 14px; }
+.card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; padding: 14px 16px; position: sticky; top: env(safe-area-inset-top, 0px); max-height: calc(100vh - 24px); overflow: auto; min-width: 0; }
+.card h3 { margin: 0 0 2px; font: 600 16px var(--f-display); }
+.card .id { font: 12px var(--f-mono); color: var(--lead); word-break: break-all; }
+.card ul { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+.card li { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 6px; font-size: 13px; }
+.card li .meta { font: 11px var(--f-mono); color: var(--ink-soft); }
+.card .empty { color: var(--ink-soft); }
+#tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--paper); font-size: 12px; padding: 5px 8px; border-radius: 3px; max-width: 360px; z-index: 10; }
+details { margin-top: 22px; max-width: 1400px; }
+summary { font: 600 14px var(--f-display); text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+td, th { text-align: left; padding: 4px 12px 4px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td.k { font: 12px var(--f-mono); color: var(--lead); }
+.inline-dots { display: flex; flex-wrap: wrap; gap: 2px; max-width: 420px; }
+.inline-dots .dot { width: 7px; height: 7px; margin: 0; }
+@media (prefers-reduced-motion: no-preference) { .d { transition: opacity .15s; } }
+</style>
+
+<header>
+  <h1>Viewer UI Coverage</h1>
+  <p class="sub" id="sub"></p>
+  <div class="stats" id="stats"></div>
+  <div class="legend">
+    <span><i class="dot good"></i>thorough: the test asserted something right after touching it</span>
+    <span><i class="dot shallow"></i>shallow: touched, then moved on unchecked</span>
+    <span><i class="dot none"></i>never touched</span>
+    <span>One dot per test.</span>
+  </div>
+  <div class="controls">
+    <label for="spec">Spec <select id="spec"><option value="">all specs</option></select></label>
+    <label for="depth">Show <select id="depth"><option value="all">all dots</option><option value="good">thorough only</option><option value="shallow">shallow only</option></select></label>
+    <span><button id="fit" type="button" aria-pressed="true">Fit width</button> <button id="actual" type="button" aria-pressed="false">100 %</button></span>
+  </div>
+</header>
+
+<div class="layout">
+  <div class="stage" id="stage"><div class="stage-inner" id="inner"><svg id="drawing" aria-hidden="true"></svg></div></div>
+  <aside class="card" id="card"><p class="empty">Click a button, a menu entry or a dot to see which tests touch it.</p></aside>
+</div>
+
+<details id="unplaced"><summary>Touched elements not in the drawing</summary><div class="table-wrap"><table id="unplacedTable"></table></div></details>
+<details id="untouchedList"><summary>Never touched</summary><div class="table-wrap"><table id="untouchedTable"></table></div></details>
+<div id="tip" hidden></div>
+
+<script>
+const ANATOMY = /*__ANATOMY__*/null;
+const COVERAGE = /*__COVERAGE__*/null;
+const IMAGES = /*__IMAGES__*/null;
+
+const SCALE = { document: 0.45 };
+const PITCH = 7, DOT = 6, GAP_X = 56, GAP_Y = 70, TITLE = 26, ZONE_ROW = 24;
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const depthOf = (h) => (h.checks > 0 ? 'good' : 'shallow');
+let selectedKey = null;
+
+// Clip every element box to its screenshot (#viewer, say, is as tall as the whole document).
+for (const p of ANATOMY.panels) {
+  p.elements = p.elements.flatMap((e) => {
+    const x = Math.max(0, e.x), y = Math.max(0, e.y);
+    const w = Math.min(p.w, e.x + e.w) - x, h = Math.min(p.h, e.y + e.h) - y;
+    return w > 1 && h > 1 ? [{ ...e, x, y, w, h }] : [];
+  });
+}
+// Panels hang below the toolbar in the order of the buttons that open them, so leader lines cross less.
+const toolbarPanel = ANATOMY.panels.find((p) => p.id === 'toolbar');
+const anchorX = (p, seen = new Set()) => {
+  if (p.id === 'toolbar') return -1;
+  if (p.id === 'document') return 30;
+  const t = toolbarPanel?.elements.find((e) => e.key === p.trigger);
+  if (t) return t.x;
+  const parent = ANATOMY.panels.find((q) => q !== p && q.elements.some((e) => e.key === p.trigger));
+  if (parent && !seen.has(parent.id)) { seen.add(p.id); return anchorX(parent, seen) + 0.5; }
+  return p.id === 'secondary' ? 9999 : 5000;
+};
+const panels = ANATOMY.panels.slice().sort((a, b) => anchorX(a) - anchorX(b));
+const placedKeys = new Set(panels.flatMap((p) => p.elements.map((e) => e.key)));
+
+function hitsFor(key) {
+  const spec = $('spec').value, depth = $('depth').value;
+  return (COVERAGE.elements[key] ?? [])
+    .filter((h) => !spec || h.file === spec)
+    .filter((h) => depth === 'all' || depthOf(h) === depth)
+    .sort((a, b) => (depthOf(a) === depthOf(b) ? a.file.localeCompare(b.file, undefined, { numeric: true }) : depthOf(a) === 'good' ? -1 : 1));
+}
+function stateOf(hits) {
+  if (!hits.length) return 'untouched';
+  return hits.some((h) => h.checks > 0) ? 'good' : 'shallow';
+}
+
+/** How a panel's element carries its dots: inside a wide row, inside a big box's corner, or in a grid below. */
+function dotMode(p, e, s) {
+  if (e.zone && (p.id === 'document')) return 'zone';
+  if (e.w * s * e.h * s > 25000) return 'corner';
+  if (e.w >= 3 * e.h && e.w * s > 60) return 'row';
+  return 'below';
+}
+function belowRows(p) { return p.id === 'toolbar' ? 9 : 2; }
+
+function layout() {
+  // Panel sizes, including the room the dots need below the image.
+  const boxes = panels.map((p) => {
+    const s = SCALE[p.id] ?? 1;
+    let extra = 0;
+    for (const e of p.elements) {
+      if (dotMode(p, e, s) === 'below') extra = Math.max(extra, e.y * s + e.h * s + 4 + belowRows(p) * PITCH + 12 - p.h * s);
+    }
+    const zones = p.elements.filter((e) => dotMode(p, e, s) === 'zone');
+    const zoneH = zones.length ? zones.length * ZONE_ROW + 10 : 0;
+    return { p, s, w: Math.max(p.w * s, zones.length ? 420 : 0), h: p.h * s + Math.max(extra, 0) + zoneH, zoneTop: p.h * s + Math.max(extra, 0) + 8, zones };
+  });
+  const width = Math.max(1600, ...boxes.map((b) => b.w)) + 40;
+  let x = 20, y = TITLE + 10, rowH = 0;
+  for (const b of boxes) {
+    if (b.p.id === 'toolbar') { b.x = 20; b.y = y; y += b.h + GAP_Y + 40; continue; }
+    if (x + b.w > width && x > 20) { x = 20; y += rowH + GAP_Y; rowH = 0; }
+    b.x = x; b.y = y; x += b.w + GAP_X; rowH = Math.max(rowH, b.h);
+  }
+  return { boxes, width, height: y + rowH + 30 };
+}
+
+function render() {
+  const inner = $('inner');
+  inner.querySelectorAll('.panel').forEach((n) => n.remove());
+  const svg = $('drawing');
+  const { boxes, width, height } = layout();
+  inner.style.width = width + 'px';
+  inner.style.height = height + 'px';
+  svg.setAttribute('width', width); svg.setAttribute('height', height);
+  svg.innerHTML = '';
+  const where = new Map();
+  let total = 0, untouched = 0, good = 0, shallow = 0;
+  const untouchedRows = [];
+
+  for (const b of boxes) {
+    const { p, s } = b;
+    const div = document.createElement('div');
+    div.className = 'panel';
+    div.style.left = b.x + 'px'; div.style.top = b.y + 'px';
+    div.innerHTML = `<h2>${esc(p.title)}</h2><img alt="${esc(p.title)}" src="${IMAGES[p.img]}" width="${Math.round(p.w * s)}" height="${Math.round(p.h * s)}">`;
+    const zoneBox = document.createElement('div');
+    zoneBox.className = 'zones';
+    zoneBox.style.left = '0px'; zoneBox.style.top = b.zoneTop + 'px';
+    for (const e of p.elements) {
+      const hits = hitsFor(e.key);
+      if (!e.interactive && !(COVERAGE.elements[e.key] ?? []).length) continue;
+      const state = stateOf(hits);
+      if (e.interactive) {
+        total++;
+        if (state === 'untouched') { untouched++; untouchedRows.push([p.title, e]); } else if (state === 'good') good++; else shallow++;
+      }
+      where.set(e.key, { x: b.x + (e.x + e.w / 2) * s, y: b.y + (e.y + e.h) * s });
+      const mode = dotMode(p, e, s);
+      if (mode === 'zone') {
+        const row = document.createElement('div');
+        row.className = 'zone';
+        row.dataset.key = e.key;
+        row.innerHTML = `<span>${esc(e.label)}</span><span class="zd"></span>`;
+        drawDots(row.querySelector('.zd'), hits, 0, 4, 'row-ltr', 300, 14);
+        zoneBox.appendChild(row);
+        continue;
+      }
+      const el = document.createElement('div');
+      el.className = 'el ' + (e.interactive || hits.length ? state : '');
+      if (selectedKey === e.key) el.classList.add('selected');
+      el.dataset.key = e.key;
+      el.style.left = e.x * s + 'px'; el.style.top = e.y * s + 'px';
+      el.style.width = e.w * s + 'px'; el.style.height = e.h * s + 'px';
+      el.title = '';
+      div.appendChild(el);
+      const ex = e.x * s, ey = e.y * s, ew = e.w * s, eh = e.h * s;
+      if (mode === 'below') drawDots(div, hits, ex + 1, ey + eh + 4, 'below', ew, belowRows(p) * PITCH, e);
+      else if (mode === 'row') drawDots(div, hits, ex + ew - 4, ey + (eh - Math.min(eh - 4, 4 * PITCH)) / 2, 'row-rtl', ew * 0.45, Math.min(eh - 4, 4 * PITCH), e);
+      else drawDots(div, hits, ex + 6, ey + 6, 'row-ltr', Math.min(ew - 12, 160), Math.min(eh - 12, 6 * PITCH), e);
+    }
+    if (b.zones.length) div.appendChild(zoneBox);
+    $('inner').appendChild(div);
+  }
+
+  // Leader lines from the button that opens a panel to the panel's title.
+  const ns = 'http://www.w3.org/2000/svg';
+  for (const b of boxes) {
+    const from = b.p.trigger && where.get(b.p.trigger);
+    if (!from || b.p.elements.some((e) => e.key === b.p.trigger)) continue;
+    const tx = b.x - 6, ty = b.y - TITLE / 2 - 4;
+    const path = document.createElementNS(ns, 'path');
+    const my = from.y + Math.max(30, (ty - from.y) / 2);
+    path.setAttribute('d', `M${from.x},${from.y + 2} C${from.x},${my} ${tx - 40},${ty} ${tx},${ty}`);
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', 'var(--lead)');
+    path.setAttribute('stroke-width', '1.2');
+    path.setAttribute('stroke-dasharray', '5 4');
+    path.setAttribute('opacity', '0.75');
+    svg.appendChild(path);
+    const c = document.createElementNS(ns, 'circle');
+    c.setAttribute('cx', tx); c.setAttribute('cy', ty); c.setAttribute('r', '3'); c.setAttribute('fill', 'var(--lead)');
+    svg.appendChild(c);
+  }
+
+  const spec = $('spec').value;
+  $('stats').innerHTML =
+    `<span><b>${total}</b>controls pictured</span>` +
+    `<span class="s-good"><b>${good}</b>thorough</span>` +
+    `<span class="s-shallow"><b>${shallow}</b>shallow only</span>` +
+    `<span><b>${untouched}</b>never touched</span>` +
+    `<span><b>${Math.round(((good + shallow) / Math.max(total, 1)) * 100)}%</b>touched${spec ? ' by ' + esc(spec) : ''}</span>`;
+  renderTables(untouchedRows);
+  fit();
+}
+
+/** Lays dots out so they never overlap: a grid of PITCH cells, filled row by row; the rest becomes "+n". */
+function drawDots(host, hits, x0, y0, mode, maxW, maxH, e) {
+  const cols = Math.max(1, Math.floor((maxW + PITCH - DOT) / PITCH));
+  const rows = Math.max(1, Math.floor((maxH + PITCH - DOT) / PITCH));
+  const cap = cols * rows;
+  const list = hits.length ? hits : e && e.interactive ? [null] : [];
+  const shown = list.length > cap ? list.slice(0, cap - 1) : list;
+  shown.forEach((h, i) => {
+    const c = i % cols, r = Math.floor(i / cols);
+    const d = document.createElement('span');
+    d.className = 'd ' + (h ? depthOf(h) : 'none');
+    d.style.left = (mode === 'row-rtl' ? x0 - DOT - c * PITCH : x0 + c * PITCH) + 'px';
+    d.style.top = y0 + r * PITCH + 'px';
+    if (h) d.dataset.tip = `${h.file}:${h.line} — ${h.test} (${h.checks ? h.checks + ' assertion' + (h.checks > 1 ? 's' : '') + ' right after' : 'no assertion right after'})`;
+    else d.dataset.tip = 'Never touched by any test';
+    if (e) d.dataset.key = e.key;
+    host.appendChild(d);
+  });
+  if (list.length > cap) {
+    const i = cap - 1, c = i % cols, r = Math.floor(i / cols);
+    const m = document.createElement('span');
+    m.className = 'more';
+    m.textContent = '+' + (list.length - cap + 1);
+    m.style.left = (mode === 'row-rtl' ? x0 - DOT - c * PITCH - 8 : x0 + c * PITCH) + 'px';
+    m.style.top = y0 + r * PITCH - 2 + 'px';
+    if (e) m.dataset.key = e.key;
+    host.appendChild(m);
+  }
+}
+
+function labelOf(key) {
+  for (const p of panels) { const e = p.elements.find((x) => x.key === key); if (e) return { label: e.label, panel: p.title }; }
+  return { label: '', panel: 'not in the drawing' };
+}
+
+function showCard(key) {
+  selectedKey = key;
+  document.querySelectorAll('.el.selected').forEach((n) => n.classList.remove('selected'));
+  document.querySelectorAll(`.el[data-key="${CSS.escape(key)}"]`).forEach((n) => n.classList.add('selected'));
+  const { label, panel } = labelOf(key);
+  const hits = hitsFor(key);
+  const all = COVERAGE.elements[key] ?? [];
+  $('card').innerHTML =
+    `<h3>${esc(label || key)}</h3><div class="id">#${esc(key)}</div><div class="meta" style="color:var(--ink-soft);font-size:12px">${esc(panel)}</div>` +
+    (hits.length
+      ? `<ul>${hits.map((h) => `<li><i class="dot ${depthOf(h)}"></i><span>${esc(h.test)}<br><span class="meta">${esc(h.file)}:${h.line} · ${h.checks ? h.checks + ' assertion' + (h.checks > 1 ? 's' : '') + ' right after' : 'no assertion right after'} · touched ${h.count}×${h.synthetic ? ' · synthetic event' : ''}</span></span></li>`).join('')}</ul>`
+      : `<p class="empty">${all.length ? 'No test matches the current filter (' + all.length + ' in total).' : 'No test touches this element.'}</p>`);
+}
+
+function renderTables(untouchedRows) {
+  const un = Object.keys(COVERAGE.elements).filter((k) => !placedKeys.has(k)).map((k) => [k, hitsFor(k)]).filter(([, h]) => h.length).sort((a, b) => b[1].length - a[1].length);
+  $('unplaced').querySelector('summary').textContent = `Touched elements not in the drawing (${un.length})`;
+  $('unplacedTable').innerHTML = '<tr><th>Element</th><th>Tests</th></tr>' + un.map(([k, h]) =>
+    `<tr><td class="k">${esc(k)}</td><td><div class="inline-dots">${h.map((x) => `<i class="dot ${depthOf(x)}" title="${esc(x.file + ':' + x.line + ' — ' + x.test)}"></i>`).join('')}</div></td></tr>`).join('');
+  $('untouchedList').querySelector('summary').textContent = `Never touched (${untouchedRows.length})`;
+  $('untouchedTable').innerHTML = '<tr><th>Panel</th><th>Element</th><th>Label</th></tr>' + untouchedRows.map(([p, e]) =>
+    `<tr><td>${esc(p)}</td><td class="k">${esc(e.key)}</td><td>${esc(e.label)}</td></tr>`).join('');
+}
+
+let mode = 'fit';
+function fit() {
+  const inner = $('inner'), stage = $('stage');
+  const w = parseFloat(inner.style.width), h = parseFloat(inner.style.height);
+  const k = mode === 'fit' ? Math.min(1, (stage.clientWidth - 2) / w) : 1;
+  inner.style.transform = `scale(${k})`;
+  stage.style.height = Math.min(h * k + 2, window.innerHeight * 0.85) + 'px';
+  if (mode === 'fit') stage.style.height = h * k + 2 + 'px';
+  $('fit').setAttribute('aria-pressed', mode === 'fit');
+  $('actual').setAttribute('aria-pressed', mode !== 'fit');
+}
+
+// Init
+const specs = [...new Set(COVERAGE.tests.map((t) => t.file))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+for (const f of specs) { const o = document.createElement('option'); o.value = f; o.textContent = f.replace(/\.spec\.ts$/, ''); $('spec').appendChild(o); }
+const noUi = COVERAGE.tests.filter((t) => t.touched === 0).length;
+$('sub').textContent = `${COVERAGE.tests.length} tests from ${specs.length} spec files, recorded ${new Date(COVERAGE.generated).toLocaleString()}. ` +
+  `${noUi} of them never touch a viewer control (they check rendering or call the API). Every button is forced visible here, although the responsive toolbar hides most of them at any one width.`;
+$('spec').addEventListener('change', () => { render(); if (selectedKey) showCard(selectedKey); });
+$('depth').addEventListener('change', () => { render(); if (selectedKey) showCard(selectedKey); });
+$('fit').addEventListener('click', () => { mode = 'fit'; fit(); });
+$('actual').addEventListener('click', () => { mode = 'actual'; fit(); });
+window.addEventListener('resize', fit);
+$('inner').addEventListener('click', (ev) => { const k = ev.target.closest('[data-key]')?.dataset.key; if (k) showCard(k); });
+const tip = $('tip');
+document.addEventListener('mousemove', (ev) => {
+  const t = ev.target.closest?.('[data-tip], .el, .zone');
+  if (!t) { tip.hidden = true; return; }
+  tip.textContent = t.dataset.tip ?? ((labelOf(t.dataset.key).label || t.dataset.key) + ' · #' + t.dataset.key);
+  tip.hidden = false;
+  tip.style.left = Math.min(ev.clientX + 12, window.innerWidth - 370) + 'px';
+  tip.style.top = ev.clientY + 14 + 'px';
+});
+render();
+</script>

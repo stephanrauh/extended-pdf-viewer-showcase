@@ -2,6 +2,7 @@ import { test as base, expect, type ConsoleMessage } from '@playwright/test';
 import { execSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import * as path from 'node:path';
+import { recordUiCoverage, UI_COVERAGE_ENABLED } from './coverage/ui-coverage-recorder';
 
 /**
  * Pick the pdf.js build the whole e2e suite runs against, based on the branch
@@ -48,6 +49,7 @@ type Fixtures = {
   pageErrors: Error[];
   failedRequests: string[];
   seedStorage: void;
+  uiCoverage: void;
 };
 
 type Options = {
@@ -120,6 +122,16 @@ export const test = base.extend<Fixtures & Options>({
         });
       }
       await use(undefined);
+    },
+    { auto: true },
+  ],
+
+  // Opt-in (E2E_UI_COVERAGE=1): logs which viewer elements the test touches,
+  // for the UI coverage map (e2e/coverage/README.md).
+  uiCoverage: [
+    async ({ page }, use, testInfo) => {
+      if (!UI_COVERAGE_ENABLED) return use(undefined);
+      await recordUiCoverage(page, testInfo, () => use(undefined));
     },
     { auto: true },
   ],

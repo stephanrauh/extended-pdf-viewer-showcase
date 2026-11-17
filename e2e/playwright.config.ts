@@ -66,6 +66,8 @@ export default defineConfig({
   reporter: [
     ['list'],
     ['html', { outputFolder: './.playwright-report', open: 'never' }],
+    // UI coverage map, opt-in (e2e/coverage/README.md).
+    ...(process.env.E2E_UI_COVERAGE ? [['./coverage/ui-coverage-reporter.ts'] as ['./coverage/ui-coverage-reporter.ts']] : []),
   ],
 
   timeout: 60_000,
