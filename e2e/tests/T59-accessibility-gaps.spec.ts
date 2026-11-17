@@ -4,7 +4,7 @@ import { PdfViewerPage } from '../poms/pdf-viewer.page';
 
 /**
  * T59 — the accessibility topics T54 and T56 don't cover (React-migration.md, Step 1):
- * live announcements, dialog semantics, visible keyboard focus, Windows high-contrast
+ * live announcements (find results, opt-in page changes), dialog semantics, visible keyboard focus, Windows high-contrast
  * mode, reduced motion, reflow at 320 px, the structure tree of tagged PDFs and the
  * contrast of the toolbar's text fields.
  *
@@ -63,6 +63,94 @@ test.describe('live announcements', () => {
       return n;
     });
     expect(liveAncestors).toBe(1);
+  });
+});
+
+test.describe('page change announcements (pdfDefaultOptions.announcePageChanges)', () => {
+  const ON = '&opt.announcePageChanges=true';
+
+  /**
+   * The text of the polite live regions screen readers read out (FocusManagementService), without
+   * the invisible bidi isolation marks (U+2068, U+2069) Fluent puts around the numbers.
+   */
+  const spoken = async (page: Page) =>
+    (await page.locator('.sr-only[aria-live="polite"]').allTextContents()).join(' | ').replace(/[⁨⁩]/g, '');
+
+  /** the announcement settles after 400 ms; give it ample time before asserting silence */
+  const quietPeriod = (page: Page) => page.waitForTimeout(1500);
+
+  async function focusViewer(page: Page): Promise<void> {
+    await page.locator('#viewerContainer').click({ position: { x: 5, y: 5 } });
+  }
+
+  test('off by default: navigating with the keyboard announces nothing', async ({ page }) => {
+    await open(page);
+    await focusViewer(page);
+    await page.keyboard.press('n');
+    await expect(page.locator('#pageNumber')).toHaveValue('2');
+    await quietPeriod(page);
+    expect(await spoken(page)).not.toMatch(/Page/);
+  });
+
+  test('a page key announces the new page', async ({ page }) => {
+    await open(page, ON);
+    await focusViewer(page);
+    await page.keyboard.press('n');
+    await expect.poll(() => spoken(page)).toMatch(/Page 2 of \d+/);
+  });
+
+  test('holding the key announces only the final page', async ({ page }) => {
+    await open(page, ON);
+    await focusViewer(page);
+    for (let i = 0; i < 4; i++) {
+      await page.keyboard.press('n');
+      await page.waitForTimeout(80);
+    }
+    await expect(page.locator('#pageNumber')).toHaveValue('5');
+    await expect.poll(() => spoken(page)).toMatch(/Page 5 of \d+/);
+    expect(await spoken(page)).not.toMatch(/Page [234] of/);
+  });
+
+  test('the announcement speaks the viewer language', async ({ page }) => {
+    // not French: the showcase replaces the French translation with its own (src/assets/i18n/fr)
+    await open(page, `${ON}&language=de`);
+    await page.locator('#primaryNext').click();
+    await expect.poll(() => spoken(page)).toMatch(/Seite 2 von \d+/);
+  });
+
+  test('the next-page button announces the new page', async ({ page }) => {
+    await open(page, ON);
+    await page.locator('#primaryNext').click();
+    await expect.poll(() => spoken(page)).toMatch(/Page 2 of \d+/);
+  });
+
+  test('[page] set by the application announces the new page', async ({ page }) => {
+    await open(page, ON);
+    await page.evaluate(() => (window as any).__setInput('page', 4));
+    await expect(page.locator('#pageNumber')).toHaveValue('4');
+    await expect.poll(() => spoken(page)).toMatch(/Page 4 of \d+/);
+  });
+
+  test('scrolling stays silent', async ({ page }) => {
+    await open(page, ON);
+    const container = page.locator('#viewerContainer');
+    await container.hover();
+    for (let i = 0; i < 6; i++) {
+      await page.mouse.wheel(0, 600);
+      await page.waitForTimeout(50);
+    }
+    await expect(page.locator('#pageNumber')).not.toHaveValue('1');
+    await quietPeriod(page);
+    expect(await spoken(page)).not.toMatch(/Page/);
+  });
+
+  test('typing into the page number field stays silent (the user knows the number)', async ({ page }) => {
+    await open(page, ON);
+    await page.locator('#pageNumber').fill('3');
+    await page.locator('#pageNumber').press('Enter');
+    await expect.poll(() => page.evaluate(() => (window as any).__ngxApp.page)).toBe(3);
+    await quietPeriod(page);
+    expect(await spoken(page)).not.toMatch(/Page/);
   });
 });
 
