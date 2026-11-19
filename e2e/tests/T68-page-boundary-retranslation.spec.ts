@@ -69,6 +69,9 @@ test('#3316 scrolling across a page boundary does not re-translate the viewer UI
       { intervals: [100], timeout: 15_000 },
     )
     .toBeGreaterThanOrEqual(2);
+  // the menu copies still follow the state of the buttons (while scrolling, zone.js re-renders
+  // anyway; the editor test of T39 is the one that catches a stale menu)
+  await expect(page.locator('#secondaryPreviousPage')).toBeEnabled();
   // ... and back to page 1, which disables them again
   await expect
     .poll(
@@ -79,6 +82,7 @@ test('#3316 scrolling across a page boundary does not re-translate the viewer UI
       { intervals: [100], timeout: 15_000 },
     )
     .toBe(1);
+  await expect(page.locator('#secondaryPreviousPage')).toBeDisabled();
   // the re-translation ran in a setTimeout after the page change
   await page.waitForTimeout(500);
 

@@ -122,6 +122,18 @@ async function press(page: Page, via: Via, button: Button): Promise<void> {
   }
 }
 
+/** Both copies of a button must agree on whether it's disabled. */
+async function expectDisabled(page: Page, button: Button, disabled: boolean): Promise<void> {
+  const { toolbar, menu } = copies(page, button);
+  for (const [where, copy] of [['toolbar', toolbar], ['menu', menu]] as const) {
+    if (disabled) {
+      await expect(copy, `${where} copy of ${button.toolbar} is disabled`).toBeDisabled();
+    } else {
+      await expect(copy, `${where} copy of ${button.toolbar} is enabled`).toBeEnabled();
+    }
+  }
+}
+
 /** Both copies of a mode button must agree on whether the mode is on. */
 async function expectToggled(page: Page, button: Button, on: boolean): Promise<void> {
   const { toolbar, menu } = copies(page, button);
@@ -191,6 +203,11 @@ for (const via of VIAS) {
         await viewer.expectViewportOnPage(expected);
         await viewer.waitForPageRender(expected);
         await viewer.assertCanvasHasContent(expected);
+        // the buttons that lead nowhere are disabled, in the toolbar and in the menu
+        await expectDisabled(page, B.first, expected === 1);
+        await expectDisabled(page, B.previous, expected === 1);
+        await expectDisabled(page, B.next, expected === total);
+        await expectDisabled(page, B.last, expected === total);
       }
     });
 
