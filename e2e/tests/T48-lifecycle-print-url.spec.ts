@@ -278,9 +278,22 @@ test.describe('T48 — book mode and [readingDirection]', () => {
             .filter((p) => getComputedStyle(p).display !== 'none')
             .map((p) => p.getBoundingClientRect())
             .filter((r) => r.width > 0);
-          return { left: Math.min(...rects.map((r) => r.left)), right: Math.max(...rects.map((r) => r.right)), bottom: Math.min(...rects.map((r) => r.bottom)) };
+          const viewerContainer = document.querySelector('#viewerContainer')!;
+          const container = viewerContainer.getBoundingClientRect();
+          return {
+            overflow: viewerContainer.scrollHeight - viewerContainer.clientHeight,
+            left: Math.min(...rects.map((r) => r.left)),
+            right: Math.max(...rects.map((r) => r.right)),
+            bottom: Math.min(...rects.map((r) => r.bottom)),
+            lowestEdge: Math.max(...rects.map((r) => r.bottom)),
+            containerBottom: container.bottom,
+          };
         });
         expect(book.bottom, 'the whole book is visible').toBeLessThanOrEqual(page.viewportSize()!.height);
+        // #3316 "page-fit" leaves room for the page border: a book taller than the viewer gets a
+        // scrollbar, and the pages ended up shifted by its width, so the click missed the page
+        expect(book.lowestEdge, 'the book fits into the viewer').toBeLessThanOrEqual(book.containerBottom + 0.5);
+        expect(book.overflow, 'the viewer has nothing to scroll vertically').toBeLessThanOrEqual(0);
         await page.mouse.click(side === 'left' ? book.left + 15 : book.right - 15, book.bottom - 15);
       };
       const forwardSide = direction === 'ltr' ? 'right' : 'left';
