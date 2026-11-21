@@ -423,6 +423,18 @@ test.describe('T55 — the sidebar', () => {
     await viewer.goto(`/e2e/viewer?src=${BOOK}&sidebarVisible=true${query}`);
     await viewer.waitForFirstPageRender();
     await expect.poll(() => viewer.isSidebarOpen()).toBe(true);
+    // The sidebar slides in for 200 ms after it opens. A drag that starts while it moves misses the
+    // resizer (it's only 6 px wide), so wait until the sidebar stands still.
+    const resizer = page.locator('#viewsManagerResizer');
+    let previous = Number.NaN;
+    await expect
+      .poll(async () => {
+        const x = (await resizer.boundingBox())?.x ?? Number.NaN;
+        const settled = x === previous;
+        previous = x;
+        return settled;
+      }, { intervals: [100] })
+      .toBe(true);
     return viewer;
   }
 
