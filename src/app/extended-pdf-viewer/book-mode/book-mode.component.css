@@ -1,0 +1,10 @@
+
+/* The book's size follows the available height: give the description less of it than the other demos (45vh). */
+.book-mode-intro,
+.book-mode-intro > div {
+  max-height: 28vh;
+}
+
+.book-mode-intro code {
+  font-size: inherit;
+}
