@@ -1,4 +1,4 @@
 export const versions = {
-  angular: '22.2.6',
-  extendedPdfViewer: '32.1.0',
+  angular: '22.3.0',
+  extendedPdfViewer: '32.1.1',
 } 
