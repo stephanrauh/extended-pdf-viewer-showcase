@@ -12,6 +12,8 @@ import { test, expect } from '../fixtures';
  *   link service of the destroyed viewer whose module it reused, and the hooks were never removed again.
  * - stephanrauh/ngx-extended-pdf-viewer#2329 (all versions): pdf.js aborts its global AbortController only in
  *   testingClose(), so the listeners registered with its signal (e.g. the PDFViewer's) were never removed.
+ * - #3320, too: the editor classes outlive the viewer, and their static `eventBus` and `AnnotationEditor._l10n`
+ *   kept the first viewer (its l10n holds the viewer's DOM).
  *
  * The test shows and destroys the viewer CYCLES times, then counts the `<ngx-extended-pdf-viewer>` elements left in
  * the JS heap after garbage collections (DevTools protocol, so Chromium only).
@@ -20,13 +22,14 @@ import { test, expect } from '../fixtures';
  * - pdf.js keeps a closed viewer for 30 s: its rendering queue cleans up after an idle timeout (CLEANUP_TIMEOUT in
  *   web/pdf_rendering_queue.js), and the pending timer keeps the viewer reachable until it has fired. So the test
  *   polls for up to RELEASE_TIMEOUT.
- * - A fixed cost stays: one or two destroyed viewers, independent of the number of cycles (31.0.1 shows the same;
- *   one of them is the first viewer, kept by the static AnnotationEditor._l10n). FIXED_COST allows for them.
- * With either leak, every destroyed viewer stays: CYCLES + 1 elements.
+ * - In development mode, Angular's injector profiler (setupFrameworkInjectorProfiler) records the context of the
+ *   first injection of every token - and with it the first viewer, forever. A production build doesn't keep it.
+ *   FIXED_COST allows for it.
+ * With the #3320 or #2329 leak, every destroyed viewer stays: CYCLES + 1 elements.
  */
 
 const CYCLES = 8;
-const FIXED_COST = 2;
+const FIXED_COST = 1;
 const RELEASE_TIMEOUT = 45_000;
 
 type Lifecycle = { show(): void; destroy(): void; loads(): number };
