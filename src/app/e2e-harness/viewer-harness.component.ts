@@ -243,3 +243,35 @@ export class TwoViewersHarnessComponent implements AfterViewInit {
     ];
   }
 }
+
+/**
+ * One viewer that the test shows and destroys again, for the memory-leak test (T71).
+ *
+ *   /e2e/lifecycle?src=/assets/pdfs/x.pdf
+ *
+ * `window.__lifecycle` holds `{ show(), destroy(), loads() }`: `show()` and `destroy()` add or remove the viewer
+ * (an `@if`, the way an application shows a viewer in a dialog or a tab), `loads()` counts the `pdfLoaded` events.
+ */
+@Component({
+  selector: 'app-viewer-lifecycle-harness',
+  standalone: true,
+  imports: [NgxExtendedPdfViewerModule],
+  template: `
+    @if (visible()) {
+      <ngx-extended-pdf-viewer [src]="src" [textLayer]="true" height="85vh" (pdfLoaded)="loads.update((n) => n + 1)" />
+    }
+  `,
+})
+export class ViewerLifecycleHarnessComponent {
+  public readonly src = inject(ActivatedRoute).snapshot.queryParamMap.get('src') ?? '/assets/pdfs/OoPdfFormExample.pdf';
+  public readonly visible = signal(true);
+  public readonly loads = signal(0);
+
+  constructor() {
+    (window as unknown as Record<string, unknown>)['__lifecycle'] = {
+      show: () => this.visible.set(true),
+      destroy: () => this.visible.set(false),
+      loads: () => this.loads(),
+    };
+  }
+}
