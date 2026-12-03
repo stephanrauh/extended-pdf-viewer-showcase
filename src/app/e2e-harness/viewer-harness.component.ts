@@ -1,4 +1,5 @@
-import { AfterViewInit, Component, inject, isSignal, OutputEmitterRef, signal, viewChild, viewChildren } from '@angular/core';
+import { AfterViewInit, ApplicationRef, Component, ComponentRef, ElementRef, inject, isSignal, OutputEmitterRef, signal, viewChild, viewChildren } from '@angular/core';
+import { createApplication } from '@angular/platform-browser';
 import { NgComponentOutlet } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { NgxExtendedPdfViewerComponent, NgxExtendedPdfViewerModule, NgxExtendedPdfViewerService, pdfDefaultOptions } from 'ngx-extended-pdf-viewer';
@@ -272,6 +273,60 @@ export class ViewerLifecycleHarnessComponent {
       show: () => this.visible.set(true),
       destroy: () => this.visible.set(false),
       loads: () => this.loads(),
+    };
+  }
+}
+
+/** The root component of a separate application started by SeparateAppsHarnessComponent. */
+@Component({
+  selector: 'app-separate-viewer-app',
+  standalone: true,
+  imports: [NgxExtendedPdfViewerModule],
+  template: `<ngx-extended-pdf-viewer [src]="src" [textLayer]="true" height="40vh" (pdfLoaded)="loaded.set(true)" />`,
+})
+export class SeparateViewerAppComponent {
+  public src = '/assets/pdfs/OoPdfFormExample.pdf';
+  public readonly loaded = signal(false);
+}
+
+/**
+ * Separate Angular applications on one page, each with its own root injector and one viewer - the way a
+ * micro-frontend shell mounts, unmounts and remounts applications (T72, stephanrauh/ngx-extended-pdf-viewer#3322).
+ *
+ *   /e2e/separate-apps
+ *
+ * `window.__apps` holds `{ start(name), stop(name), loaded(name) }`: `start()` bootstraps a new application
+ * (`createApplication`) into a new element at the end of the page, `stop()` destroys it (`ApplicationRef.destroy()`,
+ * which also destroys its root injector and with it every `providedIn: 'root'` service), `loaded()` tells whether
+ * its viewer has emitted `pdfLoaded`.
+ */
+@Component({
+  selector: 'app-separate-apps-harness',
+  standalone: true,
+  template: `<div #hosts></div>`,
+})
+export class SeparateAppsHarnessComponent {
+  private readonly hosts = viewChild.required<ElementRef<HTMLElement>>('hosts');
+  private readonly apps = new Map<string, { appRef: ApplicationRef; root: ComponentRef<SeparateViewerAppComponent>; host: HTMLElement }>();
+
+  constructor() {
+    (window as unknown as Record<string, unknown>)['__apps'] = {
+      start: async (name: string) => {
+        const host = document.createElement('div');
+        host.dataset['app'] = name;
+        host.appendChild(document.createElement('app-separate-viewer-app'));
+        this.hosts().nativeElement.appendChild(host);
+        const appRef = await createApplication({ providers: [] });
+        const root = appRef.bootstrap(SeparateViewerAppComponent, host.firstElementChild!);
+        this.apps.set(name, { appRef, root, host });
+      },
+      stop: (name: string) => {
+        const app = this.apps.get(name);
+        app?.appRef.destroy();
+        app?.host.remove();
+        this.apps.delete(name);
+      },
+      loaded: (name: string) => this.apps.get(name)?.root.instance.loaded() ?? false,
     };
   }
 }
