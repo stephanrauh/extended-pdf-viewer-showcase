@@ -60,11 +60,33 @@ async function shownText(page: Page, n: number): Promise<string | null> {
   }, n);
 }
 
-/** Checks the viewer's pages, then the downloaded file's pages, against `expected`. */
+/**
+ * The text of page n as pdfDocument.getPage(n) returns it - what printing, the search and the
+ * library's API (getFormData(), the signature check) see, independent of the page views.
+ */
+async function textOfGetPage(page: Page, n: number): Promise<string> {
+  return await page.evaluate(async (num) => {
+    const pdfPage = await (window as any).__ngxApp.pdfDocument.getPage(num);
+    const text = await pdfPage.getTextContent();
+    // normalized like shownText()
+    return text.items
+      .map((i: any) => i.str)
+      .join('')
+      .replace(/\s+/g, '')
+      .slice(0, 25);
+  }, n);
+}
+
+/**
+ * Checks the pages against `expected` three ways: the pages the viewer shows, the pages getPage()
+ * returns, and the pages of the downloaded file. The first two can disagree: pdf.js re-orders the
+ * page views on their own, and getPage() keeps a cache of its own.
+ */
 async function expectPages(page: Page, expected: string[]): Promise<void> {
   await expect.poll(() => pageCount(page), { timeout: 20_000 }).toBe(expected.length);
   for (const n of [1, 2, expected.length]) {
     await expect.poll(() => shownText(page, n), { message: `viewer page ${n}`, timeout: 20_000 }).toBe(expected[n - 1]);
+    expect(await textOfGetPage(page, n), `getPage(${n})`).toBe(expected[n - 1]);
   }
   const saved = await readPdf(page, await downloadPdf(page));
   expect(saved.pageTexts.map(key), 'the pages of the downloaded file').toEqual(expected);
@@ -150,9 +172,7 @@ test.describe('T43 — the sidebar', () => {
   };
 
   const pasteAfter = async (page: Page, n: number) => {
-    const button = page.locator(
-      `#thumbnailsView .thumbnail[page-number="${n}"] .thumbnailPasteButton[data-l10n-id="pdfjs-views-manager-paste-button-after"]`,
-    );
+    const button = page.locator(`#thumbnailsView .thumbnail[page-number="${n}"] .thumbnailPasteButton[data-l10n-id="pdfjs-views-manager-paste-button-after"]`);
     await button.scrollIntoViewIfNeeded();
     await button.click();
   };
@@ -170,7 +190,12 @@ test.describe('T43 — the sidebar', () => {
     await page.locator('#viewsManagerStatusUndoButton').click();
     await expect(page.locator('#thumbnailsView .thumbnail')).toHaveCount(10);
     await expect.poll(() => pageCount(page)).toBe(10);
-    await expect.poll(() => shownText(page, 2)).toBe(F[1]);
+    // The deleted pages are back, and the pages after them moved back down: both in the pages the
+    // viewer shows and in what getPage() returns (#2943: getPage() kept the moved-up pages cached).
+    for (const n of [1, 2, 3, 4]) {
+      await expect.poll(() => shownText(page, n), { message: `viewer page ${n} after the undo` }).toBe(F[n - 1]);
+      expect(await textOfGetPage(page, n), `getPage(${n}) after the undo`).toBe(F[n - 1]);
+    }
 
     await select(page, 2, 3);
     await manage(page, 'Delete');

@@ -13,6 +13,9 @@
  *     Math.sumPrecise (Chrome 147), among others
  *   - CSS round(): Chrome 125 - older browsers need the calc() fallback in
  *     setLayerDimensions(), in either bundle
+ *   - standardized CSS zoom: Chrome 128 - older browsers leave the zoom of the
+ *     pdf.js 7.0 text layer out of getBoundingClientRect(); pdf.js works around
+ *     it, and T73 checks what the user sees there
  *
  * Only Chrome: Chrome for Testing has every version since 113 as a download,
  * and most compatibility bugs show up there first. Old Safari versions don't run
@@ -35,8 +38,9 @@ export type BrowserMatrixEntry = {
    * The tests this browser runs:
    *   - 'all':    the whole suite. Replaces Playwright's own Chromium, which then
    *               only runs when this browser isn't installed (fresh checkout).
-   *   - 'render': the compatibility spec (T37) and the render tests (T2, every
-   *               viewer route renders).
+   *   - 'render': the compatibility spec (T37), the render tests (T2, every
+   *               viewer route renders) and the pdf.js 7.0 features (T73: the
+   *               text layer relies on CSS zoom, standardized in Chrome 128).
    *   - 'compat': the compatibility spec (T37) only.
    * Browsers between the edges take the same code path as their neighbours, so
    * more tests on them would only add run time.

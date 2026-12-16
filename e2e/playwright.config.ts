@@ -29,7 +29,7 @@ const LOCAL_WORKERS: number | string = workersEnv
 const BROWSERS_DIR = path.join(__dirname, '.browsers');
 const TEST_MATCH = {
   all: undefined,
-  render: /T(2|37)-.*\.spec\.ts$/,
+  render: /T(2|37|73)-.*\.spec\.ts$/,
   compat: /T37-.*\.spec\.ts$/,
 };
 const installedOldBrowsers = BROWSER_MATRIX.filter((entry) => existsSync(executablePath(BROWSERS_DIR, entry)));
