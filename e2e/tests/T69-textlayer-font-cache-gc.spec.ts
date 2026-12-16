@@ -174,5 +174,8 @@ test('two text layers share a font; after a GC, cancelling them releases it with
     expect(face.count, `font ${name} after cancelling twice`).toBe(0);
   }
 
-  await page.evaluate(() => (window as unknown as { __t69: { doc: { destroy(): Promise<void> } } }).__t69.doc.destroy());
+  // pdf.js removed `PDFDocumentProxy.destroy()` (43ce1bb49); the loading task owns the document.
+  await page.evaluate(() =>
+    (window as unknown as { __t69: { doc: { loadingTask: { destroy(): Promise<void> } } } }).__t69.doc.loadingTask.destroy(),
+  );
 });

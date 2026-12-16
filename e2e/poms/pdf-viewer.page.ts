@@ -773,6 +773,12 @@ export class PdfViewerPage {
           background-color: transparent !important;
           mix-blend-mode: normal !important;
         }
+        /* pdf.js 7.0: spans drawn with generated text-layer fonts carry only
+           advances, their glyphs are empty - red text would paint nothing.
+           Fill their boxes instead; a misplaced span still misses the ink. */
+        .textLayer.textLayerFonts span {
+          background-color: red !important;
+        }
       `;
       document.head.appendChild(style);
     }, enabled);

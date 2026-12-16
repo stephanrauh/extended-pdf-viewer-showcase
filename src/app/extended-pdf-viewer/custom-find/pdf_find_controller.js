@@ -912,7 +912,9 @@ class PDFFindController {
     }
 
     let deferred = Promise.resolve();
-    const textOptions = { disableNormalization: true };
+    // pdf.js 7.0 renamed (and inverted) the option; pass both so the
+    // stable and the bleeding-edge engine return the raw text.
+    const textOptions = { disableNormalization: true, enableNormalization: false };
     for (let i = 0, ii = this._linkService.pagesCount; i < ii; i++) {
       const { promise, resolve } = Promise.withResolvers();
       this._extractTextPromises[i] = promise;

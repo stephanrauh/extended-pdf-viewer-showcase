@@ -214,7 +214,11 @@ test.describe('T48 — book mode and [readingDirection]', () => {
   /** The visible pages of the book from left to right, as the reader sees them ('' = an empty side). */
   const spread = (page: Page) =>
     page.evaluate(() => {
-      const block = document.querySelector('.stf__block')!.getBoundingClientRect();
+      // The book is built after the first page has rendered. Until then, report
+      // "no book yet" so expect.poll keeps polling: a throw would end it at once.
+      const blockElement = document.querySelector('.stf__block');
+      if (!blockElement) return null;
+      const block = blockElement.getBoundingClientRect();
       const middle = block.left + block.width / 2;
       const shown = Array.from(document.querySelectorAll<HTMLElement>('.page.stf__item[data-page-number]')).filter(
         (p) => getComputedStyle(p).display !== 'none' && p.getBoundingClientRect().width > 0,

@@ -138,7 +138,8 @@ async function synchronizeDistFolderWithFtpFolder() {
 
     for (const remoteFile of Object.keys(allRemoteFiles)) {
       if (remoteFile) {
-        if (!remoteFile.includes('.htaccess')) {
+        // .htaccess and .htpasswd are created on the server (e.g. by all-inkl's directory protection)
+        if (!remoteFile.includes('.htaccess') && !remoteFile.includes('.htpasswd')) {
           const localFile = remoteFile.replace(remoteRootFolder, '../dist/pdf-showcase/browser');
           if (!allFiles.includes(localFile)) {
             console.log('delete ' + remoteFile);

@@ -36,6 +36,13 @@
         <li>attribute (without special characters) means the attribute is used at load time only. Subsequent changes are
           ignored.</li>
       </ul>
+      <p>
+        Most <code>[show…]</code> attributes accept <code>true</code>, <code>false</code>, <code>'always-visible'</code>,
+        <code>'always-in-secondary-menu'</code>, or a breakpoint (<code>'xxs'</code>, <code>'xs'</code>, <code>'sm'</code>,
+        <code>'md'</code>, <code>'lg'</code>, <code>'xl'</code>, <code>'xxl'</code>, <code>'xxxl'</code>). A breakpoint moves the
+        button to the secondary menu when the toolbar is narrower than 455, 490, 560, 610, 660, 790, 910, or 1000 pixels.
+        <code>true</code> means the breakpoint that suits the button best. See the <a href="/extended-pdf-viewer/responsive-design">responsive design demo</a>.
+      </p>
 
       <angular2-smart-table [settings]="attributeTableSettings" [source]="attributesSource"></angular2-smart-table>
         </div>
