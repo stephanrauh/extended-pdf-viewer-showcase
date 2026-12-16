@@ -68,13 +68,12 @@
           <div class="tab-content">
 <p class="text-sm mb-3">
               <b>Configuration:</b><br />
-              If you're using the default options, you don't have to do anything to activate the feature. If you're using custom options, make sure to activate
-              the setting <code>renderInteractiveForms: true</code>. Caveat: starting with pdf.js 2.11, the parameter has been renamed to
-              <code>renderForms</code>.
+              If you're using the default options, you don't have to do anything to activate the feature. If you've changed
+              <code>pdfDefaultOptions.annotationMode</code>, make sure it's still <code>AnnotationMode.ENABLE_FORMS</code> (the default).
             </p>
             <p class="text-sm mb-3">
-              `[(formData)]` links the fields in the PDF form with your Angular component. Note that `(formDataChange)` reports every filled input field of the
-              PDF file, including fields you didn't send with `[formData]`.
+              <code>[(formData)]</code> links the fields in the PDF form with your Angular component. Note that <code>(formDataChange)</code> reports every filled input field of the
+              PDF file, including fields you didn't send with <code>[formData]</code>.
             </p>
 
             <!-- Multi-column form layout -->
@@ -201,7 +200,7 @@
               bugs because my original implementation was too simple. I hope I've managed to fix all the bugs now.
             </p>
             <p>One result of my original misconception is that checkboxes both support boolean values and the real export values.
-              However, the `(formData)` event always reports the export values. You need to convert it to boolean values yourself.
+              However, the <code>(formDataChange)</code> event always reports the export values. You need to convert it to boolean values yourself.
               The demo showcases this; you can find the source code at
               <a target="_blank"
               href="https://github.com/stephanrauh/extended-pdf-viewer-showcase/tree/main/src/app/extended-pdf-viewer/forms">https://github.com/stephanrauh/extended-pdf-viewer-showcase/tree/main/src/app/extended-pdf-viewer/forms</a>.

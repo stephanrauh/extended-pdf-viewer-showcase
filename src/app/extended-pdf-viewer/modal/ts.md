@@ -1,23 +1,21 @@
 ```typescript
 @Component({
-standalone: false, 
   selector: 'app-modal-dialog',
-  templateUrl: './modal-dialog.component.html'
+  standalone: true,
+  templateUrl: './modal-dialog.component.html',
+  imports: [NgxExtendedPdfViewerModule],
 })
 export class ModalDialogComponent {
-  @ViewChild(NgxExtendedPdfViewerComponent, {static: false})
+  @ViewChild(NgxExtendedPdfViewerComponent, { static: false })
   private pdfViewer!: NgxExtendedPdfViewerComponent;
 
-  constructor(public dialogRef: MatDialogRef<ModalDialogComponent>) {
-    dialogRef.beforeClosed().subscribe((result) => {
-      console.log('The dialog is about to be closed');
-      // Here's the interesting bit:
-      this.pdfViewer.ngOnDestroy();
-    });
-  }
+  @Output() closeDialog = new EventEmitter<void>();
 
   public onCloseClick(): void {
-    this.dialogRef.close();
+    // optional: stop loading and rendering before the dialog closes,
+    // so you don't see "Worker was terminated" messages in the console
+    this.pdfViewer?.ngOnDestroy();
+    this.closeDialog.emit();
   }
 }
 ```

@@ -123,7 +123,7 @@ export class CSSComponent implements OnInit, AfterViewInit {
     if (s1 >= 0 && s2 > s1 && b1 === s2 + 1 && b2 > b1) {
       const link = text.substring(s1 + 1, s2);
       const caption = text.substring(b1 + 1, b2);
-      text = text.substring(0, s1) + '<a target="#" href="' + link + '">' + caption + '</a>' + text.substring(b2 + 1);
+      text = text.substring(0, s1) + '<a target="_blank" href="' + link + '">' + caption + '</a>' + text.substring(b2 + 1);
       return this.findLinks(text);
     }
     return text;

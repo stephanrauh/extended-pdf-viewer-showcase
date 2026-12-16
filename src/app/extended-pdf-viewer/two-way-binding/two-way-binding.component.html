@@ -80,7 +80,7 @@
                        [(ngModel)]="scrollMode"
                        placeholder="0, 1, 2, 3"
                        aria-describedby="scrollmode-help" />
-                <small id="scrollmode-help" class="block text-gray-500 mt-0.5 text-xs">0=vertical 1=horizontal 2=block 3=single page</small>
+                <small id="scrollmode-help" class="block text-gray-500 mt-0.5 text-xs">0=vertical 1=horizontal 2=wrapped 3=single page</small>
               </div>
 
               <div>
@@ -140,8 +140,8 @@
               for the table of contents and Arabic numerals for the main body.
             </p>
             <p>
-              If you try to use both `[(page)]` and `[(pageLabel)]` with two-way binding, you'll run into
-              `ExpressionChangedAfterItHasBeenCheckedErrors`. To prevent this, you'll want to adopt the `OnPush` change detection strategy.
+              If you try to use both <code>[(page)]</code> and <code>[(pageLabel)]</code> with two-way binding, you'll run into
+              <code>ExpressionChangedAfterItHasBeenCheckedError</code>. To prevent this, you'll want to adopt the <code>OnPush</code> change detection strategy.
             </p>
             <div class="space-y-3">
               <div>

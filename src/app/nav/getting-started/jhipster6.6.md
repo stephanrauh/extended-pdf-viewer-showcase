@@ -1,9 +1,9 @@
 # JHipster 6.6 Integration
 
-**Caveat**: I don't support non-standard installations. This includes JHipster. Nonetheless, I've collected some hint that might help you get the PDF viewer up and running.
+**Caveat**: This page describes a setup from 2020 (JHipster 6.6 and ngx-extended-pdf-viewer 2.0). It's probably outdated. I don't support non-standard installations. This includes JHipster. Nonetheless, I've collected some hints that might help you get the PDF viewer up and running.
 
 **Hint**: There's a demo repository featuring JHipster 6.6 and ngx-extended-pdf-viewer 2.0.0-alpha.0 at
-<a target="#" href="https://github.com/stephanrauh/PDF-Hipster">https://github.com/stephanrauh/PDF-Hipster</a>.
+<a target="_blank" href="https://github.com/stephanrauh/PDF-Hipster">https://github.com/stephanrauh/PDF-Hipster</a>.
 
 Locate the `CopyWebpackPlugin` in the file `webpack.common.js` (currently line 66-75) and add this line:
 

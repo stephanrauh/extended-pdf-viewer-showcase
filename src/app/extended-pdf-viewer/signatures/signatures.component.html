@@ -56,7 +56,7 @@
             <div class="tab-content">
               <p><b>Using this feature is dangerous!</b></p>
               <p>
-                PDF files can contains a digital signature, optionally backed by a cryptographic verification. Such a signature confirms that the PDF has been created by the author (and not someone else).
+                PDF files can contain a digital signature, optionally backed by a cryptographic verification. Such a signature confirms that the PDF has been created by the author (and not someone else).
               </p>
               <p>
                 However, ngx-extended-pdf-viewer <b>does not verify the validity</b> of the signature. One of the test files has an invalid signature. The
@@ -80,7 +80,7 @@
                 <li>These signatures aren't cryptographic signatures as defined by the PDF standard.</li>
                 <li>They show even if you set <code>showUnverifiedSignatures = false</code>.</li>
               </ul>
-              <p>By default, the signature editor is disabled. You can enable it with `pdfDefaultOptions.enableSignatureEditor = true;`.</p>
+              <p>By default, the signature editor is disabled. You can enable it with <code>pdfDefaultOptions.enableSignatureEditor = true;</code>.</p>
             </div>
           }
           @if (signaturescomponentTab === 'verifyingsignatures') {

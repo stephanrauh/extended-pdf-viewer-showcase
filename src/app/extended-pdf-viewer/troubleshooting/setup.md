@@ -53,7 +53,7 @@ Since version 30, the viewer no longer writes to your `<html>` tag. If you style
 
 ## Content Security Policy
 
-The viewer runs with a strict CSP, but it needs a few settings, such as `[useInlineScripts]="false"`. The <a href="/extended-pdf-viewer/csp">CSP demo</a> describes a minimal policy and what happens if you omit `'wasm-unsafe-eval'`.
+The viewer runs with a strict CSP. `[useInlineScripts]="false"` isn't required, but it avoids a CSP violation report. The <a href="/extended-pdf-viewer/csp">CSP demo</a> describes a minimal policy and what happens if you omit `'wasm-unsafe-eval'`.
 
 ## Loading PDF files from another server or behind a login
 

@@ -6,7 +6,7 @@ You can get the PDF viewer up and running in roughly two minutes. You need node.
 
 ## Which Angular version do you need?
 
-There are no promises - but this library aims to be compatible to the last four versions of Angular, which gives you two years time to update. Versions 26 and later require Angular 19 through 22. It supports signals and zone-less Angular, so I had to raise the bar a bit. If you're stuck on an older Angular version, you'll need to use an older version of ngx-extended-pdf-viewer.
+There are no promises - but this library aims to be compatible with the last four versions of Angular, which gives you two years to update. The current version supports Angular 19 through 22. Version 26 raised the minimum to Angular 19: the library uses signals and supports zone-less Angular, so I had to raise the bar a bit. If you're stuck on an older Angular version, you'll need to use an older version of ngx-extended-pdf-viewer.
 
 With very few exceptions, I only maintain the most current version of the viewer. As much as I'd like to provide bug fixes to older versions, I don't have enough time to spare.
 

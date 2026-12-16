@@ -21,12 +21,12 @@ looks like so:
 </pdf-shy-button>
 ```
 
-The clumsy `[cssClass]` definition allows you to define the breakpoint using a shortcut. Legal values are `always-visible` , `always-in-secondary-menu` , `xxs` , `xs` , `sm` , `md` , `lg` , `xl` , and `xxl`. `xxl` means the button is only visible in the toolbar on very large screens, while `xxs` means it's visible on fairly small screens.
+The clumsy `[cssClass]` definition allows you to define the breakpoint using a shortcut. Legal values are `always-visible` , `always-in-secondary-menu` , `xxs` , `xs` , `sm` , `md` , `lg` , `xl`, `xxl`, and `xxxl`. `xxxl` means the button is only visible in the toolbar on very large screens, while `xxs` means it's visible on fairly small screens.
 
 The two `l10n` attributes use the translation tables of pdf.js. They're useless for you unless you can use one of the
-pre-defined texts of the `viewer.properties` file. In most cases, `[title]` should to the trick just as well.
+pre-defined texts of the `viewer.properties` file. In most cases, `[title]` should do the trick just as well.
 
-`[order]` determines where the button appears in the secondary menu. The default buttons use increments of 100, so you can insert 99 custom menu items between two default menu items. If the button shows in the toolbar, its position is determined by the position in the source code (plus CSS - in other words, it's the exactly the behavior you'd expect).
+`[order]` determines where the button appears in the secondary menu. The default buttons use increments of 100, so you can insert 99 custom menu items between two default menu items. If the button shows in the toolbar, its position is determined by the position in the source code (plus CSS - in other words, it's exactly the behavior you'd expect).
 
 `[toggled]` highlights the button. Tell screen readers what the highlight means: add `[toggleButton]="true"` if the button switches something on and off (it's announced as "pressed" or "not pressed"), or set `ariaControls` (and `ariaHasPopup`) to the id of the popup the button opens (it's announced as "expanded" or "collapsed"). Without either, `[toggled]` is only a visual effect.
 

@@ -20,13 +20,16 @@
   <ul>
     <li>Does the browser support private fields and methods using the <code>#</code> prefix, optional chaining, logical assignment operators,
       and <code>String.at()</code>?</li>
-    <li>Does it support <code>Promise.withResolvers()</code>?</li>
-    <li>Does it support iterator helpers, such as <code>[].values().map()</code> and <code>.toArray()</code>?</li>
+    <li>Does it support the newest built-in functions pdf.js calls? At the moment, these are <code>Promise.withResolvers()</code>,
+      <code>Promise.try()</code>, iterator helpers such as <code>.toArray()</code>, <code>Set.prototype.difference()</code>,
+      <code>Map.prototype.getOrInsertComputed()</code>, <code>Math.sumPrecise()</code>, <code>Uint8Array.prototype.toHex()</code>,
+      <code>Uint8Array.fromBase64()</code>, <code>RegExp.escape()</code>, <code>URL.parse()</code>, and <code>Response.prototype.bytes()</code>.</li>
   </ul>
 
   <p>
-    The last check is the one that actually decides. pdf.js 6 calls iterator helpers on <code>Map</code> and <code>Set</code>, and the modern build
-    ships no polyfills - so the modern build needs Chrome/Edge 122, Firefox 131, or Safari/iOS 18.4. Everything below that gets the transpiled build.
+    The second check is the one that actually decides. pdf.js calls these functions without checking whether they exist, and the modern build
+    ships no polyfills. So only very recent browsers get the modern build. The list grows whenever pdf.js starts using a newer built-in function,
+    so the precise browser versions change over time. Every other browser gets the transpiled build.
   </p>
 
   <p>If any of these checks fails, the library uses the slower and larger transpiled build.</p>

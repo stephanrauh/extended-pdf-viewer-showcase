@@ -2,13 +2,14 @@
   <div class="flex-container-row full-height" >
     <div class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-6 mt-1 margin-right flex-1 box-border max-w-[40%]">
       <p>
-        Modal dialogs often remove the HTML code from the DOM before calling <code>ngOnDestroy()</code> of the <code>NgxExtendedPdfViewerComponent</code>,
-        resulting in a couple of error messages on the console. To avoid this, call <code>ngOnDestroy()</code>
-        manually before removing the HTML code. The demo shows how to do this with a Tailwind CSS modal dialog.
+        You can put the PDF viewer into a modal dialog without any special precautions. When the dialog closes, Angular destroys the
+        viewer, and the viewer cleans up after itself. This demo uses a Tailwind CSS modal dialog: you can close it with the "Close" button,
+        the Escape key, or by clicking the backdrop.
       </p>
       <p>
-        If you close the modal very quickly, you may see messages like "worker destroyed" or "transport destroyed" in the console log. This simply means that
-        you've destroyed the PDF viewer while it's still rendering. If you need to get rid of these messages, register a custom
+        If you close the modal very quickly, you may see messages like "Worker was terminated" or "transport destroyed" in the console log. This simply means that
+        you've destroyed the PDF viewer while it's still loading or rendering. It's harmless. The "Close" button of the demo calls
+        <code>ngOnDestroy()</code> of the viewer before closing the dialog, which avoids most of these messages. Otherwise, you can register a custom
         <a href="/filtering-console-log"><code>globalThis.ngxConsoleFilter(logLevel, message)</code></a
         >.
       </p>

@@ -54,9 +54,9 @@
         @if (activeTab === 'images') {
           <div class="tab-content">
           <p>
-            Adding images to a PDF file is a popular feature. While this is not possible with this library - it is a
-            viewer, not an editor - you can do
-            something similar. You add an image to the annotation layer. In most cases, you won't see the difference.
+            Adding images to a PDF file is a popular feature. <code>addImageToAnnotationLayer()</code> adds the image as an
+            image (stamp) annotation, just as if the user had added it with the "add image" button. Users can move, resize, and
+            delete it, and when they download the PDF file, the image is part of it.
           </p>
           <table class="bg-transparent">
             <tbody>
@@ -201,7 +201,7 @@
             <em>editor</em> layer of the page. That layer is created only after the page has been rendered, and slightly
             after the (display) annotation layer. Calling these methods too early - for example from an
             <code>(annotationLayerRendered)</code> handler - means the editor layer for the page doesn't exist yet, and
-            you get the console warning <code>paste: "Cannot read properties of undefined (reading 'deserialize')"</code>
+            you get the console warning <code>"Cannot read properties of undefined (reading 'deserialize')"</code>
             while nothing is added (see <a href="https://github.com/stephanrauh/ngx-extended-pdf-viewer/issues/2656"
               target="_blank" rel="noopener">issue #2656</a>).
           </p>

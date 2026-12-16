@@ -347,8 +347,9 @@
           }
           @if (findcomponentTab === 'findresults') {
             <div class="tab-content">
-              <p>The event <code>(updateFindMatchesCount)</code> contains three attributes telling you about the search result:</p>
+              <p>The event <code>(updateFindMatchesCount)</code> contains four attributes telling you about the search result:</p>
               <ul>
+                <li><code>total</code> is the number of hits, and <code>current</code> is the number of the selected hit.</li>
                 <li>
                   <code>matches</code> is an array of arrays of numbers. The first dimension is the page index. If there's a find result on a page, the inner
                   array is a list of find positions. Basically, such a position is the number of characters before the hit.

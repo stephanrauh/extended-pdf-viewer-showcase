@@ -23,7 +23,7 @@ This simply copies the entire assets folder. If you're concerned about disk memo
 
 _Hint:_ There are two ways to define the language files needed for the labels of the buttons and screen elements of the PDF viewer. The second method is described below in the "internationalization" section.
 
-You can choose between the stable release of pdf.js or the "bleeding edge" version. That latter is a version I regularly update with the newest changes from the Mozilla team. But be warned, the developer version is bleeding edge. It's a far cry from being a thoroughly tested release. The automated tests at Mozilla are fairly good, but it's always possible I do a mistake when merging the changes.
+You can choose between the stable release of pdf.js or the "bleeding edge" version. The latter is a version I regularly update with the newest changes from the Mozilla team. But be warned, the developer version is bleeding edge. It's a far cry from being a thoroughly tested release. The automated tests at Mozilla are fairly good, but it's always possible I make a mistake when merging the changes.
 
 If you want to use the "bleeding edge" version of pdf.js, add these lines:
 
@@ -41,7 +41,7 @@ If you want to use the "bleeding edge" version of pdf.js, add these lines:
 ```
 
 
-You will also need to add those lines to your component : 
+You will also need to add these lines to your component:
 1. An import statement
 ```ts
 import { pdfDefaultOptions } from 'ngx-extended-pdf-viewer';
@@ -53,8 +53,7 @@ pdfDefaultOptions.assetsFolder = 'bleeding-edge';
 
 ## Almost there!
 
-Add `NgxExtendedPdfViewerModule` to the import section of your module file. If your IDE doesn't find
-    the import automatically, here it is:
+Add `NgxExtendedPdfViewerModule` to the `imports` array of your standalone component (or of your module file, if you're still using NgModules). If your IDE doesn't find the import automatically, here it is:
 
 ```typescript
 import { NgxExtendedPdfViewerModule } from 'ngx-extended-pdf-viewer';

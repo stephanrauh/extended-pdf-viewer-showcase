@@ -10,17 +10,19 @@ This used to be a common source of empty viewers. Since version 22.3.0, the view
 
 ## Error messages when closing a modal
 
-Many modal dialogs remove the HTML code before calling `ngOnDestroy()`. Call `ngOnDestroy()` of the viewer yourself before closing the modal. If you close the modal while the viewer is still rendering, you may see "worker destroyed" or "transport destroyed". These messages are harmless; you can hide them with a <a href="/extended-pdf-viewer/filtering-console-log">console filter</a>. See <a href="/extended-pdf-viewer/modal">the modal demo</a>.
+A viewer in a modal dialog needs no special treatment: Angular destroys it when the dialog closes. If you close the modal while the viewer is still loading or rendering, you may see "Worker was terminated" or "transport destroyed". These messages are harmless. Calling `ngOnDestroy()` of the viewer before closing the modal avoids most of them, and you can hide the rest with a <a href="/extended-pdf-viewer/filtering-console-log">console filter</a>. See <a href="/extended-pdf-viewer/modal">the modal demo</a>.
 
 ## Several PDF viewers on the same page
 
-You can only use one `<ngx-extended-pdf-viewer>` at a time, and that includes hidden viewers. If you try to open a second one, the console shows "You're trying to open two instances of the PDF viewer". To show several PDF files side by side, put each viewer into an iFrame, as shown in the <a href="/extended-pdf-viewer/side-by-side">side-by-side demo</a>.
+Since version 32.0.0, you can put several `<ngx-extended-pdf-viewer>` tags on the same page. They share the `pdfDefaultOptions` and the theme. Version 31 and older can show only one viewer at a time; there, put each viewer into an iFrame. The <a href="/extended-pdf-viewer/side-by-side">side-by-side demo</a> shows both approaches.
+
+If the console shows "You're trying to open two instances of the PDF viewer", the same viewer has been initialized twice. That's not about having several viewers on the page.
 
 ## A Blob, a Base64 string, or a password-protected file doesn't open
 
 - If a Blob doesn't open, convert it to a Base64 string and pass it to `[base64Src]`. The <a href="/extended-pdf-viewer/blob">Blob demo</a> has a helper function.
 - Don't set both `[src]` and `[base64Src]`. It's unpredictable which one wins.
-- `[password]` must be a string, even if the password consists of digits. A wrong password shows the error message "corrupt PDF file".
+- `[password]` must be a string, even if the password consists of digits. If the password is wrong, the viewer asks the user for the password (see the <a href="/extended-pdf-viewer/passwords">passwords demo</a>).
 
 ## Server-side rendering
 

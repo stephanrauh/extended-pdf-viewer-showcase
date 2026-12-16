@@ -29,11 +29,11 @@
     </li>
     <li>The customization hooks defined by <code>&lt;ngx-extended-pdf-viewer&gt;</code> allow you to modify certain subtrees. Currently there are nine hooks:
     <ul>
-      <li><code>[customToolbar]</code> allows you to modify the entire black bar above the PDF document.</li>
+      <li><code>[customToolbar]</code> allows you to modify the entire toolbar above the PDF document.</li>
       <li><code>[customFreeFloatingBar]</code> allows you to add your own toolbar. The original use-case is a toolbar floating above the PDF file. But if you're familiar with CSS magic, you're probably not limited to that.</li>
       <li><code>[customSecondaryToolbar]</code> represents the menu at the right-hand side of the PDF viewer.</li>
       <li><code>[customFindbar]</code> allows you to define your own findbar.</li>
-      <li><code>[customFindbarButtons]</code> allows you to modify the entire find bar (the black bar that's shown after typing <code>CTRL+F</code>).</li>
+      <li><code>[customFindbarButtons]</code> allows you to modify the entire find bar (the bar that's shown after typing <code>CTRL+F</code>).</li>
       <li><code>[customFindbarInputArea]</code> is responsible for a small part of the find bar: the input field and the previous/next buttons.</li>
       <li><code>[customSidebar]</code> defines your own sidebar. See <a href="/extended-pdf-viewer/custom-sidebar">the custom sidebar demo.</a> </li>
       <li><code>[customThumbnail]</code> See <a href="/extended-pdf-viewer/custom-thumbnails">the custom thumbnails demo.</a></li>
@@ -57,7 +57,7 @@
   </ul>
 
   <h2>Toolbar</h2>
-  <p>The toolbar is the black bar containing the buttons above the PDF file.</p>
+  <p>The toolbar is the bar containing the buttons above the PDF file.</p>
   <p><b>Legend:</b>The red text tells you which id the component renders internally. When you use the component, don't add the id. Otherwise,
   the id is used twice. In many cases, this causes errors. However, since version 18, most buttons
   replaced the pdf.js implementation by an Angular implementation, so the ids aren't as important as they used to be
@@ -88,8 +88,8 @@ means the button always hides in the secondary menu.</p>
 <p>There's an interactive live-demo at <a href="/extended-pdf-viewer/responsive-design">the responsive design page of this showcase.</a></p>
 <p>If you use the <code>&lt;pdf-shy-button&gt;</code> component to define your custom buttons they also
 benefit from responsive design. However, there's a catch: if you're using the <code>&lt;pdf-shy-button&gt;</code>,
-you can use the `action` attribute to define custom logic. Basically, the `action` attribute is treated like a fat arrow function -
-and that means it's inheriting the `this` reference from the `PdfShyButton` class. The constructor of your button component
+you can use the <code>action</code> attribute to define custom logic. Basically, the <code>action</code> attribute is treated like a fat arrow function -
+and that means it's inheriting the <code>this</code> reference from the <code>PdfShyButton</code> class. The constructor of your button component
 is never called, and neither is <code>ngOnInit</code>. Probably that sounds more confusing than it is, so
 don't worry - it's easy to implement custom "shy" buttons. Just keep in mind that <code>this</code> is not
 what you might expect.</p>
@@ -98,7 +98,7 @@ what you might expect.</p>
 <app-ie11-markdown src="/assets/extended-pdf-viewer/responsive-design/custom-buttons.md"> </app-ie11-markdown>
 
   <h2>Secondary menu (before version 18)</h2>
-  <p><b>Important:</b> This section describes how the seondary menu worked in older versions.
+  <p><b>Important:</b> This section describes how the secondary menu worked in older versions.
   The old customizations should still work in version 18+, but I recommend migrating to the new
 approach because it's both simpler and more flexible.</p>
   <p>The secondary toolbar is the menu that opens on the right-hand side. It contains many buttons

@@ -64,7 +64,7 @@
             <div class="tab-content">
               <p>
                 You can export text, drawings, images, and highlights you've added to a PDF file. You can also add texts, highlights, and ink drawings programmatically.
-                As for images, that's supported, but using the <a href="./annotation-layer-api">high-level different API</a>.
+                As for images, that's supported, but using a <a href="./annotation-layer-api">different, high-level API</a>.
               </p>
               <p>
                 <b>Frequent breaking changes:</b> This API relies on a rapidly evolving internal pdf.js data structure. Every once in a while,
@@ -139,7 +139,7 @@
               </p>
               <p>
                 This, in turn, means you can't add an annotation. If you want to add annotations to large files reliably, catch the event
-                <code>(annotationLayerRendered)</code> and add the annotations in the event handler. Note that this event is triggered for every page
+                <code>(annotationEditorLayerRendered)</code> and add the annotations in the event handler. Note that this event is triggered for every page
                 individually. The event handler should add the annotations that belong to this particular page, but not to other pages.
               </p>
             </div>

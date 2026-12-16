@@ -58,23 +58,23 @@
               <div class="space-y-1">
                 <label class="flex items-center space-x-1 text-sm">
                   <input type="radio" class="form-radio text-primary-600" [value]="LinkTarget.BLANK" [(ngModel)]="target" />
-                  <span>[target]="LinkTarget.BLANK" (opens a new window)</span>
+                  <span>externalLinkTarget = LinkTarget.BLANK (opens a new window)</span>
                 </label>
                 <label class="flex items-center space-x-1 text-sm">
                   <input type="radio" class="form-radio text-primary-600" [value]="LinkTarget.SELF" [(ngModel)]="target" />
-                  <span>[target]="LinkTarget.SELF" (same window)</span>
+                  <span>externalLinkTarget = LinkTarget.SELF (same window)</span>
                 </label>
                 <label class="flex items-center space-x-1 text-sm">
                   <input type="radio" class="form-radio text-primary-600" [value]="LinkTarget.PARENT" [(ngModel)]="target" />
-                  <span>[target]="LinkTarget.PARENT" (opens the PDF in the parent iFrame)</span>
+                  <span>externalLinkTarget = LinkTarget.PARENT (opens the link in the parent frame)</span>
                 </label>
                 <label class="flex items-center space-x-1 text-sm">
                   <input type="radio" class="form-radio text-primary-600" [value]="LinkTarget.TOP" [(ngModel)]="target" />
-                  <span>[target]="LinkTarget.TOP" (opens the PDF in the same window, breaking out of any iframe context)</span>
+                  <span>externalLinkTarget = LinkTarget.TOP (opens the link in the top-level window, breaking out of any iframe)</span>
                 </label>
                 <label class="flex items-center space-x-1 text-sm">
                   <input type="radio" class="form-radio text-primary-600" [value]="LinkTarget.NONE" [(ngModel)]="target" />
-                  <span>[target]="LinkTarget.NONE" (identical to TOP)</span>
+                  <span>externalLinkTarget = LinkTarget.NONE (default: no target, so the browser opens the link in the same frame)</span>
                 </label>
               </div>
               <p>The link target is only considered at render time. So this demo forces a reload when you choose a different option.</p>

@@ -99,7 +99,8 @@
                   <tr><td><code>removed</code></td><td>An annotation editor has been deleted.</td></tr>
                   <tr><td><code>moved</code></td><td>An annotation editor has been moved to a different position.</td></tr>
                   <tr><td><code>sizeChanged</code></td><td>An annotation editor has been resized.</td></tr>
-                  <tr><td><code>commit</code></td><td>A free-text editor has been committed (lost focus).</td></tr>
+                  <tr><td><code>commit</code></td><td>An annotation editor has been committed, e.g. because it lost the focus. <code>value</code> is the editor.</td></tr>
+                  <tr><td><code>textChanged</code></td><td>The text of a free-text editor has been changed. <code>value</code> is the new text, <code>previousValue</code> the old one.</td></tr>
                   <tr><td><code>colorChanged</code></td><td>The color of a drawing, highlight, or free-text editor changed.</td></tr>
                   <tr><td><code>thicknessChanged</code></td><td>The thickness of a drawing or highlight changed.</td></tr>
                   <tr><td><code>opacityChanged</code></td><td>The opacity of a drawing changed.</td></tr>

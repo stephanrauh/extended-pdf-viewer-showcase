@@ -4,7 +4,7 @@
 
 The library ships two builds of pdf.js and picks one when it initializes:
 
-- The **modern build** needs a current browser: Chrome or Edge 122, Firefox 131, or Safari/iOS 18.4.
+- The **modern build** needs a very recent browser, because it uses the newest built-in JavaScript functions without polyfills. The <a href="/extended-pdf-viewer/browser-support">browser support page</a> lists the functions the library checks.
 - The **legacy build** is slower and larger, but it reaches back to roughly Chrome and Edge 80, Firefox 78, and Safari 13.1 (iOS 13.4). Older browsers are out of scope.
 
 Internet Explorer is not supported. Version 7.3.2 was the last one to run on IE11. The details are on the <a href="/extended-pdf-viewer/browser-support">browser support page</a>.

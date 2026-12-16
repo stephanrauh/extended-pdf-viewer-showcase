@@ -1,8 +1,8 @@
 <div class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-6 mt-1">
   <h1>Range requests and streaming</h1>
   <p>
-    Sometimes PDF files are large, even huge. By default, the PDF loader doesn't load the entire PDF file. Instead, it loads it in chunks,
-    and it uses streaming if the server allows it to do so. So the viewer can display the first page while it's still loading the other pages.
+    Sometimes PDF files are large, even huge. By default, the PDF loader doesn't load the entire PDF file. Instead, it loads it in chunks
+    if the server supports range requests. (Streaming, the other technique of pdf.js, is switched off by default: see <code>disableStream</code> below.) So the viewer can display the first page while it's still loading the other pages.
   </p>
   <p>
     Most of the time, you don't have to configure this feature (unless you want to switch it off). It just works. If it doesn't, check if
@@ -27,8 +27,17 @@
 
   <h2>Getting rid of range requests and lazy loading</h2>
   <p>
-    The <a href="/options">default options</a> <code> disableStream</code> and <code>disableAutoFetch</code> allow you to switch off the feature.
-    In most cases, this means it takes longer until the PDF file is shown, so use this option only as a last resort.
+    Set the <a href="/extended-pdf-viewer/options">default option</a> <code>pdfDefaultOptions.disableRange = true</code> to switch off range requests.
+    The viewer then loads the PDF file with a single request. (Streaming is already off by default: ngx-extended-pdf-viewer sets
+    <code>disableStream</code> to <code>true</code>.) In most cases, this means it takes longer until the PDF file is shown,
+    so use this option only as a last resort.
   </p>
-  <p><b>Caveat:</b> When I tried this, I didn't manage to disable range requests. Chances are the feature is broken.</p>
+  <p>
+    Note that pdf.js never uses range requests for files up to 128 KB (two chunks of 64 KB), so test with a larger file.
+  </p>
+  <p>
+    <code>disableAutoFetch</code> works the other way round. By default, pdf.js keeps loading the rest of the file in the
+    background after showing the first page. Set <code>disableAutoFetch = true</code>, and it only loads the parts it needs to
+    display the current pages.
+  </p>
 </div>

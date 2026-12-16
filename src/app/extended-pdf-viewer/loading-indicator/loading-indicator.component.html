@@ -25,8 +25,8 @@
               indicator is triggered only once (but not when you load a new document), and it only shows the loading phase, excluding the
               time required to render the PDF file.
             </p>
-            <p>Luckily, you can easily implement your own loading indicator using the events `(pdfLoading)`, `(pdfLoaded)`, `(pageRender)`,
-              and `(pageRendered)`.
+            <p>Luckily, you can easily implement your own loading indicator using the events <code>(pdfLoadingStarts)</code>, <code>(pdfLoaded)</code>, <code>(pdfLoadingFailed)</code>, <code>(pageRender)</code>,
+              and <code>(pageRendered)</code>.
             </p>
             <p>Note on the demo: I've delayed both loading and rendering, otherwise you'd miss the loading indicator.</p>
           </div>
@@ -107,7 +107,7 @@
         [src]="src"
         (pdfLoaded)="onPdfLoaded()"
         (pdfLoadingFailed)="onPdfLoadingFailed()"
-        (pdfLoading)="onPdfLoading()"
+        (pdfLoadingStarts)="onPdfLoading()"
         (pageRendered)="onPageRendered()"
         (pageRender)="onPageRender()"
       [theme]="theme">

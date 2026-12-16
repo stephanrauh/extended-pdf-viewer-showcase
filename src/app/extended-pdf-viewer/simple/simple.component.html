@@ -87,10 +87,10 @@
               <p>This demo shows the default viewer. The default configuration is pretty straightforward, as you can see on the right-hand side.</p>
               <p>
                 If you've set up the PDF viewer, but are missing the find dialog and the text selection: that's a performance optimization. Activate the
-                `[textLayer]` to enable these two features.
+                <code>[textLayer]</code> to enable these two features.
               </p>
               <p>
-                The <code>height</code> attribute can often be omitted, too. The showcase only needs it because its layout framework, Angular Material, sets the
+                The <code>height</code> attribute can often be omitted, too. The showcase only needs it because its layout sets the
                 height of the PDF viewer to zero pixels by default.
               </p>
             </div>
@@ -103,8 +103,8 @@
                 of contents and arabic numbers for the main body.
               </p>
               <p>
-                If you try to use both `[(page)]` and `[(pageLabel)]` with two-way binding, you'll run into `ExpressionChangedAfterItHasBeenCheckedErrors`. To
-                prevent this, you'll want to adopt the `OnPush` change detection strategy.
+                If you try to use both <code>[(page)]</code> and <code>[(pageLabel)]</code> with two-way binding, you'll run into <code>ExpressionChangedAfterItHasBeenCheckedError</code>. To
+                prevent this, you'll want to adopt the <code>OnPush</code> change detection strategy.
               </p>
               <div class="space-y-2">
                 <label for="page-number-input" class="block text-sm font-medium text-gray-700">Current page number</label>
@@ -128,7 +128,7 @@
             <div class="tab-content">
               <p>
                 This library consists of two parts: the base library, pdf.js, and the TypeScript code. If you run into errors, debugging the TypeScript code is
-                usually straight-forwards. Unfortunately, most errors occur in the base library, and it's difficult to find out what's going on in the minified
+                usually straightforward. Unfortunately, most errors occur in the base library, and it's difficult to find out what's going on in the minified
                 code.
               </p>
               <p>
@@ -427,7 +427,7 @@
                 [theme]="theme"
                 (updateFindMatchesCount)="onUpdateFindResult($event)"
                 (pageRendered)="onPageRendered($event)"
-                (pageLoaded)="onPageLoaded($event)"
+                (pagesLoaded)="onPageLoaded($event)"
                 [filenameForDownload]="'The Public Domain - Enclosing the Commons of the Mind.pdf'"
                 [minifiedJSLibraries]="minifiedJSLibraries"
                 [forceUsingLegacyES5]="forceUsingLegacyES5"

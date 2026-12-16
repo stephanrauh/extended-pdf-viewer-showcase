@@ -9,7 +9,7 @@
     [src]="src"
     (pdfLoaded)="onPdfLoaded()"
     (pdfLoadingFailed)="onPdfLoadingFailed()"
-    (pdfLoading)="onPdfLoading()"
+    (pdfLoadingStarts)="onPdfLoading()"
     (pageRendered)="onPageRendered()"
     (pageRender)="onPageRender()">
   </ngx-extended-pdf-viewer>

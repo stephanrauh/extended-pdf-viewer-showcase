@@ -37,8 +37,9 @@
                 the
                 <a
                   href="https://attackanddefense.dev/firefox-internals/2021/10/14/implementing-form-filling-and-accessibility-in-the-firefox-pdf-viewer.html"
-                  target="#">full story here</a>. JavaScript is partially disabled by default, but you can disable it completely by adding
-                <code>pdfDefaultOptions.enableScripting = false;</code> before loading the PDF.js engine.
+                  target="_blank">full story here</a>. JavaScript is disabled by default. To enable it, add
+                <code>pdfDefaultOptions.enableScripting = true;</code> before loading the PDF.js engine. Even then, the catalog and
+                <code>/OpenAction</code> scripts stay off until you set the two flags described below.
               </p>
               <p>Note: Auto-print scripts will still work, but without JavaScript's custom options.</p>
               <p>The demo needs JavaScript to put the cursor into the first form field, to validate your input, and to implement the "re-initialize" button.</p>
