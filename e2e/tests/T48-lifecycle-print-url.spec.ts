@@ -129,6 +129,60 @@ test.describe('T48 — printing a page range', () => {
     expect(await printed(page, undefined, pages)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   });
 
+  /** Opens the ten distinct pages with the given attributes; returns their fingerprints, taken before anything is moved. */
+  async function openDistinctPages(page: Page, attributes: string): Promise<number[][]> {
+    await stubPrint(page);
+    const bytes = await distinctPages();
+    await page.route(
+      (u) => u.pathname === '/ten-distinct-pages.pdf',
+      (route) => route.fulfill({ body: bytes, contentType: 'application/pdf' }),
+    );
+    const viewer = new PdfViewerPage(page);
+    await viewer.goto(`/e2e/viewer?src=/ten-distinct-pages.pdf&${attributes}`);
+    await viewer.waitForFirstPageRender();
+    await expect
+      .poll(() => page.evaluate(() => (window as any).__ngxEvents.filter((e: any) => e.name === 'pagesLoaded').length), { timeout: 30_000 })
+      .toBe(1);
+    // after a move, getPage(n) returns the page shown at position n: fingerprint the file's pages first
+    return pageFingerprints(page);
+  }
+
+  // #2943: the printout shows the pages in the order the user sees, however they were moved.
+  test('a page moved with the toolbar button is printed at its new position', async ({ page }) => {
+    const pages = await openDistinctPages(page, 'enablePageReordering=true&showMovePageButton=always-visible');
+    await expect.poll(() => app(page, 'app.page')).toBe(1);
+    await page.locator('#primaryMoveDownButton').click();
+    await expect.poll(() => app(page, 'app.page'), { timeout: 10_000 }).toBe(2);
+
+    expect(await printed(page, undefined, pages)).toEqual([2, 1, 3, 4, 5, 6, 7, 8, 9, 10]);
+  });
+
+  test('movePage() combined with deleting a page in the sidebar: the printout shows the pages as the user sees them', async ({
+    page,
+  }) => {
+    const pages = await openDistinctPages(page, 'enablePageReordering=true&enableSplitMerge=true&sidebarVisible=true');
+    await page.evaluate(() => (window as any).__ngxService.movePage(1, 3));
+    await expect.poll(() => app(page, 'app.pagesCount')).toBe(10);
+
+    // delete the page shown at position 5 (the file's page 5)
+    const thumbnails = page.locator('#thumbnailsView .thumbnail');
+    await expect(thumbnails).toHaveCount(10);
+    await thumbnails.nth(4).locator('input[type=checkbox]').check();
+    await page.locator('#viewsManagerStatusActionButton').click();
+    await page.locator('#viewsManagerStatusActionDelete').click();
+    await expect(thumbnails).toHaveCount(9);
+
+    expect(await printed(page, undefined, pages)).toEqual([2, 3, 1, 4, 6, 7, 8, 9, 10]);
+  });
+
+  test('a page range counts the pages as the user sees them after a move', async ({ page }) => {
+    const pages = await openDistinctPages(page, 'enablePageReordering=true');
+    await page.evaluate(() => (window as any).__ngxService.movePage(1, 3));
+
+    expect(await printed(page, { from: 1, to: 3 }, pages)).toEqual([2, 3, 1]);
+    expect(await printed(page, { included: [3] }, pages)).toEqual([1]);
+  });
+
   test('[enablePrint]="false": no printing, not even with Ctrl+P', async ({ page }) => {
     await stubPrint(page);
     const viewer = new PdfViewerPage(page);
