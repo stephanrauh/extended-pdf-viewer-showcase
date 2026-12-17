@@ -168,9 +168,10 @@
           <div class="tab-content">
 <p>Setting the attribute <code>replaceBrowserPrint</code> allows you to replace the browser default print functionality
             by printing the PDF file. No matter what your web page looks like, if <code>replaceBrowserPrint</code> is true, both
-            the keys <code>CTRL+P</code> and the print menu of the browser print the PDF file. If you set <code>replaceBrowserPrint="false"</code>,
-            both CTRL+P and the print menu print the web page.
+            <code>window.print()</code> and the keys <code>CTRL+P</code> print the PDF file. If you set <code>replaceBrowserPrint="false"</code>,
+            they print the web page.
           </p>
+          <p>The print menu of the browser isn't affected: it always prints the web page as it's shown on screen.</p>
           <p>Caveat: starting with version 16.0.0, <code>replaceBrowserPrint</code> is active by default.</p>
           <label class="flex items-center space-x-2">
         <input type="checkbox" id="replace-browser-print-checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="replaceBrowserPrint" />

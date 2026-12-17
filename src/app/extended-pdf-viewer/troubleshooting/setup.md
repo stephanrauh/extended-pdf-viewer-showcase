@@ -39,7 +39,19 @@ pdfDefaultOptions.workerSrc = () => href + 'pdf.worker-x.y.z.min.mjs';
 
 Don't add `pdf.worker-*.mjs` or `viewer-*.mjs` to the `scripts` section of your `angular.json`. The library loads these files itself, and it chooses between the modern and the legacy build depending on your user's browser.
 
-Technically, loading `pdf.worker-*.mjs` yourself works, and with small PDF files you won't notice a difference. But pdf.js then can't start its web worker. Instead, it parses the PDF file in the main thread of your application, logging "Setting up fake worker". That's slow: one of our <a href="https://www.obwb.ca/library/okanagan-basin-waterscape-poster/">test PDF files (75 MB!)</a> shows almost immediately in the default configuration, but takes several minutes with a fake worker.
+Technically, loading `pdf.worker-*.mjs` yourself works, and with small PDF files you won't notice a difference. But pdf.js then can't start its web worker. Instead, it parses the PDF file in the main thread of your application, logging "Setting up fake worker". That's slow, and it blocks your application while pdf.js is working. See the tab "Performance" for other ways to speed up large PDF files.
+
+## "The API version does not match the Worker version"
+
+pdf.js consists of two parts that must have exactly the same version: the API, which runs in your application, and the worker, which parses the PDF file in the background. ngx-extended-pdf-viewer ships the API as part of `viewer-*.mjs`, loads the matching `pdf.worker-*.mjs` itself, and every file name contains the version number. So with the files of ngx-extended-pdf-viewer alone, this error hardly ever happens anymore.
+
+If you see it nonetheless, another copy of pdf.js is involved, usually `pdfjs-dist` (see the next section). As soon as some code loads a pdf.js worker into the main thread of your application, every pdf.js on the page uses this worker instead of starting its own web worker. If that worker has a different version, you get this error. Also check whether your code sets `pdfDefaultOptions.workerSrc` to a fixed file name that has survived an update.
+
+## Don't mix pdfjs-dist with ngx-extended-pdf-viewer
+
+ngx-extended-pdf-viewer doesn't use Mozilla's pdf.js as it is. It uses a modified version of pdf.js, and it joins several of its files into a single large file. So you can't power the viewer with the `pdfjs-dist` package, for example by setting `GlobalWorkerOptions.workerSrc` to the worker of `pdfjs-dist`. Developers report it to work every once in a while, but in general, it's doomed to fail.
+
+Using `pdfjs-dist` for other purposes in the same application is risky, too: importing its worker (e.g. `pdfjs-dist/build/pdf.worker.mjs`) in the main thread replaces the worker of ngx-extended-pdf-viewer, causing the error described above. Before adding `pdfjs-dist`, check whether ngx-extended-pdf-viewer already covers your use case. For example, it can <a href="/extended-pdf-viewer/export-image">export a page as an image</a> or <a href="/extended-pdf-viewer/export-text">extract the text</a>.
 
 ## The viewer isn't shown in my language
 

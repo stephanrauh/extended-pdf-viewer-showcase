@@ -26,6 +26,7 @@ export class TroubleshootingComponent {
     { id: 'display', title: 'Display and layout' },
     { id: 'find-and-select', title: 'Find and select text' },
     { id: 'printing', title: 'Printing' },
+    { id: 'performance', title: 'Performance' },
     { id: 'browsers', title: 'Browsers and mobile' },
     { id: 'debugging', title: 'Debugging and bug reports' },
   ];

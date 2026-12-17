@@ -35,12 +35,28 @@
               <td><a [routerLink]="['/extended-pdf-viewer/troubleshooting', 'setup']">Setup and installation</a> (server configuration)</td>
             </tr>
             <tr>
+              <td>"Unexpected token '&lt;'", or "expected magic word 00 61 73 6d, found 3c 21 64 6f"</td>
+              <td><a [routerLink]="['/extended-pdf-viewer/troubleshooting', 'setup']">Setup and installation</a> (server configuration)</td>
+            </tr>
+            <tr>
+              <td>"The API version does not match the Worker version"</td>
+              <td><a [routerLink]="['/extended-pdf-viewer/troubleshooting', 'setup']">Setup and installation</a></td>
+            </tr>
+            <tr>
+              <td>I'm using <code>pdfjs-dist</code> in the same application, or set <code>GlobalWorkerOptions.workerSrc</code></td>
+              <td><a [routerLink]="['/extended-pdf-viewer/troubleshooting', 'setup']">Setup and installation</a></td>
+            </tr>
+            <tr>
               <td>The worker file can't be found, or its URL contains your context path twice</td>
               <td><a [routerLink]="['/extended-pdf-viewer/troubleshooting', 'setup']">Setup and installation</a></td>
             </tr>
             <tr>
-              <td>"Setting up fake worker", or large PDF files load very slowly</td>
+              <td>"Setting up fake worker"</td>
               <td><a [routerLink]="['/extended-pdf-viewer/troubleshooting', 'setup']">Setup and installation</a></td>
+            </tr>
+            <tr>
+              <td>Large PDF files load slowly, documents with many pages are sluggish, or a page takes seconds to render</td>
+              <td><a [routerLink]="['/extended-pdf-viewer/troubleshooting', 'performance']">Performance</a></td>
             </tr>
             <tr>
               <td>The viewer isn't shown in my language</td>
@@ -87,6 +103,10 @@
               <td><a [routerLink]="['/extended-pdf-viewer/troubleshooting', 'printing']">Printing</a></td>
             </tr>
             <tr>
+              <td>Users can still print after I've hidden the print button</td>
+              <td><a [routerLink]="['/extended-pdf-viewer/troubleshooting', 'printing']">Printing</a></td>
+            </tr>
+            <tr>
               <td>The viewer doesn't run on an older browser or device</td>
               <td><a [routerLink]="['/extended-pdf-viewer/troubleshooting', 'browsers']">Browsers and mobile</a></td>
             </tr>
@@ -115,6 +135,9 @@
       }
       @case ('printing') {
         <app-ie11-markdown src="/assets/extended-pdf-viewer/troubleshooting/printing.md"> </app-ie11-markdown>
+      }
+      @case ('performance') {
+        <app-ie11-markdown src="/assets/extended-pdf-viewer/troubleshooting/performance.md"> </app-ie11-markdown>
       }
       @case ('browsers') {
         <app-ie11-markdown src="/assets/extended-pdf-viewer/troubleshooting/browsers.md"> </app-ie11-markdown>

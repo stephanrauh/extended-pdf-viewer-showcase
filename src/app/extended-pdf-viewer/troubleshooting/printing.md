@@ -35,7 +35,21 @@ Usually, the entire screen is hidden automatically, but sometimes this fails, es
 
 ## CTRL+P prints the PDF file instead of my page
 
-That's the attribute `[replaceBrowserPrint]`. It's active by default since version 16.0.0. Set `[replaceBrowserPrint]="false"` if CTRL+P and the print menu of the browser should print the web page. See <a href="/extended-pdf-viewer/print-range">print range</a>.
+That's the attribute `[replaceBrowserPrint]`. It's active by default since version 16.0.0. Set `[replaceBrowserPrint]="false"` if CTRL+P should print the web page. The print menu of the browser always prints the web page. See <a href="/extended-pdf-viewer/print-range">print range</a>.
+
+## Users can still print after I've hidden the print button
+
+Hiding the print button (`[showPrintButton]="false"`) or disabling it (`[disablePrintButton]="true"`) only affects the button. CTRL+P (CMD+P on a Mac) still prints the PDF file. Set `[enablePrint]="false"` to stop the viewer from printing the PDF file. Note that the browser can still print the web page itself, including the part of the PDF file that's visible on screen: by the print menu, or by CTRL+P if `[replaceBrowserPrint]="false"`.
+
+Browsers don't let a web page take over their print menu: it doesn't call `window.print()`, and the browser prints the page right away, without waiting for the viewer to render the PDF pages for printing. If you don't want the PDF file to show up in such a printout, hide the viewer with CSS. The viewer marks its own print jobs with the attribute `data-pdfjsprinting`, so this rule doesn't affect them:
+
+```css
+@media print {
+  body:not([data-pdfjsprinting]) ngx-extended-pdf-viewer {
+    display: none;
+  }
+}
+```
 
 ## The printout is blurry
 

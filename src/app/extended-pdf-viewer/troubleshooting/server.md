@@ -86,6 +86,18 @@ On **Azure Static Web Apps**, define the MIME types in `staticwebapp.config.json
 }
 ```
 
+### "Unexpected token '<'", or "expected magic word 00 61 73 6d, found 3c 21 64 6f"
+
+Both error messages mean the same thing: the browser has requested one of the files of the PDF viewer, but your server sent your `index.html` instead.
+
+Most servers hosting an Angular application have a fallback route: every URL the server doesn't know is answered with the `index.html`, so the Angular router can handle deep links. The flip side is that a missing file doesn't cause a 404 error. Instead, the browser receives an HTML page starting with `<!doctype html>`:
+
+- If the browser expects JavaScript, it stumbles over the first character: "Unexpected token '<'".
+- If it expects WebAssembly (e.g. `openjpeg.wasm`, which decodes JPEG 2000 images), it misses the four bytes every WebAssembly file starts with (`00 61 73 6d`, which is `\0asm`). `3c 21 64 6f` is `<!do`, the beginning of `<!doctype html>`.
+- "Expected a JavaScript module script but the server responded with a MIME type of "text/html"" usually has the same cause.
+
+To find the missing file, open the network tab of the developer tools and look for a JavaScript or WebAssembly request whose response is an HTML page. Open its URL directly in the browser: if you see your application instead of a download, the file isn't there. Usually, the build doesn't copy the entire assets folder of ngx-extended-pdf-viewer. Make sure your `angular.json` copies it including all subfolders (such as `wasm`), as shown on the <a href="/extended-pdf-viewer/getting-started">getting started page</a>, instead of copying a list of individual files or a hand-maintained copy. If the file is there, but the URL is wrong, see "Running Angular in a context path or using a non-standard assets folder" above.
+
 ### ASP.NET Core Static Files Configuration Issue
 
 #### Problem
