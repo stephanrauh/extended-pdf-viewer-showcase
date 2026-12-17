@@ -28,7 +28,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (codeTab === 'description') {
+          <div [style.display]="(codeTab === 'description') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>
                 <code>[customPdfViewer]</code> allows you to replace the entire default viewer HTML with your own template.
@@ -48,12 +48,12 @@
                 replacing the default toolbar entirely.
               </p>
             </div>
-          }
-          @if (codeTab === 'html') {
+          </div>
+          <div [style.display]="(codeTab === 'html') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/custom-pdf-viewer/html.md"></app-ie11-markdown>
             </div>
-          }
+          </div>
         </div>
       </div>
     </div>

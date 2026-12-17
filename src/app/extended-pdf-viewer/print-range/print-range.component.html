@@ -56,7 +56,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (printrangecomponentTab === 'printserviceprint') {
+          <div [style.display]="(printrangecomponentTab === 'printserviceprint') ? 'contents' : 'none'">
           <div class="tab-content">
 <p>You can print the PDF file by calling <code>NgxExtendedPdfViewerService.print()</code>.
               The (optional) parameter defines the print range. Limiting the print range is
@@ -108,8 +108,8 @@
             </section>
             <button class="bg-primary-500 hover:bg-primary-600 text-white font-medium py-1.5 px-3 text-sm rounded shadow mt-2" (click)="print()">NgxExtendedPdfViewerService.print()</button>
           </div>
-          }
-          @if (printrangecomponentTab === 'setprintrange') {
+          </div>
+          <div [style.display]="(printrangecomponentTab === 'setprintrange') ? 'contents' : 'none'">
           <div class="tab-content">
 <p>Calling <code>NgxExtendedPdfViewerService.setPrintRange()</code> limits
             the print range of the print button and CTRL+P. This also includes the
@@ -163,8 +163,8 @@
           </section>
           <button class="bg-primary-500 hover:bg-primary-600 text-white font-medium py-2 px-4 rounded shadow" (click)="setPrintRange()">NgxExtendedPdfViewerService.setPrintRange()</button>
           </div>
-          }
-          @if (printrangecomponentTab === 'overridebrowserprint') {
+          </div>
+          <div [style.display]="(printrangecomponentTab === 'overridebrowserprint') ? 'contents' : 'none'">
           <div class="tab-content">
 <p>Setting the attribute <code>replaceBrowserPrint</code> allows you to replace the browser default print functionality
             by printing the PDF file. No matter what your web page looks like, if <code>replaceBrowserPrint</code> is true, both
@@ -178,8 +178,8 @@
         <span>replaceBrowserPrint="true"</span>
       </label>
           </div>
-          }
-          @if (printrangecomponentTab === 'autorotation') {
+          </div>
+          <div [style.display]="(printrangecomponentTab === 'autorotation') ? 'contents' : 'none'">
           <div class="tab-content">
 <p>By default, the PDF viewer rotates landscape pages when printing. You can switch this off by setting
             <code>enablePrintAutoRotate</code> to false. This is useful if you want to print a PDF file with a mix of
@@ -190,8 +190,8 @@
         <span>enablePrintAutoRotate="true"</span>
       </label>
           </div>
-          }
-          @if (printrangecomponentTab === 'printresolution') {
+          </div>
+          <div [style.display]="(printrangecomponentTab === 'printresolution') ? 'contents' : 'none'">
           <div class="tab-content">
 <p>The attribute <code>printResolution</code> specifies the print resolution, with a default value of 150 dpi. If the specified resolution exceeds the browser's capabilities, it is adjusted downward, including a 5% margin for safety.</p>
           <div class="space-y-2">
@@ -231,7 +231,7 @@
 
       </div>
           </div>
-          }
+          </div>
         </div>
       @if (resolution) {
         <p>Your browser supports a maximum resolution of {{resolution}}</p>
@@ -266,16 +266,16 @@
           </div>
 
           <!-- Tab content -->
-          @if (codeTab === 'typescript') {
+          <div [style.display]="(codeTab === 'typescript') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown [data]="sourcecode | language : 'typescript'"> </app-ie11-markdown>
           </div>
-          }
-          @if (codeTab === 'htmltemplate') {
+          </div>
+          <div [style.display]="(codeTab === 'htmltemplate') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/print-range/html.md"> </app-ie11-markdown>
           </div>
-          }
+          </div>
         </div>
   </div>
   }

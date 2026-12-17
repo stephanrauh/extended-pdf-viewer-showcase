@@ -40,7 +40,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (activeTab === 'zoom') {
+          <div [style.display]="(activeTab === 'zoom') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown>
                 The attribute <code>[(zoom)]</code> controls the zoom level of the PDF document. If you're using two-way binding, the variable is updated when the user
@@ -88,8 +88,8 @@
                 <p>{{ resolution }}</p>
               }
             </div>
-          }
-          @if (activeTab === 'zoom-levels') {
+          </div>
+          <div [style.display]="(activeTab === 'zoom-levels') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>
                 The attributes <code>minZoom</code> and <code>maxZoom</code> limit the zoom factor you can get by pinching or by hitting the "+" or "-" button.
@@ -133,9 +133,9 @@
                 </div>
               </section>
             </div>
-          }
+          </div>
 
-          @if (activeTab === 'huge-zoom') {
+          <div [style.display]="(activeTab === 'huge-zoom') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>
                 If the resolution of the PDF is very high, the PDF viewer calculates the maximum canvas size. If the canvas size exceeds the maximum canvas
@@ -159,7 +159,7 @@
                 <p>{{ resolution }}</p>
               }
             </div>
-          }
+          </div>
         </div>
       </div>
       <div class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-3 mt-1 use-available-height flex-1 box-border max-w-[43%]">
@@ -192,16 +192,16 @@
           </div>
 
           <!-- Tab content -->
-          @if (codeTab === 'html') {
+          <div [style.display]="(codeTab === 'html') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/zoom/html.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (codeTab === 'typescript') {
+          </div>
+          <div [style.display]="(codeTab === 'typescript') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/zoom/ts.md"> </app-ie11-markdown>
             </div>
-          }
+          </div>
         </div>
       </div>
   }

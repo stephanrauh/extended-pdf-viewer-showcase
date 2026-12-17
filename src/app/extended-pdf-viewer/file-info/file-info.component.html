@@ -8,50 +8,52 @@
         </p>
         @if (fileInfo) {
           <table>
-            <tr>
-              <td>author</td>
-              <td>{{fileInfo.author}}</td>
-            </tr>
-            <tr>
-              <td>creationDate</td>
-              <td>{{fileInfo.creationDate}}</td>
-            </tr>
-            <tr>
-              <td>creator</td>
-              <td>{{fileInfo.creator}}</td>
-            </tr>
-            <tr>
-              <td>keywords</td>
-              <td>{{fileInfo.keywords}}</td>
-            </tr>
-            <tr>
-              <td>linearized</td>
-              <td>{{fileInfo.linearized}}</td>
-            </tr>
-            <tr>
-              <td>maybeFileSize</td>
-              <td>{{fileInfo.maybeFileSize}}</td>
-            </tr>
-            <tr>
-              <td>modificationDate</td>
-              <td>{{fileInfo.modificationDate}}</td>
-            </tr>
-            <tr>
-              <td>pdfFormatVersion</td>
-              <td>{{fileInfo.pdfFormatVersion}}</td>
-            </tr>
-            <tr>
-              <td>producer</td>
-              <td>{{fileInfo.producer}}</td>
-            </tr>
-            <tr>
-              <td>subject</td>
-              <td>{{fileInfo.subject}}</td>
-            </tr>
-            <tr>
-              <td>title</td>
-              <td>{{fileInfo.title}}</td>
-            </tr>
+            <tbody>
+              <tr>
+                <td>author</td>
+                <td>{{fileInfo.author}}</td>
+              </tr>
+              <tr>
+                <td>creationDate</td>
+                <td>{{fileInfo.creationDate}}</td>
+              </tr>
+              <tr>
+                <td>creator</td>
+                <td>{{fileInfo.creator}}</td>
+              </tr>
+              <tr>
+                <td>keywords</td>
+                <td>{{fileInfo.keywords}}</td>
+              </tr>
+              <tr>
+                <td>linearized</td>
+                <td>{{fileInfo.linearized}}</td>
+              </tr>
+              <tr>
+                <td>maybeFileSize</td>
+                <td>{{fileInfo.maybeFileSize}}</td>
+              </tr>
+              <tr>
+                <td>modificationDate</td>
+                <td>{{fileInfo.modificationDate}}</td>
+              </tr>
+              <tr>
+                <td>pdfFormatVersion</td>
+                <td>{{fileInfo.pdfFormatVersion}}</td>
+              </tr>
+              <tr>
+                <td>producer</td>
+                <td>{{fileInfo.producer}}</td>
+              </tr>
+              <tr>
+                <td>subject</td>
+                <td>{{fileInfo.subject}}</td>
+              </tr>
+              <tr>
+                <td>title</td>
+                <td>{{fileInfo.title}}</td>
+              </tr>
+            </tbody>
           </table>
         }
       </div>
@@ -82,16 +84,16 @@
           </div>
 
         <!-- Tab content -->
-        @if (activeTab === 'html') {
+        <div [style.display]="(activeTab === 'html') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/file-info/html.md"> </app-ie11-markdown>
         </div>
-          }
-        @if (activeTab === 'typescript') {
+          </div>
+        <div [style.display]="(activeTab === 'typescript') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/file-info/ts.md"> </app-ie11-markdown>
         </div>
-          }
+          </div>
       </div>
       </div>
     </div>

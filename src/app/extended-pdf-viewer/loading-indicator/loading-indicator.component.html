@@ -19,7 +19,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (loadingindicatorcomponentTab === 'customloadingindicator') {
+          <div [style.display]="(loadingindicatorcomponentTab === 'customloadingindicator') ? 'contents' : 'none'">
           <div class="tab-content">
 <p>While there is a loading indicator in pdf.js, there's a good reason to implement your own loading indicator. The default
               indicator is triggered only once (but not when you load a new document), and it only shows the loading phase, excluding the
@@ -30,7 +30,7 @@
             </p>
             <p>Note on the demo: I've delayed both loading and rendering, otherwise you'd miss the loading indicator.</p>
           </div>
-          }
+          </div>
         </div>
       </div>
   <div class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-6 mt-1 flex-1 box-border max-w-[58%]">
@@ -69,21 +69,21 @@
           </div>
 
           <!-- Tab content -->
-          @if (codeTab === 'htmltemplate') {
+          <div [style.display]="(codeTab === 'htmltemplate') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/loading-indicator/html.md"> </app-ie11-markdown>
           </div>
-          }
-          @if (codeTab === 'typescript') {
+          </div>
+          <div [style.display]="(codeTab === 'typescript') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/loading-indicator/ts.md"> </app-ie11-markdown>
           </div>
-          }
-          @if (codeTab === 'css') {
+          </div>
+          <div [style.display]="(codeTab === 'css') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/loading-indicator/css.md"> </app-ie11-markdown>
           </div>
-          }
+          </div>
         </div>
       </div>
     </div>

@@ -36,7 +36,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (pdfjsversionscomponentTab === 'aboutthebleedingedgebranch') {
+          <div [style.display]="(pdfjsversionscomponentTab === 'aboutthebleedingedgebranch') ? 'contents' : 'none'">
           <div class="tab-content">
 <p>
           ngx-extended-pdf-viewer ships with two versions of pdf.js:
@@ -51,21 +51,21 @@
           You can switch to the newer version either by modifying the <code>angular.json</code> or
           by setting <code>pdfDefaultOptions.assetsFolder</code>.
           </div>
-          }
-          @if (pdfjsversionscomponentTab === 'nonstandardfolderlayouts') {
+          </div>
+          <div [style.display]="(pdfjsversionscomponentTab === 'nonstandardfolderlayouts') ? 'contents' : 'none'">
           <div class="tab-content">
 <p>The option <code>pdfDefaultOptions.assetsFolder</code> also allows to use a non-standard project directory layout.
         If you want to put the pdf.js assets in a different folder, <code>pdfDefaultOptions.assetsFolder</code> is your friend.</p>
           </div>
-          }
-          @if (pdfjsversionscomponentTab === 'liveupdatenotsupported') {
+          </div>
+          <div [style.display]="(pdfjsversionscomponentTab === 'liveupdatenotsupported') ? 'contents' : 'none'">
           <div class="tab-content">
 <p>Note that it's not possible to change the pdf.js engine at runtime. You need to set it
           before <code>&lt;ngx-extended-pdf-viewer/&gt;</code> is loaded. This demo uses the
           "bleeding edge" version of pdf.js after a full-page reload (i.e. after hitting the F5 key).
         </p>
           </div>
-          }
+          </div>
         </div>
 
 
@@ -106,21 +106,21 @@
           </div>
 
           <!-- Tab content -->
-          @if (codeTab === 'typescript') {
+          <div [style.display]="(codeTab === 'typescript') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/pdfjs-versions/ts.md"> </app-ie11-markdown>
           </div>
-          }
-          @if (codeTab === 'htmltemplate') {
+          </div>
+          <div [style.display]="(codeTab === 'htmltemplate') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/pdfjs-versions/html.md"> </app-ie11-markdown>
           </div>
-          }
-          @if (codeTab === 'angularjson') {
+          </div>
+          <div [style.display]="(codeTab === 'angularjson') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/pdfjs-versions/angular.json.md"> </app-ie11-markdown>
           </div>
-          }
+          </div>
         </div>
   </div>
 </div>

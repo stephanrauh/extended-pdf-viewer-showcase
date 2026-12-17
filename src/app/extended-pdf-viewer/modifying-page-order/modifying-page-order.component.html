@@ -42,15 +42,15 @@
           </button>
         </div>
 
-        @if (demoTab === 'reorder') {
+        <div [style.display]="(demoTab === 'reorder') ? 'contents' : 'none'">
           <p>Users can modify the page order of the PDF file:</p>
           <ul>
             <li>Open the sidebar and drag-and-drop a thumbnail to reorder pages.</li>
             <li>The toolbar offers buttons to move the current page up or down.</li>
           </ul>
           <p>Enable it with the <code>[enablePageReordering]</code> attribute. The toolbar buttons are invisible by default &mdash; show them with <code>[showMovePageButton]="true"</code>.</p>
-        }
-        @if (demoTab === 'splitMerge') {
+        </div>
+        <div [style.display]="(demoTab === 'splitMerge') ? 'contents' : 'none'">
           <p>The split &amp; merge feature lets users copy, cut, delete, and export selected pages as a new PDF.</p>
           <ul>
             <li>Select pages using the checkboxes next to each thumbnail.</li>
@@ -59,8 +59,8 @@
           </ul>
           <p>Enable it with the <code>[enableSplitMerge]</code> attribute.</p>
           <p><strong>Note:</strong> This is an experimental feature from pdf.js. It may change in future versions.</p>
-        }
-        @if (demoTab === 'merge') {
+        </div>
+        <div [style.display]="(demoTab === 'merge') ? 'contents' : 'none'">
           <p>The merge feature adds an "Add file" button above the thumbnails. Users can pick another PDF or an image and append its pages to the current document.</p>
           <ul>
             <li>Open the sidebar and click the "Add file" button in the header.</li>
@@ -70,8 +70,8 @@
           </ul>
           <p>Enable it with the <code>[enableMerge]</code> attribute.</p>
           <p><strong>Note:</strong> Introduced in pdf.js 6.0 and still experimental upstream. It may change in future versions.</p>
-        }
-        @if (demoTab === 'api') {
+        </div>
+        <div [style.display]="(demoTab === 'api') ? 'contents' : 'none'">
           <p>
             <code>NgxExtendedPdfViewerService</code> lets you do the same thing from your code &mdash; and more: the
             &quot;Add file&quot; button always inserts <em>after</em> the current page, but
@@ -118,7 +118,7 @@
             reordered in the sidebar keep their position. Use <code>getCurrentDocumentAsBlob()</code> if you want to
             store the result.
           </p>
-        }
+        </div>
       </div>
       <div class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-6 mt-1 flex-1 box-border max-w-[58%]">
         <div class="w-full">
@@ -147,7 +147,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (activeTab === 'html') {
+          <div [style.display]="(activeTab === 'html') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown [src]="
                 demoTab === 'splitMerge' ? '/assets/extended-pdf-viewer/modifying-page-order/html-split-merge.md' :
@@ -155,14 +155,14 @@
                 demoTab === 'api' ? '/assets/extended-pdf-viewer/modifying-page-order/html-api.md' :
                 '/assets/extended-pdf-viewer/modifying-page-order/html.md'"> </app-ie11-markdown>
             </div>
-          }
-          @if (activeTab === 'typescript') {
+          </div>
+          <div [style.display]="(activeTab === 'typescript') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown [src]="demoTab === 'api'
                 ? '/assets/extended-pdf-viewer/modifying-page-order/ts-api.md'
                 : '/assets/extended-pdf-viewer/modifying-page-order/ts.md'"> </app-ie11-markdown>
             </div>
-          }
+          </div>
         </div>
       </div>
     </div>

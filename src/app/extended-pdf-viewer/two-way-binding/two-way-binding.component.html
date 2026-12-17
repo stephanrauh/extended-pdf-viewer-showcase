@@ -37,7 +37,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (selectedTab === 0) {
+          <div [style.display]="(selectedTab === 0) ? 'contents' : 'none'">
           <div class="tab-content">
             <p>
               Many properties of ngx-extended-pdf-viewer support two-way binding.
@@ -131,8 +131,8 @@
               </div>
             </div>
             </div>
-          }
-          @if (selectedTab === 1) {
+          </div>
+          <div [style.display]="(selectedTab === 1) ? 'contents' : 'none'">
           <div class="tab-content">
             <p>The page is the page number. It always starts with 1.</p>
             <p>
@@ -164,14 +164,14 @@
               </div>
             </div>
           </div>
-          }
-          @if (selectedTab === 2) {
+          </div>
+          <div [style.display]="(selectedTab === 2) ? 'contents' : 'none'">
           <div class="tab-content">
             <p>ngx-extended-pdf-viewer offers two-way binding between Angular attributes and Acroforms embedded in your PDF. Please visit the
               <a [routerLink]="'/extended-pdf-viewer/forms'">dedicated demo</a>.
             </p>
           </div>
-          }
+          </div>
         </div>
       </div>
       <div class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-4 mt-1 flex-1 box-border max-w-[53%]">
@@ -201,16 +201,16 @@
           </div>
 
           <!-- Tab content -->
-          @if (codeTab === 'html') {
+          <div [style.display]="(codeTab === 'html') ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/two-way-binding/html.md"> </app-ie11-markdown>
           </div>
-          }
-          @if (codeTab === 'typescript') {
+          </div>
+          <div [style.display]="(codeTab === 'typescript') ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/two-way-binding/ts.md"> </app-ie11-markdown>
           </div>
-          }
+          </div>
         </div>
       </div>
     </div>

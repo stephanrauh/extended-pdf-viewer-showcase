@@ -39,7 +39,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (hidingbuttonscomponentTab === 'simpledemo') {
+          <div [style.display]="(hidingbuttonscomponentTab === 'simpledemo') ? 'contents' : 'none'">
           <div class="tab-content">
 <p>You can hide every button of the toolbar and every menu item of the secondary menu.</p>
 
@@ -215,36 +215,36 @@
           <div style="margin-top: 8px;">
           </div>
           </div>
-          }
-          @if (hidingbuttonscomponentTab === 'responsivedesign') {
+          </div>
+          <div [style.display]="(hidingbuttonscomponentTab === 'responsivedesign') ? 'contents' : 'none'">
           <div class="tab-content">
 <p>Are you looking for the tabs that used to be here? The responsive design demos have moved <a
               href="/responsive-design">to a dedicated page</a>.</p>
           </div>
-          }
-          @if (hidingbuttonscomponentTab === 'responsivecustombuttons') {
+          </div>
+          <div [style.display]="(hidingbuttonscomponentTab === 'responsivecustombuttons') ? 'contents' : 'none'">
           <div class="tab-content">
 <p>The live demo is on <a href="/extended-pdf-viewer/custom-toolbar">the custom toolbar page.</a></p>
           <app-ie11-markdown src="/assets/extended-pdf-viewer/responsive-design/custom-buttons.md"> </app-ie11-markdown>
           </div>
-          }
+          </div>
         </div>
-    @if (currentTab === 0) {
+    <div [style.display]="(currentTab === 0) ? 'contents' : 'none'">
 <div class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-3 mt-1"
       [style]="'flex: 1 1 100%; box-sizing: border-box; max-width:'+codeWidth">
       <div class="source-code-container">
         <app-ie11-markdown [data]="sourcecode | language : 'html'"> </app-ie11-markdown>
       </div>
     </div>
-    }
-    @if (currentTab === 1) {
+    </div>
+    <div [style.display]="(currentTab === 1) ? 'contents' : 'none'">
 <div class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-3 mt-1"
       [style]="'flex: 1 1 100%; box-sizing: border-box; max-width:'+codeWidth">
       <div class="source-code-container">
         <app-ie11-markdown src="/assets/extended-pdf-viewer/hiding-buttons/ts.md"> </app-ie11-markdown>
       </div>
     </div>
-    }
+    </div>
         </div>
 
   }

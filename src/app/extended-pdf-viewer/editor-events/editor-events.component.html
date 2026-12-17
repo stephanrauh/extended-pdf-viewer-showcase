@@ -62,19 +62,19 @@
           </div>
 
           <!-- Tab content -->
-          @if (activeTab === 'html') {
+          <div [style.display]="(activeTab === 'html') ? 'contents' : 'none'">
             <div class="tab-content">
               You can listen to the events of the annotation editors (i.e. the highlight tool and adding images, drawing, and text). Note that many events are
               fired when committing the annotation.
               <app-ie11-markdown src="/assets/extended-pdf-viewer/editor-events/html.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (activeTab === 'typescript') {
+          </div>
+          <div [style.display]="(activeTab === 'typescript') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/editor-events/ts.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (activeTab === 'hidePopup') {
+          </div>
+          <div [style.display]="(activeTab === 'hidePopup') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>Use case: when the user is drawing or highlighting text, the editor options block a part of the PDF file.
                 So how can we hide the editor options while drawing? Editor events to the rescue!
@@ -88,8 +88,8 @@
               </p>
               <app-ie11-markdown src="/assets/extended-pdf-viewer/editor-events/hide-popup.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (activeTab === 'eventTypes') {
+          </div>
+          <div [style.display]="(activeTab === 'eventTypes') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>The <code>event.type</code> field tells you what happened. These are the possible values:</p>
               <table class="table table-sm">
@@ -116,8 +116,8 @@
                 </tbody>
               </table>
             </div>
-          }
-          @if (activeTab === 'screenshot') {
+          </div>
+          <div [style.display]="(activeTab === 'screenshot') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>
                 A frequent question (see
@@ -168,7 +168,7 @@
 
               <app-ie11-markdown src="/assets/extended-pdf-viewer/editor-events/screenshot.md"> </app-ie11-markdown>
             </div>
-          }
+          </div>
         </div>
       </div>
       <div class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-6 mt-1 flex-1 box-border max-w-[50%]">

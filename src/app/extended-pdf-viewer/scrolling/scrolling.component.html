@@ -32,7 +32,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (scrollingcomponentTab === 'regularpdffiles') {
+          <div [style.display]="(scrollingcomponentTab === 'regularpdffiles') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>
                 The recommended approaches to scrolling are using <code>[page]</code> and <code>[nameddest]</code>. If you want to scroll within a page, there's
@@ -81,8 +81,8 @@
                 </button>
               </div>
             </div>
-          }
-          @if (scrollingcomponentTab === 'cornercases') {
+          </div>
+          <div [style.display]="(scrollingcomponentTab === 'cornercases') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>
                 The <code>left</code> parameter can be confusing, especially if your PDF document features both landscape and portrait pages. In theory, the
@@ -148,7 +148,7 @@
                 </button>
               </div>
             </div>
-          }
+          </div>
         </div>
       </div>
       <div
@@ -182,16 +182,16 @@
           </div>
 
           <!-- Tab content -->
-          @if (codeTab === 'htmltemplate') {
+          <div [style.display]="(codeTab === 'htmltemplate') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/scrolling/html.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (codeTab === 'typescript') {
+          </div>
+          <div [style.display]="(codeTab === 'typescript') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/scrolling/ts.md"> </app-ie11-markdown>
             </div>
-          }
+          </div>
         </div>
       </div>
     </div>

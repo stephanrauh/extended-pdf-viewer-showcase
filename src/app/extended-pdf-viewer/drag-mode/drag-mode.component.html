@@ -54,16 +54,16 @@
         </div>
       </div>
 
-      @if (activeTab === 'html') {
+      <div [style.display]="(activeTab === 'html') ? 'contents' : 'none'">
         <div class="tab-content">
           <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/drag-mode/html.md"> </app-ie11-markdown>
         </div>
-      }
-      @if (activeTab === 'typescript') {
+      </div>
+      <div [style.display]="(activeTab === 'typescript') ? 'contents' : 'none'">
         <div class="tab-content">
           <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/drag-mode/ts.md"> </app-ie11-markdown>
         </div>
-      }
+      </div>
     </div>
   </div>
   }

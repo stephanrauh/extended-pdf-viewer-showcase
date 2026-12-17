@@ -52,7 +52,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (signaturescomponentTab === 'signatureswithoutverification') {
+          <div [style.display]="(signaturescomponentTab === 'signatureswithoutverification') ? 'contents' : 'none'">
             <div class="tab-content">
               <p><b>Using this feature is dangerous!</b></p>
               <p>
@@ -69,8 +69,8 @@
         <span>show signature</span>
       </label>
             </div>
-          }
-          @if (signaturescomponentTab === 'signatureeditor') {
+          </div>
+          <div [style.display]="(signaturescomponentTab === 'signatureeditor') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>
                 Starting with ngx-extended-pdf-viewer 24, there's a "signature editor". There's a catch: these signatures aren't PDF signatures, they are merely
@@ -82,8 +82,8 @@
               </ul>
               <p>By default, the signature editor is disabled. You can enable it with <code>pdfDefaultOptions.enableSignatureEditor = true;</code>.</p>
             </div>
-          }
-          @if (signaturescomponentTab === 'verifyingsignatures') {
+          </div>
+          <div [style.display]="(signaturescomponentTab === 'verifyingsignatures') ? 'contents' : 'none'">
             <div class="tab-content">
               <!-- The controls come first on purpose: the explanation below is long
                    enough to push them under the fold otherwise. -->
@@ -133,8 +133,8 @@
                 implement it. So treat the panel as a convenience, not as proof, and point your users to a desktop PDF reader whenever the answer really matters.
               </p>
             </div>
-          }
-          @if (signaturescomponentTab === 'unverifiedsignaturesandsecurityconsiderations') {
+          </div>
+          <div [style.display]="(signaturescomponentTab === 'unverifiedsignaturesandsecurityconsiderations') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>
                 The base library, pdf.js, has only recently activated support for signatures. The team had a long-standing policy not to support signatures
@@ -151,7 +151,7 @@
                 the file in Acrobat Reader to see if the signature is valid or fraud.
               </p>
             </div>
-          }
+          </div>
         </div>
       </div>
       <div
@@ -185,16 +185,16 @@
           </div>
 
           <!-- Tab content -->
-          @if (codeTab === 'htmltemplate') {
+          <div [style.display]="(codeTab === 'htmltemplate') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/signatures/html.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (codeTab === 'typescript') {
+          </div>
+          <div [style.display]="(codeTab === 'typescript') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/signatures/ts.md"> </app-ie11-markdown>
             </div>
-          }
+          </div>
         </div>
       </div>
     </div>

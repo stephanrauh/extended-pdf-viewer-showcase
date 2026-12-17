@@ -37,7 +37,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (defaultoptionscomponentTab === 'overview') {
+          <div [style.display]="(defaultoptionscomponentTab === 'overview') ? 'contents' : 'none'">
           <div class="tab-content">
 <p>
               You can fine-tune the behavior of the PDF viewer by modifying the default options. The full list of
@@ -53,7 +53,7 @@
             </p>
             <app-ie11-markdown src="/assets/extended-pdf-viewer/default-options/options.md"></app-ie11-markdown>
           </div>
-          }
+          </div>
           <div class="tab-content" [hidden]="defaultoptionscomponentTab !== 'availableoptions'">
 <angular2-smart-table [settings]="tableSettings" [source]="availableOptions"></angular2-smart-table>
           </div>
@@ -89,16 +89,16 @@
           </div>
 
           <!-- Tab content -->
-          @if (codeTab === 'htmltemplate') {
+          <div [style.display]="(codeTab === 'htmltemplate') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/default-options/html.md"> </app-ie11-markdown>
           </div>
-          }
-          @if (codeTab === 'typescript') {
+          </div>
+          <div [style.display]="(codeTab === 'typescript') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/default-options/ts.md"> </app-ie11-markdown>
           </div>
-          }
+          </div>
         </div>
             </div>
           </div>

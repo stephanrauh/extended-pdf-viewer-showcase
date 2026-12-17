@@ -178,6 +178,9 @@ export class SimpleComponent implements OnDestroy {
     pdfDefaultOptions.rangeChunkSize = 1024 * 256;
     effect(() => {
       this.PDFViewerApplication = notificationService.onPDFJSInitSignal();
+      if (typeof document === 'undefined') {
+        return; // prerendering
+      }
       setTimeout(
         () =>
           document.querySelector('#primaryZoomIn')?.addEventListener('click', () => {

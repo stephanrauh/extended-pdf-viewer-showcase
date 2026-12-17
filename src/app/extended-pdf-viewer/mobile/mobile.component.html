@@ -32,7 +32,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (mobilecomponentTab === 'mobilemode') {
+          <div [style.display]="(mobilecomponentTab === 'mobilemode') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown>
                 The attribute <code>mobileFriendlyZoom</code> makes the toolbar larger, making it easier to use the PDF viewer on smartphones and tablet PCs. Usually it's
@@ -66,8 +66,8 @@
                 </label>
               </div>
             </div>
-          }
-          @if (mobilecomponentTab === 'responsivedesign') {
+          </div>
+          <div [style.display]="(mobilecomponentTab === 'responsivedesign') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>
                 ngx-extended-pdf-viewer uses dynamic CSS rules to show as many buttons as possible in the toolbar. If there are too many buttons, they are
@@ -82,7 +82,7 @@
                 toolbar buttons start vanishing again.
               </p>
             </div>
-          }
+          </div>
         </div>
       </div>
       <div class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-6 mt-1 flex-1 box-border max-w-[48%]">
@@ -114,16 +114,16 @@
           </div>
 
           <!-- Tab content -->
-          @if (codeTab === 'htmltemplate') {
+          <div [style.display]="(codeTab === 'htmltemplate') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/mobile/html.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (codeTab === 'typescript') {
+          </div>
+          <div [style.display]="(codeTab === 'typescript') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/mobile/ts.md"> </app-ie11-markdown>
             </div>
-          }
+          </div>
         </div>
       </div>
     </div>

@@ -52,7 +52,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (linkscomponentTab === 'defaultlinktargets') {
+          <div [style.display]="(linkscomponentTab === 'defaultlinktargets') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>Choose a link target:</p>
               <div class="space-y-1">
@@ -79,8 +79,8 @@
               </div>
               <p>The link target is only considered at render time. So this demo forces a reload when you choose a different option.</p>
             </div>
-          }
-          @if (linkscomponentTab === 'description') {
+          </div>
+          <div [style.display]="(linkscomponentTab === 'description') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>There are several kinds of links:</p>
               <ul>
@@ -97,8 +97,8 @@
                 <li>Use the <code>defaultOptions</code> to override the default for <code>externalLinkTarget</code>.</li>
               </ul>
             </div>
-          }
-          @if (linkscomponentTab === 'deactivatinglinks') {
+          </div>
+          <div [style.display]="(linkscomponentTab === 'deactivatinglinks') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>
                 You can manipulate links using the <code>annotationLayerRendered</code> event. This demo deactivates the links. Note you can't modify the appearance of the
@@ -107,8 +107,8 @@
                 to react to those.
               </p>
             </div>
-          }
-          @if (linkscomponentTab === 'autodetected') {
+          </div>
+          <div [style.display]="(linkscomponentTab === 'autodetected') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>
                 PDF files can contain explicit link annotations, but pdf.js also auto-detects URLs and email addresses in the visible text and turns them into
@@ -152,7 +152,7 @@
                 </div>
               </div>
             </div>
-          }
+          </div>
         </div>
       </div>
       <div
@@ -187,36 +187,36 @@
         </div>
 
         <!-- Tab content -->
-        @if (codeTab === 'typescript' && linkscomponentTab === 'deactivatinglinks') {
+        <div [style.display]="(codeTab === 'typescript' && linkscomponentTab === 'deactivatinglinks') ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown src="/assets/extended-pdf-viewer/links/ts2.md"></app-ie11-markdown>
           </div>
-        }
-        @if (codeTab === 'html' && linkscomponentTab === 'deactivatinglinks') {
+        </div>
+        <div [style.display]="(codeTab === 'html' && linkscomponentTab === 'deactivatinglinks') ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown src="/assets/extended-pdf-viewer/links/html2.md"></app-ie11-markdown>
           </div>
-        }
-        @if (codeTab === 'typescript' && (linkscomponentTab === 'defaultlinktargets' || linkscomponentTab === 'description')) {
+        </div>
+        <div [style.display]="(codeTab === 'typescript' && (linkscomponentTab === 'defaultlinktargets' || linkscomponentTab === 'description')) ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown [data]="sourcecode | language: 'typescript'"></app-ie11-markdown>
           </div>
-        }
-        @if (codeTab === 'html' && (linkscomponentTab === 'defaultlinktargets' || linkscomponentTab === 'description')) {
+        </div>
+        <div [style.display]="(codeTab === 'html' && (linkscomponentTab === 'defaultlinktargets' || linkscomponentTab === 'description')) ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown src="/assets/extended-pdf-viewer/links/html.md"></app-ie11-markdown>
           </div>
-        }
-        @if (codeTab === 'typescript' && linkscomponentTab === 'autodetected') {
+        </div>
+        <div [style.display]="(codeTab === 'typescript' && linkscomponentTab === 'autodetected') ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown src="/assets/extended-pdf-viewer/links/ts-autodetected.md"></app-ie11-markdown>
           </div>
-        }
-        @if (codeTab === 'html' && linkscomponentTab === 'autodetected') {
+        </div>
+        <div [style.display]="(codeTab === 'html' && linkscomponentTab === 'autodetected') ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown src="/assets/extended-pdf-viewer/links/html-autodetected.md"></app-ie11-markdown>
           </div>
-        }
+        </div>
       </div>
     </div>
   }

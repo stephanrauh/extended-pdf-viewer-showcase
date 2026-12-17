@@ -52,18 +52,18 @@
           </div>
         </div>
 
-        @if (codeTab === 'html') {
+        <div [style.display]="(codeTab === 'html') ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/hidden-tabs/html.md">
             </app-ie11-markdown>
           </div>
-        }
-        @if (codeTab === 'typescript') {
+        </div>
+        <div [style.display]="(codeTab === 'typescript') ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/hidden-tabs/ts.md">
             </app-ie11-markdown>
           </div>
-        }
+        </div>
       </div>
     </div>
   </div>

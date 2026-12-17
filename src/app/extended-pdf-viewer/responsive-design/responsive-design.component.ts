@@ -1,4 +1,4 @@
-import { Component, inject, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { NgxExtendedPdfViewerComponent, NgxExtendedPdfViewerService, ResponsiveVisibility, PdfBreakpoints, NgxExtendedPdfViewerModule } from 'ngx-extended-pdf-viewer';
 import { SetMinifiedLibraryUsageDirective } from '../../shared/set-minified-library-usage.directive';
 import { FullscreenService } from '../../services/fullscreen.service';
@@ -134,6 +134,43 @@ export class ResponsiveDesignComponent {
 
   private triggerToolbarUpdate(): void {
     this.pdfViewer()?.onResize();
+    this.updateActiveBreakpoints();
+  }
+
+  /** The breakpoints whose buttons are visible, or undefined before the viewer has a toolbar. */
+  public readonly activeBreakpoints = signal<string[] | undefined>(undefined);
+
+  private toolbarObserver?: ResizeObserver;
+
+  private readonly host = inject(ElementRef<HTMLElement>);
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.toolbarObserver?.disconnect());
+  }
+
+  public observeToolbar(): void {
+    const toolbar = this.toolbar();
+    if (toolbar && !this.toolbarObserver) {
+      this.toolbarObserver = new ResizeObserver(() => this.updateActiveBreakpoints());
+      this.toolbarObserver.observe(toolbar);
+    }
+  }
+
+  private toolbar(): HTMLElement | null {
+    return this.host.nativeElement.querySelector('ngx-extended-pdf-viewer #toolbarViewer');
+  }
+
+  /**
+   * The library hides the buttons of a breakpoint when the toolbar is no wider than the breakpoint.
+   * Its CSS only applies inside the viewer, so the demo can't use the library's CSS classes to show this.
+   */
+  private updateActiveBreakpoints(): void {
+    const width = this.toolbar()?.clientWidth;
+    if (!width) {
+      return;
+    }
+    const breakpoints = { xs: PdfBreakpoints.xs, sm: PdfBreakpoints.sm, md: PdfBreakpoints.md, lg: PdfBreakpoints.lg, xl: PdfBreakpoints.xl, xxl: PdfBreakpoints.xxl, xxxl: PdfBreakpoints.xxxl };
+    this.activeBreakpoints.set(Object.entries(breakpoints).filter(([, value]) => width > value).map(([name]) => name));
   }
 
   public settingsWidth = "60%";

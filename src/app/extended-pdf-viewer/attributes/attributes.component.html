@@ -25,7 +25,7 @@
           </div>
 
         <!-- Tab content -->
-        @if (activeTab === 'attributes') {
+        <div [style.display]="(activeTab === 'attributes') ? 'contents' : 'none'">
           <div class="tab-content">
 <h1>Attributes, events, and attributes with two-way-binding</h1>
       <h2>Legend:</h2>
@@ -46,8 +46,8 @@
 
       <angular2-smart-table [settings]="attributeTableSettings" [source]="attributesSource"></angular2-smart-table>
         </div>
-          }
-        @if (activeTab === 'low-level-api') {
+          </div>
+        <div [style.display]="(activeTab === 'low-level-api') ? 'contents' : 'none'">
           <div class="tab-content">
 <h1>Accessing the base library directly</h1>
       <p>
@@ -61,7 +61,7 @@
       </p>
       <angular2-smart-table [settings]="lowLevelApiTableSettings" [source]="lowLevelApiSource"></angular2-smart-table>
         </div>
-          }
+          </div>
       </div>
 
 </div>

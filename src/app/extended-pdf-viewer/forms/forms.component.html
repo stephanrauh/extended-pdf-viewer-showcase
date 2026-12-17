@@ -64,7 +64,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (leftTab === 0) {
+          <div [style.display]="(leftTab === 0) ? 'contents' : 'none'">
           <div class="tab-content">
 <p class="text-sm mb-3">
               <b>Configuration:</b><br />
@@ -186,8 +186,8 @@
               </div>
             </div>
           </div>
-          }
-          @if (leftTab === 1) {
+          </div>
+          <div [style.display]="(leftTab === 1) ? 'contents' : 'none'">
           <div class="tab-content">
 <p>
               Checkboxes and radiobuttons are remarkable flexible in PDF forms:
@@ -206,8 +206,8 @@
               href="https://github.com/stephanrauh/extended-pdf-viewer-showcase/tree/main/src/app/extended-pdf-viewer/forms">https://github.com/stephanrauh/extended-pdf-viewer-showcase/tree/main/src/app/extended-pdf-viewer/forms</a>.
             </p>
           </div>
-          }
-          @if (leftTab === 2) {
+          </div>
+          <div [style.display]="(leftTab === 2) ? 'contents' : 'none'">
           <div class="tab-content">
 <p>
               The "job experience" field of the live demo shows a corner case. The Angular application shows a different value than the form when loading the
@@ -222,8 +222,8 @@
               <code>[formData]</code> until the page has been rendered.
             </p>
           </div>
-          }
-          @if (leftTab === 3) {
+          </div>
+          <div [style.display]="(leftTab === 3) ? 'contents' : 'none'">
           <div class="tab-content">
 <p>You can access low-level form data using <code>NgxExtendedPdfViewerService.getFormData().</code></p>
             <p>You can use this demo to find out the names of the fields in the PDF file.</p>
@@ -235,25 +235,27 @@
             </section>
             @if (rawFormData) {
               <table>
-                <tr>
-                  <td>Name</td>
-                  <td>Coordinates<br />(0, 0) = bottom left</td>
-                  <td>Page number</td>
-                  <td>Json (a small selection)</td>
-                </tr>
-                @for (field of rawFormData; track field) {
+                <tbody>
                   <tr>
-                    <td>{{ field.fieldName }}</td>
-                    <td>{{ field.rect }}</td>
-                    <td>{{ field.pageNumber }}</td>
-                    <td>{{ field | json }}</td>
+                    <td>Name</td>
+                    <td>Coordinates<br />(0, 0) = bottom left</td>
+                    <td>Page number</td>
+                    <td>Json (a small selection)</td>
                   </tr>
-                }
+                  @for (field of rawFormData; track field) {
+                    <tr>
+                      <td>{{ field.fieldName }}</td>
+                      <td>{{ field.rect }}</td>
+                      <td>{{ field.pageNumber }}</td>
+                      <td>{{ field | json }}</td>
+                    </tr>
+                  }
+                </tbody>
               </table>
             }
           </div>
-          }
-          @if (leftTab === 4) {
+          </div>
+          <div [style.display]="(leftTab === 4) ? 'contents' : 'none'">
           <div class="tab-content">
 <p>You can download the PDF file as a BLOB. The user can fill the PDF form, and you can download the file containing the user's input.</p>
             <section class="section mt-1 mb-2">
@@ -265,8 +267,8 @@
               <p>{{ downloaded }}</p>
             }
           </div>
-          }
-          @if (leftTab === 5) {
+          </div>
+          <div [style.display]="(leftTab === 5) ? 'contents' : 'none'">
           <div class="tab-content">
 <p>ngx-extended-pdf-viewer supports XFA forms. These forms are organizing their fields in a tree structure. This
               tree structure shows in the field names reported by <code>(formData)</code>. The field names are
@@ -326,7 +328,7 @@
           }
         </div>
           </div>
-          }
+          </div>
         </div>
   </div>
   <div class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-3 mt-1 flex-1 box-border max-w-[38%]">
@@ -393,36 +395,36 @@
           </div>
 
           <!-- Tab content -->
-          @if (selectedTab === 0) {
+          <div [style.display]="(selectedTab === 0) ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/forms/html.md"> </app-ie11-markdown>
           </div>
-          }
-          @if (selectedTab === 1) {
+          </div>
+          <div [style.display]="(selectedTab === 1) ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/forms/ts.md"> </app-ie11-markdown>
           </div>
-          }
-          @if (selectedTab === 2) {
+          </div>
+          <div [style.display]="(selectedTab === 2) ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/forms/html-corner.md"> </app-ie11-markdown>
           </div>
-          }
-          @if (selectedTab === 3) {
+          </div>
+          <div [style.display]="(selectedTab === 3) ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/forms/ts-corner.md"> </app-ie11-markdown>
           </div>
-          }
-          @if (selectedTab === 4) {
+          </div>
+          <div [style.display]="(selectedTab === 4) ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/forms/ts2.md"> </app-ie11-markdown>
           </div>
-          }
-          @if (selectedTab === 5) {
+          </div>
+          <div [style.display]="(selectedTab === 5) ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/forms/ts3.md"> </app-ie11-markdown>
           </div>
-          }
+          </div>
         </div>
 </div>
 

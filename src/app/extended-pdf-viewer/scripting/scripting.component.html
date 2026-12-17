@@ -30,7 +30,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (leftCardTab === 'scripting') {
+          <div [style.display]="(leftCardTab === 'scripting') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>
                 pdf.js ships with a JavaScript engine that's emulating JavaScript in a sandbox (QuickJS). That's reducing the security risk considerably. Read
@@ -48,19 +48,21 @@
                 <span>enable JavaScript (forces reload)</span>
               </label>
             </div>
-          }
-          @if (leftCardTab === 'catalog-js') {
+          </div>
+          <div [style.display]="(leftCardTab === 'catalog-js') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>
                 A PDF file can carry JavaScript in four different places, and each of them runs at a different moment. The document below has all of them,
                 and every script writes one line into the log field - so you can watch the order of events as it happens.
               </p>
               <table class="action-table">
-                <tr><th>Where</th><th>When it runs</th></tr>
-                <tr><td><code>/Names /JavaScript</code></td><td>document-level script, when the file is opened</td></tr>
-                <tr><td><code>/OpenAction</code></td><td>when the file is opened</td></tr>
-                <tr><td><code>/AA</code> in the catalog</td><td>WillPrint, DidPrint, WillSave, DidSave, WillClose*</td></tr>
-                <tr><td><code>/AA</code> on a page</td><td>PageOpen, PageClose - scroll to page 2</td></tr>
+                <tbody>
+                  <tr><th>Where</th><th>When it runs</th></tr>
+                  <tr><td><code>/Names /JavaScript</code></td><td>document-level script, when the file is opened</td></tr>
+                  <tr><td><code>/OpenAction</code></td><td>when the file is opened</td></tr>
+                  <tr><td><code>/AA</code> in the catalog</td><td>WillPrint, DidPrint, WillSave, DidSave, WillClose*</td></tr>
+                  <tr><td><code>/AA</code> on a page</td><td>PageOpen, PageClose - scroll to page 2</td></tr>
+                </tbody>
               </table>
               <p>These two flags decide which of them ngx-extended-pdf-viewer lets through:</p>
               <ul>
@@ -106,7 +108,7 @@
                 </label>
               </div>
             </div>
-          }
+          </div>
         </div>
       </div>
       <div class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-6 mt-1 use-available-height flex-1 box-border max-w-[38%]">
@@ -138,16 +140,16 @@
           </div>
 
           <!-- Tab content -->
-          @if (activeTab === 'html') {
+          <div [style.display]="(activeTab === 'html') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/scripting/html.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (activeTab === 'typescript') {
+          </div>
+          <div [style.display]="(activeTab === 'typescript') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/scripting/ts.md"> </app-ie11-markdown>
             </div>
-          }
+          </div>
         </div>
       </div>
     </div>

@@ -28,7 +28,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (keyboardcomponentTab === 'documentation') {
+          <div [style.display]="(keyboardcomponentTab === 'documentation') ? 'contents' : 'none'">
           <div class="tab-content">
 <p>
               The PDF viewer can be controlled by the keyboard. If necessary, you can disable the key bindings, either globally or only certain
@@ -51,8 +51,8 @@
               ngx-extended-pdf-viewer nor your application can use or block them.
             </p>
           </div>
-          }
-          @if (keyboardcomponentTab === 'demo') {
+          </div>
+          <div [style.display]="(keyboardcomponentTab === 'demo') ? 'contents' : 'none'">
           <div class="tab-content">
 <p>See how the demo reacts to these settings. The source code on the right-hand side reflect the settings, too. Also have a look at the tooltips: many keys have multiple key bindings.</p>
             <div>
@@ -62,309 +62,311 @@
       </label>
             </div>
             <table class="full-width">
-              <tr>
-                <th>key</th>
-                <th>accept</th>
-                <th>ignore</th>
-                <th>meaning</th>
-              </tr>
-              <tr>
-                <td title="alternative keys: CMD+WHEEL">CTRL+WHEEL</td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptCtrlWheel" />
-        <span></span>
-      </label></td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreCtrlWheel" />
-        <span></span>
-      </label></td>
-                <td>zoom with mouse wheel</td>
-              </tr>
-              <tr>
-                <td title="alternative keys: SHIFT+CTRL, SHIFT+CMD, ALT+CMD">CTRL+F</td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptCtrlF" />
-        <span></span>
-      </label></td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreCtrlF" />
-        <span></span>
-      </label></td>
-                <td>open find dialog</td>
-              </tr>
-              <tr>
-                <td title="alternative keys: SHIFT+CTRL, SHIFT+CMD, ALT+CMD" >CTRL+G</td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptCtrlG" />
-        <span></span>
-      </label></td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreCtrlG" />
-        <span></span>
-      </label></td>
-                <td>find next</td>
-              </tr>
-              <tr>
-                <td title="alternative keys: CMD, SHIFT+CTRL, SHIFT+CMD">CTRL+"+"</td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptCtrlPlus" />
-        <span></span>
-      </label></td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreCtrlPlus" />
-        <span></span>
-      </label></td>
-                <td>zoom in</td>
-              </tr>
-              <tr>
-                <td title="alternative keys: CMD, SHIFT+CTRL, SHIFT+CMD">CTRL+"-"</td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptCtrlMinus" />
-        <span></span>
-      </label></td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreCtrlMinus" />
-        <span></span>
-      </label></td>
-                <td>zoom out</td>
-              </tr>
-              <tr >
-                <td title="alternative keys: CMD, SHIFT+CTRL, SHIFT+CMD">CTRL+0</td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptCtrl0" />
-        <span></span>
-      </label></td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreCtrl0" />
-        <span></span>
-      </label></td>
-                <td>reset zoom</td>
-              </tr>
-              <tr>
-                <td title="alternative keys: LEFT, PAGE UP">UP</td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptUp" />
-        <span></span>
-      </label></td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreUp" />
-        <span></span>
-      </label></td>
-                <td>previous page (only if zoom = "page fit")</td>
-              </tr>
-              <tr>
-                <td title="alternative keys: RIGHT, PAGE DOWN">DOWN</td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptDown" />
-        <span></span>
-      </label></td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreDown" />
-        <span></span>
-      </label></td>
-                <td>next page (only if zoom = "page fit")</td>
-              </tr>
-              <tr>
-                <td>CTRL+UP</td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptCtrlUp" />
-        <span></span>
-      </label></td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreCtrlUp" />
-        <span></span>
-      </label></td>
-                <td>first page</td>
-              </tr>
-              <tr>
-                <td>CTRL+DOWN</td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptCtrlDown" />
-        <span></span>
-      </label></td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreCtrlDown" />
-        <span></span>
-      </label></td>
-                <td>last page</td>
-              </tr>
-              <tr>
-                <td>P</td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptP" />
-        <span></span>
-      </label></td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreP" />
-        <span></span>
-      </label></td>
-                <td>previous page</td>
-              </tr>
-              <tr>
-                <td>N</td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptN" />
-        <span></span>
-      </label></td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreN" />
-        <span></span>
-      </label></td>
-                <td>next page</td>
-              </tr>
-              <tr>
-                <td>J</td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptJ" />
-        <span></span>
-      </label></td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreJ" />
-        <span></span>
-      </label></td>
-                <td>previous page</td>
-              </tr>
-              <tr>
-                <td>K</td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptK" />
-        <span></span>
-      </label></td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreK" />
-        <span></span>
-      </label></td>
-                <td>next page</td>
-              </tr>
-              <tr>
-                <td>HOME</td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptHome" />
-        <span></span>
-      </label></td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreHome" />
-        <span></span>
-      </label></td>
-                <td>first page</td>
-              </tr>
-              <tr>
-                <td>END</td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptEnd" />
-        <span></span>
-      </label></td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreEnd" />
-        <span></span>
-      </label></td>
-                <td>last page</td>
-              </tr>
-              <tr>
-                <td>S</td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptS" />
-        <span></span>
-      </label></td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreS" />
-        <span></span>
-      </label></td>
-                <td>"select" mode</td>
-              </tr>
-              <tr>
-                <td>CTRL+S</td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptCtrlS" />
-        <span></span>
-      </label></td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreCtrlS" />
-        <span></span>
-      </label></td>
-                <td>download PDF</td>
-              </tr>
-              <tr>
-                <td>H</td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptH" />
-        <span></span>
-      </label></td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreH" />
-        <span></span>
-      </label></td>
-                <td>"hand" mode</td>
-              </tr>
-              <tr>
-                <td>R</td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptR" />
-        <span></span>
-      </label></td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreR" />
-        <span></span>
-      </label></td>
-                <td>rotate clockwise</td>
-              </tr>
-              <tr>
-                <td>SHIFT+R</td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptShiftR" />
-        <span></span>
-      </label></td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreShiftR" />
-        <span></span>
-      </label></td>
-                <td>rotate counter-clockwise</td>
-              </tr>
-              <tr>
-                <td title="alternative keys: CMD+ALT+P">CTRL+ALT+P</td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptCtrlAltP" />
-        <span></span>
-      </label></td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreCtrlAltP" />
-        <span></span>
-      </label></td>
-                <td>presentation mode</td>
-              </tr>
-              <tr>
-                <td>CTRL+P</td>
-                <td>n/a</td>
-                <td>n/a</td>
-                <td>print</td>
-              </tr>
-              <tr>
-                <td>F4</td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptF4" />
-        <span></span>
-      </label></td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreF4" />
-        <span></span>
-      </label></td>
-                <td>toggle sidebar</td>
-              </tr>
-              <tr>
-                <td title="alternative keys: CMD+ALT+G">ALT+CTRL+G</td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptAltCtrlG" />
-        <span></span>
-      </label></td>
-                <td><label class="flex items-center space-x-2">
-        <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreAltCtrlG" />
-        <span></span>
-      </label></td>
-                <td>focus on page number field</td>
-              </tr>
+              <tbody>
+                <tr>
+                  <th>key</th>
+                  <th>accept</th>
+                  <th>ignore</th>
+                  <th>meaning</th>
+                </tr>
+                <tr>
+                  <td title="alternative keys: CMD+WHEEL">CTRL+WHEEL</td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptCtrlWheel" />
+          <span></span>
+        </label></td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreCtrlWheel" />
+          <span></span>
+        </label></td>
+                  <td>zoom with mouse wheel</td>
+                </tr>
+                <tr>
+                  <td title="alternative keys: SHIFT+CTRL, SHIFT+CMD, ALT+CMD">CTRL+F</td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptCtrlF" />
+          <span></span>
+        </label></td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreCtrlF" />
+          <span></span>
+        </label></td>
+                  <td>open find dialog</td>
+                </tr>
+                <tr>
+                  <td title="alternative keys: SHIFT+CTRL, SHIFT+CMD, ALT+CMD" >CTRL+G</td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptCtrlG" />
+          <span></span>
+        </label></td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreCtrlG" />
+          <span></span>
+        </label></td>
+                  <td>find next</td>
+                </tr>
+                <tr>
+                  <td title="alternative keys: CMD, SHIFT+CTRL, SHIFT+CMD">CTRL+"+"</td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptCtrlPlus" />
+          <span></span>
+        </label></td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreCtrlPlus" />
+          <span></span>
+        </label></td>
+                  <td>zoom in</td>
+                </tr>
+                <tr>
+                  <td title="alternative keys: CMD, SHIFT+CTRL, SHIFT+CMD">CTRL+"-"</td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptCtrlMinus" />
+          <span></span>
+        </label></td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreCtrlMinus" />
+          <span></span>
+        </label></td>
+                  <td>zoom out</td>
+                </tr>
+                <tr >
+                  <td title="alternative keys: CMD, SHIFT+CTRL, SHIFT+CMD">CTRL+0</td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptCtrl0" />
+          <span></span>
+        </label></td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreCtrl0" />
+          <span></span>
+        </label></td>
+                  <td>reset zoom</td>
+                </tr>
+                <tr>
+                  <td title="alternative keys: LEFT, PAGE UP">UP</td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptUp" />
+          <span></span>
+        </label></td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreUp" />
+          <span></span>
+        </label></td>
+                  <td>previous page (only if zoom = "page fit")</td>
+                </tr>
+                <tr>
+                  <td title="alternative keys: RIGHT, PAGE DOWN">DOWN</td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptDown" />
+          <span></span>
+        </label></td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreDown" />
+          <span></span>
+        </label></td>
+                  <td>next page (only if zoom = "page fit")</td>
+                </tr>
+                <tr>
+                  <td>CTRL+UP</td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptCtrlUp" />
+          <span></span>
+        </label></td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreCtrlUp" />
+          <span></span>
+        </label></td>
+                  <td>first page</td>
+                </tr>
+                <tr>
+                  <td>CTRL+DOWN</td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptCtrlDown" />
+          <span></span>
+        </label></td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreCtrlDown" />
+          <span></span>
+        </label></td>
+                  <td>last page</td>
+                </tr>
+                <tr>
+                  <td>P</td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptP" />
+          <span></span>
+        </label></td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreP" />
+          <span></span>
+        </label></td>
+                  <td>previous page</td>
+                </tr>
+                <tr>
+                  <td>N</td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptN" />
+          <span></span>
+        </label></td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreN" />
+          <span></span>
+        </label></td>
+                  <td>next page</td>
+                </tr>
+                <tr>
+                  <td>J</td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptJ" />
+          <span></span>
+        </label></td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreJ" />
+          <span></span>
+        </label></td>
+                  <td>previous page</td>
+                </tr>
+                <tr>
+                  <td>K</td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptK" />
+          <span></span>
+        </label></td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreK" />
+          <span></span>
+        </label></td>
+                  <td>next page</td>
+                </tr>
+                <tr>
+                  <td>HOME</td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptHome" />
+          <span></span>
+        </label></td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreHome" />
+          <span></span>
+        </label></td>
+                  <td>first page</td>
+                </tr>
+                <tr>
+                  <td>END</td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptEnd" />
+          <span></span>
+        </label></td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreEnd" />
+          <span></span>
+        </label></td>
+                  <td>last page</td>
+                </tr>
+                <tr>
+                  <td>S</td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptS" />
+          <span></span>
+        </label></td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreS" />
+          <span></span>
+        </label></td>
+                  <td>"select" mode</td>
+                </tr>
+                <tr>
+                  <td>CTRL+S</td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptCtrlS" />
+          <span></span>
+        </label></td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreCtrlS" />
+          <span></span>
+        </label></td>
+                  <td>download PDF</td>
+                </tr>
+                <tr>
+                  <td>H</td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptH" />
+          <span></span>
+        </label></td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreH" />
+          <span></span>
+        </label></td>
+                  <td>"hand" mode</td>
+                </tr>
+                <tr>
+                  <td>R</td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptR" />
+          <span></span>
+        </label></td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreR" />
+          <span></span>
+        </label></td>
+                  <td>rotate clockwise</td>
+                </tr>
+                <tr>
+                  <td>SHIFT+R</td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptShiftR" />
+          <span></span>
+        </label></td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreShiftR" />
+          <span></span>
+        </label></td>
+                  <td>rotate counter-clockwise</td>
+                </tr>
+                <tr>
+                  <td title="alternative keys: CMD+ALT+P">CTRL+ALT+P</td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptCtrlAltP" />
+          <span></span>
+        </label></td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreCtrlAltP" />
+          <span></span>
+        </label></td>
+                  <td>presentation mode</td>
+                </tr>
+                <tr>
+                  <td>CTRL+P</td>
+                  <td>n/a</td>
+                  <td>n/a</td>
+                  <td>print</td>
+                </tr>
+                <tr>
+                  <td>F4</td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptF4" />
+          <span></span>
+        </label></td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreF4" />
+          <span></span>
+        </label></td>
+                  <td>toggle sidebar</td>
+                </tr>
+                <tr>
+                  <td title="alternative keys: CMD+ALT+G">ALT+CTRL+G</td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="acceptAltCtrlG" />
+          <span></span>
+        </label></td>
+                  <td><label class="flex items-center space-x-2">
+          <input type="checkbox" class="form-checkbox text-primary-600 margin" [(ngModel)]="ignoreAltCtrlG" />
+          <span></span>
+        </label></td>
+                  <td>focus on page number field</td>
+                </tr>
+              </tbody>
             </table>
           </div>
-          }
+          </div>
         </div>
       </div>
   <div class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-6 mt-1 use-available-height flex-1 box-border max-w-[58%]">
@@ -394,16 +396,16 @@
           </div>
 
           <!-- Tab content -->
-          @if (codeTab === 'htmltemplate') {
+          <div [style.display]="(codeTab === 'htmltemplate') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown [data]="sourcecode | language : 'html'"></app-ie11-markdown>
           </div>
-          }
-          @if (codeTab === 'typescript') {
+          </div>
+          <div [style.display]="(codeTab === 'typescript') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/keyboard/ts.md"> </app-ie11-markdown>
           </div>
-          }
+          </div>
         </div>
       </div>
     </div>

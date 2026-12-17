@@ -76,26 +76,26 @@
         </div>
 
         <!-- Tab content -->
-        @if (activeTab === 'html') {
+        <div [style.display]="(activeTab === 'html') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/textlayer/html.md"> </app-ie11-markdown>
         </div>
-          }
-        @if (activeTab === 'show-text-layer') {
+          </div>
+        <div [style.display]="(activeTab === 'show-text-layer') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/textlayer/ts.md"> </app-ie11-markdown>
         </div>
-          }
-        @if (activeTab === 'highlight-words') {
+          </div>
+        <div [style.display]="(activeTab === 'highlight-words') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/textlayer/ts2.md"> </app-ie11-markdown>
         </div>
-          }
-        @if (activeTab === 'mark-long-words') {
+          </div>
+        <div [style.display]="(activeTab === 'mark-long-words') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/textlayer/ts3.md"> </app-ie11-markdown>
         </div>
-          }
+          </div>
       </div>
           </div>
         </div>

@@ -28,7 +28,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (sidebysidecomponentTab === 'severalviewers') {
+          <div [style.display]="(sidebysidecomponentTab === 'severalviewers') ? 'contents' : 'none'">
           <div class="tab-content">
           <p>Starting with version 32.0.0, you can put several <code>&lt;ngx-extended-pdf-viewer&gt;</code> tags on the
             same page.
@@ -43,8 +43,8 @@
             <li>All viewers share one theme. A dark viewer next to a light viewer isn't supported.</li>
           </ul>
           </div>
-          }
-          @if (sidebysidecomponentTab === 'iframes') {
+          </div>
+          <div [style.display]="(sidebysidecomponentTab === 'iframes') ? 'contents' : 'none'">
           <div class="tab-content">
           <p><strong>Deprecated:</strong> version 31 needs a work-around: each viewer goes into an iFrame of its own.
             The work-around still works, but you don't need it any more. If your application uses it, replace the
@@ -55,7 +55,7 @@
             component to a path, and the iFrame uses this path to display the PDF file.
           </p>
           </div>
-          }
+          </div>
         </div>
     </div>
 <div class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-6 mt-1 flex-1 box-border max-w-[53%]">
@@ -113,36 +113,36 @@
           </div>
 
           <!-- Tab content -->
-          @if (codeTab === 'twoviewers') {
+          <div [style.display]="(codeTab === 'twoviewers') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/side-by-side/two-viewers.md">
           </app-ie11-markdown>
           </div>
-          }
-          @if (codeTab === 'usingtheiframecomponent') {
+          </div>
+          <div [style.display]="(codeTab === 'usingtheiframecomponent') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/side-by-side/html.md">
           </app-ie11-markdown>
           </div>
-          }
-          @if (codeTab === 'iframecomponenthtml') {
+          </div>
+          <div [style.display]="(codeTab === 'iframecomponenthtml') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/side-by-side/html2.md">
           </app-ie11-markdown>
           </div>
-          }
-          @if (codeTab === 'iframecomponentts') {
+          </div>
+          <div [style.display]="(codeTab === 'iframecomponentts') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/side-by-side/ts.md">
           </app-ie11-markdown>
           </div>
-          }
-          @if (codeTab === 'approutingmodulets') {
+          </div>
+          <div [style.display]="(codeTab === 'approutingmodulets') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/side-by-side/router.md">
           </app-ie11-markdown>
           </div>
-          }
+          </div>
         </div>
     </div>
   </div>

@@ -103,6 +103,9 @@ export class CustomThumbnailsComponent {
 
   public onPageChange(page: number | undefined): void {
     this.currentPage = page ?? 1;
+    if (typeof document === 'undefined') {
+      return; // prerendering
+    }
     setTimeout(() => {
       const radiobuttons = document.getElementsByClassName('thumbnail-radiobutton');
       if (radiobuttons) {

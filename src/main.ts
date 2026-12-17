@@ -1,13 +1,10 @@
 
-import { enableProdMode, importProvidersFrom } from '@angular/core';
+import { enableProdMode } from '@angular/core';
 import { environment } from './environments/environment';
-import { provideClientHydration, bootstrapApplication } from '@angular/platform-browser';
-import { provideRouter } from '@angular/router';
-import { NgxExtendedPdfViewerModule, pdfDefaultOptions } from 'ngx-extended-pdf-viewer';
-import { HttpClient, provideHttpClient, withFetch, withInterceptorsFromDi } from '@angular/common/http';
-import { MarkdownModule } from 'ngx-markdown';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { pdfDefaultOptions } from 'ngx-extended-pdf-viewer';
 import { AppComponent } from './app/app.component';
-import { routes } from './app/app-routing.module';
+import { appConfig } from './app/app.config';
 import { TouchEmulator } from './app/touch-emulator';
 import { isLocalhost } from './app/extended-pdf-viewer/common/utilities';
 
@@ -35,15 +32,5 @@ if (environment.production) {
   enableProdMode();
 }
 
-bootstrapApplication(AppComponent, {
-    providers: [
-        provideRouter(routes),
-        provideHttpClient(withInterceptorsFromDi(), withFetch()),
-        importProvidersFrom(
-            NgxExtendedPdfViewerModule,
-            MarkdownModule.forRoot({ loader: HttpClient })
-        ),
-        provideClientHydration()
-    ]
-})
+bootstrapApplication(AppComponent, appConfig)
   .catch(err => console.error(err));

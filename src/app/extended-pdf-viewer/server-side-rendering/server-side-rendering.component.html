@@ -32,7 +32,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (serversiderenderingcomponentTab === 'serversiderendering') {
+          <div [style.display]="(serversiderenderingcomponentTab === 'serversiderendering') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>Starting with version 16.2.14, ngx-extended-pdf-viewer supports server-side rendering out-of-the-box.</p>
               <p>
@@ -41,13 +41,13 @@
                 allowing me to detect and fix it.
               </p>
               <p>
-                <b>Note:</b> Since version 22, the showcase doesn't use SSG any more. It broke when I updated the showcase to Angular 19, and I haven't
-                re-activated it yet. So at the moment, the showcase doesn't detect SSR bugs. If you run into one, please report it on
+                <b>Note:</b> Between versions 22 and 32.1.4, the showcase didn't use SSG, because it broke when I updated the showcase to Angular 19.
+                Since version 32.1.5, SSG is active again. If you run into an SSR bug nonetheless, please report it on
                 <a href="https://github.com/stephanrauh/ngx-extended-pdf-viewer/issues">GitHub</a>.
               </p>
             </div>
-          }
-          @if (serversiderenderingcomponentTab === 'olderversions') {
+          </div>
+          <div [style.display]="(serversiderenderingcomponentTab === 'olderversions') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>
                 Before version 16.2, ngx-extended-pdf-viewer used a special module to support server-side rendering. If you're still using it, update to
@@ -55,7 +55,7 @@
                 <code>NgxExtendedPdfViewerServerModule</code> in favor of the new, unified approach.
               </p>
             </div>
-          }
+          </div>
         </div>
       </div>
       <div
@@ -79,11 +79,11 @@
           </div>
 
           <!-- Tab content -->
-          @if (serversiderenderingcomponentTab === 'htmltemplate') {
+          <div [style.display]="(serversiderenderingcomponentTab === 'htmltemplate') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/server-side-rendering/html.md"> </app-ie11-markdown>
             </div>
-          }
+          </div>
         </div>
       </div>
     </div>

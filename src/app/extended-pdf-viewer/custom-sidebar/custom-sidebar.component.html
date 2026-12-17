@@ -77,26 +77,26 @@
             </div>
           </div>
 
-          @if (activeTab === 'html') {
+          <div [style.display]="(activeTab === 'html') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/custom-sidebar/html.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (activeTab === 'review') {
+          </div>
+          <div [style.display]="(activeTab === 'review') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/custom-sidebar/review-sidebar.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (activeTab === 'toc') {
+          </div>
+          <div [style.display]="(activeTab === 'toc') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/custom-sidebar/toc-sidebar.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (activeTab === 'ts') {
+          </div>
+          <div [style.display]="(activeTab === 'ts') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/custom-sidebar/typescript.md"> </app-ie11-markdown>
             </div>
-          }
+          </div>
         </div>
       </div>
     </div>

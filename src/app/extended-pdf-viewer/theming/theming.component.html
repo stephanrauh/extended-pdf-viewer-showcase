@@ -37,15 +37,15 @@
           </div>
 
           <!-- Tab content -->
-          @if (themingcomponentTab === 'lighttheme') {
+          <div [style.display]="(themingcomponentTab === 'lighttheme') ? 'contents' : 'none'">
           <div class="tab-content">
 <p>
               You can theme the PDF viewer and - to a limited extent - also how forms are displayed in PDF files. However, most PDF documents define how the
               form is displayed. ngx-extended-pdf-viewer does not overwrite the CSS rules defined by the PDF author.
             </p>
           </div>
-          }
-          @if (themingcomponentTab === 'darktheme') {
+          </div>
+          <div [style.display]="(themingcomponentTab === 'darktheme') ? 'contents' : 'none'">
           <div class="tab-content">
 <p>
               ngx-extended-pdf-viewer ships with a light theme and a dark theme. Plus, you can define a custom theme.
@@ -61,8 +61,8 @@
               the appearance of the PDF viewer. It does not change the way PDF files are rendered.
             </p>
           </div>
-          }
-          @if (themingcomponentTab === 'pdfbackground') {
+          </div>
+          <div [style.display]="(themingcomponentTab === 'pdfbackground') ? 'contents' : 'none'">
           <div class="tab-content">
             <p>
               <code>[pdfBackgroundColor]</code> changes the background color of the PDF pages themselves (the canvas).
@@ -82,7 +82,7 @@
               opaque background, which covers the <code>pdfBackgroundColor</code>.
             </p>
           </div>
-          }
+          </div>
         </div>
       </div>
   <div class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-6 mt-1 flex-1 box-border max-w-[38%]">
@@ -112,31 +112,31 @@
           </div>
 
           <!-- Tab content -->
-          @if (codeTab === 'htmltemplate' && themingcomponentTab === 'lighttheme') {
+          <div [style.display]="(codeTab === 'htmltemplate' && themingcomponentTab === 'lighttheme') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/theming/html-light.md"> </app-ie11-markdown>
           </div>
-          }
-          @if (codeTab === 'htmltemplate' && themingcomponentTab === 'darktheme') {
+          </div>
+          <div [style.display]="(codeTab === 'htmltemplate' && themingcomponentTab === 'darktheme') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/theming/html-dark.md"> </app-ie11-markdown>
           </div>
-          }
-          @if (codeTab === 'typescript' && themingcomponentTab !== 'pdfbackground') {
+          </div>
+          <div [style.display]="(codeTab === 'typescript' && themingcomponentTab !== 'pdfbackground') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/theming/ts.md"> </app-ie11-markdown>
           </div>
-          }
-          @if (codeTab === 'htmltemplate' && themingcomponentTab === 'pdfbackground') {
+          </div>
+          <div [style.display]="(codeTab === 'htmltemplate' && themingcomponentTab === 'pdfbackground') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/theming/html-pdfbackground.md"> </app-ie11-markdown>
           </div>
-          }
-          @if (codeTab === 'typescript' && themingcomponentTab === 'pdfbackground') {
+          </div>
+          <div [style.display]="(codeTab === 'typescript' && themingcomponentTab === 'pdfbackground') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/theming/ts-pdfbackground.md"> </app-ie11-markdown>
           </div>
-          }
+          </div>
         </div>
       </div>
     </div>

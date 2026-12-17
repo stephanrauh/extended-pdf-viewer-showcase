@@ -95,17 +95,17 @@
         </div>
 
         <!-- Tab content -->
-        @if (exportimagecomponentTab === 'htmltemplate') {
+        <div [style.display]="(exportimagecomponentTab === 'htmltemplate') ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown src="/assets/extended-pdf-viewer/export-image/html.md"> </app-ie11-markdown>
           </div>
-        }
-        @if (exportimagecomponentTab === 'typescript') {
+        </div>
+        <div [style.display]="(exportimagecomponentTab === 'typescript') ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown src="/assets/extended-pdf-viewer/export-image/ts.md"> </app-ie11-markdown>
           </div>
-        }
-        @if (exportimagecomponentTab === 'extractedimage') {
+        </div>
+        <div [style.display]="(exportimagecomponentTab === 'extractedimage') ? 'contents' : 'none'">
           <div class="tab-content">
             <div class="mt-3">
               @if (imageDataURL) {
@@ -121,7 +121,7 @@
               }
             </div>
           </div>
-        }
+        </div>
       </div>
     </div>
   }

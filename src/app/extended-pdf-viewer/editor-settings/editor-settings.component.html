@@ -119,16 +119,16 @@
         </div>
 
         <!-- Tab content -->
-        @if (editorsettingscomponentTab === 'htmltemplate') {
+        <div [style.display]="(editorsettingscomponentTab === 'htmltemplate') ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown src="/assets/extended-pdf-viewer/editor-settings/html.md"> </app-ie11-markdown>
           </div>
-        }
-        @if (editorsettingscomponentTab === 'typescript') {
+        </div>
+        <div [style.display]="(editorsettingscomponentTab === 'typescript') ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown src="/assets/extended-pdf-viewer/editor-settings/ts1.md"> </app-ie11-markdown>
           </div>
-        }
+        </div>
       </div>
     </div>
   }

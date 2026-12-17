@@ -60,6 +60,8 @@ async function synchronizeDistFolderWithFtpFolder() {
   const allFiles: string[] = [];
   const allFolders: string[] = [];
   collectFiles('../dist/pdf-showcase/browser', allFiles, allFolders);
+  // Upload the HTML pages last, so they never reference JavaScript files that haven't been uploaded yet.
+  allFiles.sort((a, b) => Number(a.endsWith('.html')) - Number(b.endsWith('.html')));
   console.log(allFolders.length + ' folders');
   console.log(allFiles.length + ' files');
   const client = new ftp.Client();
@@ -109,7 +111,8 @@ async function synchronizeDistFolderWithFtpFolder() {
         if (allRemoteFiles[remoteFile]) {
           const info = fs.statSync(file);
           const remoteInfo = allRemoteFiles[remoteFile] as ftp.FileInfo;
-          if (info.size === remoteInfo.size && !file.includes('index.html') && !file.includes('.mjs')) {
+          // HTML files reference the hashed JavaScript chunks. A new hash has the same length, so the size doesn't change.
+          if (info.size === remoteInfo.size && !file.endsWith('.html') && !file.includes('.mjs')) {
             // console.log("Skipping " + remoteFile);
           } else {
             // console.log("Different size");

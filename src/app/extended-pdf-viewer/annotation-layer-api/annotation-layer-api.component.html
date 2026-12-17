@@ -51,7 +51,7 @@
           </div>
 
         <!-- Tab content -->
-        @if (activeTab === 'images') {
+        <div [style.display]="(activeTab === 'images') ? 'contents' : 'none'">
           <div class="tab-content">
           <p>
             Adding images to a PDF file is a popular feature. <code>addImageToAnnotationLayer()</code> adds the image as an
@@ -117,8 +117,8 @@
             left to draw on.
           </p>
         </div>
-          }
-        @if (activeTab === 'highlights') {
+          </div>
+        <div [style.display]="(activeTab === 'highlights') ? 'contents' : 'none'">
           <div class="tab-content">
           <p>
             Adding highlight annotations programmatically allows you to mark important text sections in the PDF.
@@ -161,8 +161,8 @@
             </tbody>
           </table>
         </div>
-          }
-        @if (activeTab === 'coordinates') {
+          </div>
+        <div [style.display]="(activeTab === 'coordinates') ? 'contents' : 'none'">
           <div class="tab-content">
           <p>The parameters <code>left</code>, <code>bottom</code>, <code>right</code>, and <code>top</code> can be:</p>
           <ul>
@@ -183,8 +183,8 @@
             expected (at least in my demo documents). The bug also shows in the title page. This issue does not occur in
             Firefox.</p>
         </div>
-          }
-        @if (activeTab === 'caveat') {
+          </div>
+        <div [style.display]="(activeTab === 'caveat') ? 'contents' : 'none'">
           <div class="tab-content">
           <p>The PDF viewer renders pages lazily. If they aren't going to be used soon, the page is not rendered. If
             you've got a large file,
@@ -206,7 +206,7 @@
               target="_blank" rel="noopener">issue #2656</a>).
           </p>
         </div>
-          }
+          </div>
       </div>
     </div>
     <div class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-6 mt-1 flex-1 box-border max-w-[38%]">
@@ -245,21 +245,21 @@
           </div>
 
         <!-- Tab content -->
-        @if (activeTab2 === 'html') {
+        <div [style.display]="(activeTab2 === 'html') ? 'contents' : 'none'">
           <div class="tab-content">
           <app-ie11-markdown src="/assets/extended-pdf-viewer/annotation-layer-api/html.md"> </app-ie11-markdown>
         </div>
-          }
-        @if (activeTab2 === 'ts-images') {
+          </div>
+        <div [style.display]="(activeTab2 === 'ts-images') ? 'contents' : 'none'">
           <div class="tab-content">
           <app-ie11-markdown src="/assets/extended-pdf-viewer/annotation-layer-api/ts.md"> </app-ie11-markdown>
         </div>
-          }
-        @if (activeTab2 === 'ts-highlight') {
+          </div>
+        <div [style.display]="(activeTab2 === 'ts-highlight') ? 'contents' : 'none'">
           <div class="tab-content">
           <app-ie11-markdown src="/assets/extended-pdf-viewer/annotation-layer-api/ts-highlight.md"> </app-ie11-markdown>
         </div>
-          }
+          </div>
       </div>
     </div>
   </div>

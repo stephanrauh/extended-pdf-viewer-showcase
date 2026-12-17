@@ -37,7 +37,7 @@
           </div>
 
         <!-- Tab content -->
-        @if (activeTab === 'stack') {
+        <div [style.display]="(activeTab === 'stack') ? 'contents' : 'none'">
           <div class="tab-content">
             <p class="text-sm">
               Every page is a stack of five layers. Click a layer to hide the others in the viewer below - that's the
@@ -99,8 +99,8 @@
               </p>
             }
           </div>
-          }
-        @if (activeTab === 'types') {
+          </div>
+        <div [style.display]="(activeTab === 'types') ? 'contents' : 'none'">
           <div class="tab-content">
           <p>
             The PDF viewer always renders the PDF file as a canvas. Usually it generates additional layers on top of
@@ -127,8 +127,8 @@
             You don't have to think much about these layers most of the time. However, these layers are HTML divs, and
             you can manipulate them. </p>
         </div>
-          }
-        @if (activeTab === 'manipulating') {
+          </div>
+        <div [style.display]="(activeTab === 'manipulating') ? 'contents' : 'none'">
           <div class="tab-content">
           <p>
             This demo uses the event listener
@@ -151,7 +151,7 @@
           <button class="px-4 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500" (click)="toggleEveryPopup()">Toggle popup
             programmatically</button>
         </div>
-          }
+          </div>
       </div>
     </div>
     <div class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-6 mt-1 flex-1 box-border max-w-[38%]">
@@ -190,21 +190,21 @@
           </div>
 
         <!-- Tab content -->
-        @if (codeTab === 'html') {
+        <div [style.display]="(codeTab === 'html') ? 'contents' : 'none'">
           <div class="tab-content">
           <app-ie11-markdown src="/assets/extended-pdf-viewer/annotation-layer/html.md"> </app-ie11-markdown>
         </div>
-          }
-        @if (codeTab === 'typescript') {
+          </div>
+        <div [style.display]="(codeTab === 'typescript') ? 'contents' : 'none'">
           <div class="tab-content">
           <app-ie11-markdown src="/assets/extended-pdf-viewer/annotation-layer/ts.md"> </app-ie11-markdown>
         </div>
-          }
-        @if (codeTab === 'popups') {
+          </div>
+        <div [style.display]="(codeTab === 'popups') ? 'contents' : 'none'">
           <div class="tab-content">
           <app-ie11-markdown src="/assets/extended-pdf-viewer/annotation-layer/ts2.md"> </app-ie11-markdown>
         </div>
-          }
+          </div>
       </div>
     </div>
   </div>

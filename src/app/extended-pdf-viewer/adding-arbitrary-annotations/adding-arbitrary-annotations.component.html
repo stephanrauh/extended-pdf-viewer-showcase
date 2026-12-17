@@ -60,21 +60,21 @@
           </div>
 
           <!-- Tab content -->
-          @if (activeTab === 'html') {
+          <div [style.display]="(activeTab === 'html') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/adding-arbitrary-annotations/html.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (activeTab === 'typescript') {
+          </div>
+          <div [style.display]="(activeTab === 'typescript') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/adding-arbitrary-annotations/ts.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (activeTab === 'typescript2') {
+          </div>
+          <div [style.display]="(activeTab === 'typescript2') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/adding-arbitrary-annotations/ts2.md"> </app-ie11-markdown>
             </div>
-          }
+          </div>
         </div>
       </div>
     </div>

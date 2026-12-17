@@ -33,7 +33,7 @@
         </div>
 
         <!-- Tab content -->
-        @if (customtoolbarcomponentTab === 'livedemo') {
+        <div [style.display]="(customtoolbarcomponentTab === 'livedemo') ? 'contents' : 'none'">
           <div class="tab-content">
             <p>
               ngx-extended-pdf-viewer allows you to define your own custom toolbar, menu, and it even allows you to create your own sidebar and your own
@@ -76,12 +76,12 @@
               </div>
             </div>
           </div>
-        }
-        @if (customtoolbarcomponentTab === 'responsivecustombuttons') {
+        </div>
+        <div [style.display]="(customtoolbarcomponentTab === 'responsivecustombuttons') ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown src="/assets/extended-pdf-viewer/responsive-design/custom-buttons.md"> </app-ie11-markdown>
           </div>
-        }
+        </div>
       </div>
       <div class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-3 mt-1 flex-1 box-border max-w-[58%]">
         <div class="w-full">
@@ -163,41 +163,41 @@
         </div>
 
         <!-- Tab content -->
-        @if (codeTab === 'typescript') {
+        <div [style.display]="(codeTab === 'typescript') ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown [src]="'/assets/extended-pdf-viewer/custom-toolbar/ts-' + toolbarVariant + '.md'"> </app-ie11-markdown>
           </div>
-        }
-        @if (codeTab === 'htmltemplate') {
+        </div>
+        <div [style.display]="(codeTab === 'htmltemplate') ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown [src]="'/assets/extended-pdf-viewer/custom-toolbar/html-' + toolbarVariant + '.md'"> </app-ie11-markdown>
           </div>
-        }
-        @if (codeTab === 'csstemplate') {
+        </div>
+        <div [style.display]="(codeTab === 'csstemplate') ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown [src]="'/assets/extended-pdf-viewer/custom-toolbar/css-' + toolbarVariant + '.md'"> </app-ie11-markdown>
           </div>
-        }
-        @if (codeTab === 'additionalbuttons') {
+        </div>
+        <div [style.display]="(codeTab === 'additionalbuttons') ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown [src]="'/assets/extended-pdf-viewer/custom-toolbar/component-new-tab.md'"> </app-ie11-markdown>
           </div>
-        }
-        @if (codeTab === 'additionalnestedbuttons') {
+        </div>
+        <div [style.display]="(codeTab === 'additionalnestedbuttons') ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown [src]="'/assets/extended-pdf-viewer/custom-toolbar/html-additional-mat-design.md'"> </app-ie11-markdown>
           </div>
-        }
-        @if (codeTab === 'additionalnestedbuttonsts') {
+        </div>
+        <div [style.display]="(codeTab === 'additionalnestedbuttonsts') ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown [src]="'/assets/extended-pdf-viewer/custom-toolbar/ts-additional-mat-design.md'"> </app-ie11-markdown>
           </div>
-        }
-        @if (codeTab === 'changingthetoolbarsdynamically') {
+        </div>
+        <div [style.display]="(codeTab === 'changingthetoolbarsdynamically') ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown [src]="'/assets/extended-pdf-viewer/custom-toolbar/ts-reinitialization.md'"> </app-ie11-markdown>
           </div>
-        }
+        </div>
       </div>
     </div>
   }

@@ -50,7 +50,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (findcomponentTab === 'findapi') {
+          <div [style.display]="(findcomponentTab === 'findapi') ? 'contents' : 'none'">
             <div class="tab-content">
               <div class="padding-top">
                 <section class="section">
@@ -158,8 +158,8 @@
                 </div>
               </section>
             </div>
-          }
-          @if (findcomponentTab === 'userfindcontrollervsapifindcontroller') {
+          </div>
+          <div [style.display]="(findcomponentTab === 'userfindcontrollervsapifindcontroller') ? 'contents' : 'none'">
             <div class="tab-content">
               <div class="padding-top">
                 You can use two find controllers. The first one is the user find controller, which is part of the UI. The second one is the API find controller.
@@ -344,8 +344,8 @@
                 </div>
               </div>
             </div>
-          }
-          @if (findcomponentTab === 'findresults') {
+          </div>
+          <div [style.display]="(findcomponentTab === 'findresults') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>The event <code>(updateFindMatchesCount)</code> contains four attributes telling you about the search result:</p>
               <ul>
@@ -360,8 +360,8 @@
               the find result, you need to catch the event <code>renderedtextlayerhighlights</code>. This demo uses this event to add a black border to the find
               results.
             </div>
-          }
-          @if (findcomponentTab === 'notesonthedemo') {
+          </div>
+          <div [style.display]="(findcomponentTab === 'notesonthedemo') ? 'contents' : 'none'">
             <div class="tab-content">
               <ul>
                 <li>
@@ -371,7 +371,7 @@
                 <li>I've chosen a portuguese text because this language has many special characters (such as ã, ç, and ê).</li>
               </ul>
             </div>
-          }
+          </div>
         </div>
       </div>
       <div
@@ -415,7 +415,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (codeTab === 'htmltemplate') {
+          <div [style.display]="(codeTab === 'htmltemplate') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/find/html.md"> </app-ie11-markdown>
               <section>CSS class of the search results: <code>highlight</code>.</section>
@@ -438,17 +438,17 @@
                 </div>
               </section>
             </div>
-          }
-          @if (codeTab === 'typescript') {
+          </div>
+          <div [style.display]="(codeTab === 'typescript') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/find/ts.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (codeTab === 'tsresultsdemo') {
+          </div>
+          <div [style.display]="(codeTab === 'tsresultsdemo') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/find/ts2.md"> </app-ie11-markdown>
             </div>
-          }
+          </div>
         </div>
       </div>
     </div>

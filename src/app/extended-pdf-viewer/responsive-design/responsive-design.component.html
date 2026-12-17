@@ -43,7 +43,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (responsivedesigncomponentTab === 'breakpoints') {
+          <div [style.display]="(responsivedesigncomponentTab === 'breakpoints') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>
                 The PDF viewer uses responsive design to adapt to different screen sizes. On large screens, the toolbar displays many buttons. On smaller
@@ -71,23 +71,18 @@
                 settings on the third tab of the demo.
               </p>
             </div>
-          }
-          @if (responsivedesigncomponentTab === 'responsivedesign') {
+          </div>
+          <div [style.display]="(responsivedesigncomponentTab === 'responsivedesign') ? 'contents' : 'none'">
             <div class="tab-content">
-              <p id="outerContainer">
+              <p>
                 The PDF viewer hides rarely used buttons on small screens, pushing them to the secondary menu. However, if you're showing only a subset of the
                 buttons, the defaults are an ill match. So you can tweak this to fit your needs. Setting <code>showXXXButton="xs"</code> means it's visible on
                 very small screens, <code>showXXXButton="sm"</code> means it's shown on small but hidden on tiny screens, and so on.
                 <br style="margin-bottom: 0.5em" />
                 Currently active breakpoints:
-                <span><span class="visibleTinyView">none </span></span>
-                <span class="hiddenTinyView">xs </span>
-                <span class="hiddenSmallView">sm </span>
-                <span class="hiddenMediumView">md </span>
-                <span class="hiddenLargeView">lg </span>
-                <span class="hiddenXLView">xl </span>
-                <span class="hiddenXXLView">xxl </span>
-                <span class="hiddenXXXLView">xxxl </span>
+                @if (activeBreakpoints(); as active) {
+                  {{ active.length ? active.join(' ') : 'none' }}
+                }
                 <span>(resize the window to see the effect)</span>
               </p>
               <br />
@@ -275,23 +270,18 @@
                 </div>
               </div>
             </div>
-          }
-          @if (responsivedesigncomponentTab === 'custombreakpointsdemo') {
+          </div>
+          <div [style.display]="(responsivedesigncomponentTab === 'custombreakpointsdemo') ? 'contents' : 'none'">
             <div class="tab-content">
-              <p id="outerContainer">
+              <p>
                 You can fine-tune when a breakpoint triggers. You have to resize the window after modifying the numbers to see the effect. There's no automatic
                 update.
               </p>
-              <p id="outerContainer">
+              <p>
                 Currently active breakpoints:
-                <span><span class="visibleTinyView">none </span></span>
-                <span class="hiddenTinyView">xs </span>
-                <span class="hiddenSmallView">sm </span>
-                <span class="hiddenMediumView">md </span>
-                <span class="hiddenLargeView">lg </span>
-                <span class="hiddenXLView">xl </span>
-                <span class="hiddenXXLView">xxl </span>
-                <span class="hiddenXXXLView">xxxl </span>
+                @if (activeBreakpoints(); as active) {
+                  {{ active.length ? active.join(' ') : 'none' }}
+                }
               </p>
               <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-3">
                 <div>
@@ -542,26 +532,26 @@
                 </div>
               </div>
             </div>
-          }
+          </div>
         </div>
       </div>
-      @if (currentTab === 0) {
+      <div [style.display]="(currentTab === 0) ? 'contents' : 'none'">
         <div
           class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-6 mt-1"
           [style]="'flex: 1 1 100%; box-sizing: border-box; max-width:' + codeWidth"
         >
           <app-ie11-markdown src="/assets/extended-pdf-viewer/hiding-buttons/ts.md"> </app-ie11-markdown>
         </div>
-      }
-      @if (currentTab === 1) {
+      </div>
+      <div [style.display]="(currentTab === 1) ? 'contents' : 'none'">
         <div
           class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-6 mt-1"
           [style]="'flex: 1 1 100%; box-sizing: border-box; max-width:' + codeWidth"
         >
           <app-ie11-markdown [data]="sourcecode | language: 'html'"> </app-ie11-markdown>
         </div>
-      }
-      @if (currentTab === 2) {
+      </div>
+      <div [style.display]="(currentTab === 2) ? 'contents' : 'none'">
         <div
           class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-6 mt-1"
           [style]="'flex: 1 1 100%; box-sizing: border-box; max-width:' + codeWidth"
@@ -594,7 +584,7 @@
             </div>
 
             <!-- Tab content -->
-            @if (codeTab === 'definingbreakpoints') {
+            <div [style.display]="(codeTab === 'definingbreakpoints') ? 'contents' : 'none'">
               <div class="tab-content">
                 <div
                   class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-6 mt-1"
@@ -603,8 +593,8 @@
                   <app-ie11-markdown [data]="breakpoints | language: 'typescript'"> </app-ie11-markdown>
                 </div>
               </div>
-            }
-            @if (codeTab === 'buttonvisibility') {
+            </div>
+            <div [style.display]="(codeTab === 'buttonvisibility') ? 'contents' : 'none'">
               <div class="tab-content">
                 <div
                   class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-6 mt-1"
@@ -613,15 +603,16 @@
                   <app-ie11-markdown [data]="sourcecode | language: 'html'"> </app-ie11-markdown>
                 </div>
               </div>
-            }
+            </div>
           </div>
         </div>
-      }
+      </div>
     </div>
   }
 
   <app-demo [src]="'/assets/pdfs/user-experience.pdf'">
     <ngx-extended-pdf-viewer #pdfViewer
+      (pdfLoaded)="observeToolbar()"
       [src]="'/assets/pdfs/user-experience.pdf'"
       [height]="'auto'"
       [showToolbar]="showToolbar"

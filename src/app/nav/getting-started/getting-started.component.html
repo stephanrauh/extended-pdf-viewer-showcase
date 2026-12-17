@@ -54,22 +54,22 @@
           </div>
     
     <!-- Tab content -->
-    @if (activeTab === 'recommended') {
+    <div [style.display]="(activeTab === 'recommended') ? 'contents' : 'none'">
           <div class="tab-content">
       <app-ie11-markdown src="/assets/nav/getting-started/schematics.md"> </app-ie11-markdown>
     </div>
-          }
-    @if (activeTab === 'cli') {
+          </div>
+    <div [style.display]="(activeTab === 'cli') ? 'contents' : 'none'">
           <div class="tab-content">
       <app-ie11-markdown src="/assets/nav/getting-started/cli.md"> </app-ie11-markdown>
     </div>
-          }
-    @if (activeTab === 'jhipster') {
+          </div>
+    <div [style.display]="(activeTab === 'jhipster') ? 'contents' : 'none'">
           <div class="tab-content">
       <app-ie11-markdown src="/assets/nav/getting-started/jhipster6.6.md"> </app-ie11-markdown>
     </div>
-          }
-    @if (activeTab === 'difficulties') {
+          </div>
+    <div [style.display]="(activeTab === 'difficulties') ? 'contents' : 'none'">
           <div class="tab-content">
       <p>
         The <a href="/extended-pdf-viewer/troubleshooting">troubleshooting page</a> collects the solutions to the most common problems.
@@ -78,11 +78,11 @@
       <app-ie11-markdown src="/assets/extended-pdf-viewer/troubleshooting/setup.md"> </app-ie11-markdown>
       <app-ie11-markdown src="/assets/extended-pdf-viewer/troubleshooting/server.md"> </app-ie11-markdown>
     </div>
-          }
-    @if (activeTab === 'complaints') {
+          </div>
+    <div [style.display]="(activeTab === 'complaints') ? 'contents' : 'none'">
           <div class="tab-content">
       <app-ie11-markdown src="/assets/nav/getting-started/complaints.md"> </app-ie11-markdown>
     </div>
-          }
+          </div>
   </div>
 </div>

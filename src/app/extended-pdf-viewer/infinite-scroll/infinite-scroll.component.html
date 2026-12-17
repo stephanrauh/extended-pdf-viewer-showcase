@@ -22,7 +22,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (infinitescrollcomponentTab === 'gettingstarted') {
+          <div [style.display]="(infinitescrollcomponentTab === 'gettingstarted') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>This option allows you to display the PDF file without scrollbar.</p>
               <label class="flex items-center space-x-2">
@@ -59,7 +59,7 @@
                 </div>
               }
             </div>
-          }
+          </div>
         </div>
       </div>
       <div
@@ -93,16 +93,16 @@
           </div>
 
           <!-- Tab content -->
-          @if (codetab === 'htmltemplate') {
+          <div [style.display]="(codetab === 'htmltemplate') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/infinite-scroll/html.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (codetab === 'typescript') {
+          </div>
+          <div [style.display]="(codetab === 'typescript') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/infinite-scroll/ts.md"> </app-ie11-markdown>
             </div>
-          }
+          </div>
         </div>
       </div>
     </div>

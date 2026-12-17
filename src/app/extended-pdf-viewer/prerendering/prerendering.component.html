@@ -37,7 +37,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (prerenderingcomponentTab === 'prerenderingstrategy') {
+          <div [style.display]="(prerenderingcomponentTab === 'prerenderingstrategy') ? 'contents' : 'none'">
           <div class="tab-content">
 <p>
             Rendering a PDF page takes some time. When you browse quickly through the pages
@@ -56,8 +56,8 @@
             Keeping your CPU busy results in a slow UI and a bad user experience.
           </p>
           </div>
-          }
-          @if (prerenderingcomponentTab === 'livedemo') {
+          </div>
+          <div [style.display]="(prerenderingcomponentTab === 'livedemo') ? 'contents' : 'none'">
           <div class="tab-content">
 <p>The algorithm on the right-hand side increases the number of pre-rendered pages
             to two pages backward and up to five pages in advance.
@@ -80,8 +80,8 @@
             <dd>{{currentlyRequestedPage}}</dd>
           </dl>
           </div>
-          }
-          @if (prerenderingcomponentTab === 'bufferforrenderedpages') {
+          </div>
+          <div [style.display]="(prerenderingcomponentTab === 'bufferforrenderedpages') ? 'contents' : 'none'">
           <div class="tab-content">
 <p>
             If you're running on tight memory constraints, you can reduce the size of the
@@ -90,7 +90,7 @@
             set <code>pdfDefaultOptions.defaultCacheSize</code> to a different number.
           </p>
           </div>
-          }
+          </div>
         </div>
     </div>
 <div class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-6 mt-1 flex-1 box-border max-w-[53%]">
@@ -120,18 +120,18 @@
           </div>
 
           <!-- Tab content -->
-          @if (codeTab === 'htmltemplate') {
+          <div [style.display]="(codeTab === 'htmltemplate') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/prerendering/html.md">
           </app-ie11-markdown>
           </div>
-          }
-          @if (codeTab === 'typescript') {
+          </div>
+          <div [style.display]="(codeTab === 'typescript') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/prerendering/ts.md">
           </app-ie11-markdown>
           </div>
-          }
+          </div>
         </div>
     </div>
   </div>

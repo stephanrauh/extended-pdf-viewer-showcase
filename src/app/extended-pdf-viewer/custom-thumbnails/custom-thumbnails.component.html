@@ -28,7 +28,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (customthumbnailscomponentTab === 'htmltemplate') {
+          <div [style.display]="(customthumbnailscomponentTab === 'htmltemplate') ? 'contents' : 'none'">
           <div class="tab-content">
 <p>
               You can customize the thumbnails. To do so you need to define something that looks like an Angular template, but isn't an Angular template. It's not
@@ -40,8 +40,8 @@
               uses this option to color the thumbnails differently and to add the diagonal text.
             </p>
           </div>
-          }
-          @if (codeTab === 'callangularcode') {
+          </div>
+          <div [style.display]="(codeTab === 'callangularcode') ? 'contents' : 'none'">
           <div class="tab-content">
 <p>
               If you want to call Angular code from the template, implement <code>(thumbnailDrawn)</code> and use it to register the event listener.
@@ -52,7 +52,7 @@
             <p>The demo sets the initial state of the radio buttons in <code>(thumbnailDrawn)</code>.
             It also adds an event listener to rotate the pages on double-click.</p>
           </div>
-          }
+          </div>
         </div>
       </div>
   <div class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-6 mt-1 flex-1 box-border max-w-[58%]">
@@ -100,26 +100,26 @@
           </div>
 
           <!-- Tab content -->
-          @if (codeTab === 'htmltemplate12') {
+          <div [style.display]="(codeTab === 'htmltemplate12') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/custom-thumbnails/html.md"></app-ie11-markdown>
           </div>
-          }
-          @if (codeTab === 'htmltemplate22') {
+          </div>
+          <div [style.display]="(codeTab === 'htmltemplate22') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/custom-thumbnails/template37.md"></app-ie11-markdown>
           </div>
-          }
-          @if (codeTab === 'thumbnaildrawn') {
+          </div>
+          <div [style.display]="(codeTab === 'thumbnaildrawn') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/custom-thumbnails/ts.md"></app-ie11-markdown>
           </div>
-          }
-          @if (codeTab === 'callangularcode') {
+          </div>
+          <div [style.display]="(codeTab === 'callangularcode') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/custom-thumbnails/ts2.md"></app-ie11-markdown>
           </div>
-          }
+          </div>
         </div>
       </div>
     </div>

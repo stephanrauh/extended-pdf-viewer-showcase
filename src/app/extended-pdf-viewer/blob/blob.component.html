@@ -40,7 +40,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (blobcomponentTab === 'displayingblobs') {
+          <div [style.display]="(blobcomponentTab === 'displayingblobs') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>To display a BLOB, just pass it to the <code>src</code> attribute.</p>
               <p>Choose a document:</p>
@@ -53,8 +53,8 @@
                   <span>load a large Blob via REST</span>
                 </label>
             </div>
-          }
-          @if (blobcomponentTab === 'downloadingblobs') {
+          </div>
+          <div [style.display]="(blobcomponentTab === 'downloadingblobs') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>
                 You can also download the PDF file as a BLOB. For instance, the user can upload a file, and you can use the method
@@ -73,8 +73,8 @@
                 <p>{{ downloaded }}</p>
               }
             </div>
-          }
-          @if (blobcomponentTab === 'troubleshooting') {
+          </div>
+          <div [style.display]="(blobcomponentTab === 'troubleshooting') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>
                 In rare cases, developers report they can't open the BLOB, but managed to open the same file as a Base64 file using the attribute
@@ -82,7 +82,7 @@
               </p>
               <app-ie11-markdown src="/assets/extended-pdf-viewer/blob/workaround.md"> </app-ie11-markdown>
             </div>
-          }
+          </div>
         </div>
       </div>
       <div class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-6 mt-1 flex-1 box-border max-w-[58%]">
@@ -134,26 +134,26 @@
           </div>
 
           <!-- Tab content -->
-          @if (codeTab === 'htmltemplate') {
+          <div [style.display]="(codeTab === 'htmltemplate') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/blob/html.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (codeTab === 'typescript') {
+          </div>
+          <div [style.display]="(codeTab === 'typescript') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/blob/ts.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (codeTab === 'preloadguardandservice') {
+          </div>
+          <div [style.display]="(codeTab === 'preloadguardandservice') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/blob/ts2.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (codeTab === 'downloadpdfasablob') {
+          </div>
+          <div [style.display]="(codeTab === 'downloadpdfasablob') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/blob/ts3.md"> </app-ie11-markdown>
             </div>
-          }
+          </div>
         </div>
       </div>
     </div>

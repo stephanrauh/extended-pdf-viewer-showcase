@@ -33,11 +33,11 @@
           </div>
 
         <!-- Tab content -->
-        @if (activeTab === 'typescript') {
+        <div [style.display]="(activeTab === 'typescript') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/modal/ts.md"> </app-ie11-markdown>
         </div>
-          }
+          </div>
       </div>
     </div>
   </div>

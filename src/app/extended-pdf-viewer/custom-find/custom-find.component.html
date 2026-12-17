@@ -27,7 +27,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (customfindcomponentTab === 'sinceversion2130') {
+          <div [style.display]="(customfindcomponentTab === 'sinceversion2130') ? 'contents' : 'none'">
           <div class="tab-content">
 <p>This is a very advanced usecase.</p>
           <p>
@@ -49,8 +49,8 @@
             and when the find algorithm is called.
           </p>
           </div>
-          }
-          @if (customfindcomponentTab === 'beforeversion2130') {
+          </div>
+          <div [style.display]="(customfindcomponentTab === 'beforeversion2130') ? 'contents' : 'none'">
           <div class="tab-content">
 <div class="flex-container-column">
             <p>
@@ -84,7 +84,7 @@
             </small>
           </div>
           </div>
-          }
+          </div>
         </div>
     </div>
 
@@ -133,26 +133,26 @@
           </div>
 
           <!-- Tab content -->
-          @if (codeTab === 'htmltemplate') {
+          <div [style.display]="(codeTab === 'htmltemplate') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/custom-find/html.md"> </app-ie11-markdown>
           </div>
-          }
-          @if (codeTab === 'typescript-new') {
+          </div>
+          <div [style.display]="(codeTab === 'typescript-new') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/custom-find/ts-new.md"> </app-ie11-markdown>
           </div>
-          }
-          @if (codeTab === 'typescript-controller') {
+          </div>
+          <div [style.display]="(codeTab === 'typescript-controller') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/custom-find/ts-find-controller.md"> </app-ie11-markdown>
           </div>
-          }
-          @if (codeTab === 'typescript-legacy') {
+          </div>
+          <div [style.display]="(codeTab === 'typescript-legacy') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/custom-find/ts.md"> </app-ie11-markdown>
           </div>
-          }
+          </div>
         </div>
     </div>
   </div>

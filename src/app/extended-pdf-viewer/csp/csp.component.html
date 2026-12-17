@@ -40,7 +40,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (cspcomponentTab === 'activating') {
+          <div [style.display]="(cspcomponentTab === 'activating') ? 'contents' : 'none'">
           <div class="tab-content">
             <p>
               Start with the <strong>Minimal CSP</strong> tab: that policy is the
@@ -71,8 +71,8 @@
               strip nothing.
             </p>
           </div>
-          }
-          @if (cspcomponentTab === 'gettingstarted') {
+          </div>
+          <div [style.display]="(cspcomponentTab === 'gettingstarted') ? 'contents' : 'none'">
           <div class="tab-content">
             <p>
               Before it loads pdf.js, the viewer runs a small probe that decides whether
@@ -98,8 +98,8 @@
               <span>use inline scripts</span>
             </label>
           </div>
-          }
-          @if (cspcomponentTab === 'wasm') {
+          </div>
+          <div [style.display]="(cspcomponentTab === 'wasm') ? 'contents' : 'none'">
           <div class="tab-content">
 <p>
             pdf.js decodes JBIG2 / JPEG2000 images via small WebAssembly modules. A CSP that omits
@@ -141,7 +141,7 @@
           </p>
           }
           </div>
-          }
+          </div>
         </div>
     </div>
 <div class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-6 mt-1 flex-1 box-border max-w-[53%]">
@@ -149,7 +149,7 @@
           <!-- Tab buttons -->
           <div class="overflow-x-auto">
             <div class="flex space-x-2 w-max border-b border-gray-200 mb-2">
-            @if (cspcomponentTab === 'activating') {
+            <div [style.display]="(cspcomponentTab === 'activating') ? 'contents' : 'none'">
             <button
               class="px-3 py-1.5 text-xs font-medium border-b-2 focus:outline-none"
               [class.text-primary-600]="codeTab === 'minimalcsp'"
@@ -186,8 +186,8 @@
               (click)="codeTab = 'maints'">
               main.ts
             </button>
-            }
-            @if (cspcomponentTab !== 'activating') {
+            </div>
+            <div [style.display]="(cspcomponentTab !== 'activating') ? 'contents' : 'none'">
             <button
               class="px-3 py-1.5 text-xs font-medium border-b-2 focus:outline-none"
               [class.text-primary-600]="codeTab === 'htmltemplate'"
@@ -197,8 +197,8 @@
               (click)="codeTab = 'htmltemplate'">
               HTML template
             </button>
-            }
-            @if (cspcomponentTab === 'wasm') {
+            </div>
+            <div [style.display]="(cspcomponentTab === 'wasm') ? 'contents' : 'none'">
             <button
               class="px-3 py-1.5 text-xs font-medium border-b-2 focus:outline-none"
               [class.text-primary-600]="codeTab === 'tscode'"
@@ -208,32 +208,32 @@
               (click)="codeTab = 'tscode'">
               TypeScript
             </button>
-            }
+            </div>
           </div>
           </div>
 
           <!-- Tab content -->
-          @if (codeTab === 'minimalcsp' && cspcomponentTab === 'activating') {
+          <div [style.display]="(codeTab === 'minimalcsp' && cspcomponentTab === 'activating') ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/csp/minimal-csp.md"> </app-ie11-markdown>
           </div>
-          }
-          @if (codeTab === 'nonce' && cspcomponentTab === 'activating') {
+          </div>
+          <div [style.display]="(codeTab === 'nonce' && cspcomponentTab === 'activating') ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/csp/nonce-ts.md"> </app-ie11-markdown>
           </div>
-          }
-          @if (codeTab === 'indexhtml' && cspcomponentTab === 'activating') {
+          </div>
+          <div [style.display]="(codeTab === 'indexhtml' && cspcomponentTab === 'activating') ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/csp/index-html.md"> </app-ie11-markdown>
           </div>
-          }
-          @if (codeTab === 'maints' && cspcomponentTab === 'activating') {
+          </div>
+          <div [style.display]="(codeTab === 'maints' && cspcomponentTab === 'activating') ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/csp/main-ts.md"> </app-ie11-markdown>
           </div>
-          }
-          @if (codeTab === 'htmltemplate' && cspcomponentTab !== 'activating') {
+          </div>
+          <div [style.display]="(codeTab === 'htmltemplate' && cspcomponentTab !== 'activating') ? 'contents' : 'none'">
           <div class="tab-content">
 @if (useInlineScripts) {
           <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/csp/html.md"> </app-ie11-markdown>
@@ -242,12 +242,12 @@
           <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/csp/html2.md"> </app-ie11-markdown>
           }
           </div>
-          }
-          @if (codeTab === 'tscode' && cspcomponentTab === 'wasm') {
+          </div>
+          <div [style.display]="(codeTab === 'tscode' && cspcomponentTab === 'wasm') ? 'contents' : 'none'">
           <div class="tab-content">
           <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/csp/wasm.md"> </app-ie11-markdown>
           </div>
-          }
+          </div>
         </div>
     </div>
   </div>

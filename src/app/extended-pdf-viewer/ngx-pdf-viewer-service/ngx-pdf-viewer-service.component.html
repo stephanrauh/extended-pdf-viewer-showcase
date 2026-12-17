@@ -44,7 +44,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (ngxpdfviewerservicecomponentTab === 'overview') {
+          <div [style.display]="(ngxpdfviewerservicecomponentTab === 'overview') ? 'contents' : 'none'">
             <div class="tab-content">
               <h1>NgxExtendedPdfViewerService</h1>
               <h2>API Overview</h2>
@@ -99,18 +99,18 @@
                 rotation. When you also pass a <code>cropBox</code>, the crop follows the same rotation.
               </p>
             </div>
-          }
+          </div>
           <!--
-          @if (ngxpdfviewerservicecomponentTab === 'pageoperations') {
+          <div [style.display]="(ngxpdfviewerservicecomponentTab === 'pageoperations') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/ngx-pdf-viewer-service/page-operations.md"></app-ie11-markdown>
             </div>
-          }
-          @if (ngxpdfviewerservicecomponentTab === 'documentoperations') {
+          </div>
+          <div [style.display]="(ngxpdfviewerservicecomponentTab === 'documentoperations') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/ngx-pdf-viewer-service/document-operations.md"></app-ie11-markdown>
             </div>
-          }
+          </div>
           -->
         </div>
       </div>
@@ -135,11 +135,11 @@
             </div>
           </div>
 
-          @if (codeTab === 'examples') {
+          <div [style.display]="(codeTab === 'examples') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/ngx-pdf-viewer-service/examples.md"></app-ie11-markdown>
             </div>
-          }
+          </div>
         </div>
         -->
       </div>

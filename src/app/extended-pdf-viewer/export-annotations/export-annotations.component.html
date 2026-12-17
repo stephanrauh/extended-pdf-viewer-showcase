@@ -60,7 +60,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (exportannotationscomponentTab === 'livedemo') {
+          <div [style.display]="(exportannotationscomponentTab === 'livedemo') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>
                 You can export text, drawings, images, and highlights you've added to a PDF file. You can also add texts, highlights, and ink drawings programmatically.
@@ -101,8 +101,8 @@
                 Remove annotations with a customId
               </button>
             </div>
-          }
-          @if (exportannotationscomponentTab === 'forms') {
+          </div>
+          <div [style.display]="(exportannotationscomponentTab === 'forms') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>
                 Both forms and editor annotations are PDF annotation, so it might happen the APIs get in the way of each other. Until version 19.6.6, clicking
@@ -130,8 +130,8 @@
                 Remove drawings from page 1
               </button>
             </div>
-          }
-          @if (exportannotationscomponentTab === 'largefiles') {
+          </div>
+          <div [style.display]="(exportannotationscomponentTab === 'largefiles') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>
                 The PDF viewer renders pages lazily. If they aren't going to be used soon, the page is not rendered. If you've got a large file, a major part of
@@ -143,8 +143,8 @@
                 individually. The event handler should add the annotations that belong to this particular page, but not to other pages.
               </p>
             </div>
-          }
-          @if (exportannotationscomponentTab === 'idbehavior') {
+          </div>
+          <div [style.display]="(exportannotationscomponentTab === 'idbehavior') ? 'contents' : 'none'">
             <div class="tab-content">
               <h3 class="text-lg font-semibold mb-2">Understanding Annotation IDs</h3>
               <p class="mb-3">
@@ -230,8 +230,8 @@ await pdfService.addEditorAnnotation(stored);
                 </p>
               </div>
             </div>
-          }
-          @if (exportannotationscomponentTab === 'coordinates') {
+          </div>
+          <div [style.display]="(exportannotationscomponentTab === 'coordinates') ? 'contents' : 'none'">
             <div class="tab-content">
               <h3 class="text-lg font-semibold mb-2">Putting an annotation where you want it</h3>
               <p class="mb-3">
@@ -283,7 +283,7 @@ await pdfService.addEditorAnnotation(stored);
                 Build your own annotations to match. That takes a minute and it survives future updates of the library.
               </p>
             </div>
-          }
+          </div>
         </div>
       </div>
       <div class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-6 mt-1 flex-1 box-border max-w-[43%]">
@@ -366,37 +366,37 @@ await pdfService.addEditorAnnotation(stored);
           </div>
 
           <!-- Tab content -->
-          @if (codeTab === 'htmltemplate') {
+          <div [style.display]="(codeTab === 'htmltemplate') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/export-annotations/html.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (codeTab === 'tstext') {
+          </div>
+          <div [style.display]="(codeTab === 'tstext') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/export-annotations/ts - add text.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (codeTab === 'tshighlight') {
+          </div>
+          <div [style.display]="(codeTab === 'tshighlight') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/export-annotations/ts - add highlight.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (codeTab === 'tsdrawing') {
+          </div>
+          <div [style.display]="(codeTab === 'tsdrawing') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/export-annotations/ts - add drawing.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (codeTab === 'tsremovingeditors') {
+          </div>
+          <div [style.display]="(codeTab === 'tsremovingeditors') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/export-annotations/ts - removing.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (codeTab === 'tsexporting') {
+          </div>
+          <div [style.display]="(codeTab === 'tsexporting') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/export-annotations/ts - export.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (codeTab === 'livedemo') {
+          </div>
+          <div [style.display]="(codeTab === 'livedemo') ? 'contents' : 'none'">
             <div class="tab-content">
               <div class="mt-3">
                 @if (rawAnnotations) {
@@ -422,7 +422,7 @@ await pdfService.addEditorAnnotation(stored);
                 }
               </div>
             </div>
-          }
+          </div>
         </div>
     </div>
   }

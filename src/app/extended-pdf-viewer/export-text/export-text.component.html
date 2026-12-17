@@ -49,17 +49,17 @@
           </div>
 
           <!-- Tab content -->
-          @if (exporttextcomponentTab === 'htmltemplate') {
+          <div [style.display]="(exporttextcomponentTab === 'htmltemplate') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/export-text/html.md"> </app-ie11-markdown>
           </div>
-          }
-          @if (exporttextcomponentTab === 'typescript') {
+          </div>
+          <div [style.display]="(exporttextcomponentTab === 'typescript') ? 'contents' : 'none'">
           <div class="tab-content">
 <app-ie11-markdown src="/assets/extended-pdf-viewer/export-text/ts.md"> </app-ie11-markdown>
           </div>
-          }
-          @if (exporttextcomponentTab === 'extractedtext') {
+          </div>
+          <div [style.display]="(exporttextcomponentTab === 'extractedtext') ? 'contents' : 'none'">
           <div class="tab-content">
 @if (extractedText) {
               <div class="mt-3">
@@ -73,7 +73,7 @@
               </div>
             }
           </div>
-          }
+          </div>
         </div>
       </div>
     </div>

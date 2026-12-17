@@ -1,4 +1,5 @@
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, Input, OnDestroy, OnInit, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, Input, OnDestroy, OnInit, PLATFORM_ID, inject } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { Subscription, filter } from 'rxjs';
 
@@ -15,6 +16,7 @@ export class ExtendedPdfViewerMenuComponent implements AfterViewInit, OnDestroy 
   public router = inject(Router);
   private cd = inject(ChangeDetectorRef);
   private elementRef = inject(ElementRef);
+  private platformId = inject(PLATFORM_ID);
   private routerSubscription?: Subscription;
 
   @Input()
@@ -23,6 +25,9 @@ export class ExtendedPdfViewerMenuComponent implements AfterViewInit, OnDestroy 
   private drawerObserver?: MutationObserver;
 
   ngAfterViewInit(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return; // prerendering: nothing to scroll or to observe
+    }
     // Scroll to active item on initial load
     setTimeout(() => this.scrollToActiveItem(), 100);
 

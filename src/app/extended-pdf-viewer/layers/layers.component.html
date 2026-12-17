@@ -42,7 +42,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (layerscomponentTab === 'ui') {
+          <div [style.display]="(layerscomponentTab === 'ui') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>
                 ngx-extended-pdf-viewer supports layered PDF files. You can hide and show each layer in the new "layers" tab of the sidebar. This also works for
@@ -50,8 +50,8 @@
               </p>
               <p>Just in case you don't speak French: the word "calque" in the list of layers simply means "layer".</p>
             </div>
-          }
-          @if (layerscomponentTab === 'api') {
+          </div>
+          <div [style.display]="(layerscomponentTab === 'api') ? 'contents' : 'none'">
             <div class="tab-content">
               <code>ngxExtendedPdfViewerService</code> offers two methods allowing you to control the layers programmatically:
               <ul>
@@ -70,8 +70,8 @@
                 two-way binding. Try it: toggle a layer in the sidebar and watch the buttons of the live demo.
               </p>
             </div>
-          }
-          @if (layerscomponentTab === 'demo') {
+          </div>
+          <div [style.display]="(layerscomponentTab === 'demo') ? 'contents' : 'none'">
             <div class="tab-content">
               <p><b>Live demo:</b></p>
               @for (layer of layers; track layer) {
@@ -95,7 +95,7 @@
                 </span>
               }
             </div>
-          }
+          </div>
         </div>
       </div>
       <div
@@ -139,21 +139,21 @@
           </div>
 
           <!-- Tab content -->
-          @if (codeTab === 'htmltemplate') {
+          <div [style.display]="(codeTab === 'htmltemplate') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/layers/html.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (codeTab === 'apitypescript') {
+          </div>
+          <div [style.display]="(codeTab === 'apitypescript') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/layers/ts-api.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (codeTab === 'apihtml') {
+          </div>
+          <div [style.display]="(codeTab === 'apihtml') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/layers/html-api.md"> </app-ie11-markdown>
             </div>
-          }
+          </div>
         </div>
       </div>
     </div>

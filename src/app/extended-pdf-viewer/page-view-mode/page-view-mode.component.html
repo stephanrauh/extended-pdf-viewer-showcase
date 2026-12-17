@@ -22,7 +22,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (pageviewmodecomponentTab === 'gettingstarted') {
+          <div [style.display]="(pageviewmodecomponentTab === 'gettingstarted') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>
                 The PDF viewer supports the single-page mode. In this mode, you can't scroll from page to page. Instead, you can only navigate to a new page by
@@ -47,7 +47,7 @@
                 <span>show borders around the pages</span>
               </label>
             </div>
-          }
+          </div>
         </div>
       </div>
       <div
@@ -82,16 +82,16 @@
         </div>
 
         <!-- Tab content -->
-        @if (codetab === 'htmltemplate') {
+        <div [style.display]="(codetab === 'htmltemplate') ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/page-view-mode/html.md"> </app-ie11-markdown>
           </div>
-        }
-        @if (codetab === 'typescript') {
+        </div>
+        <div [style.display]="(codetab === 'typescript') ? 'contents' : 'none'">
           <div class="tab-content">
             <app-ie11-markdown ngPreserveWhitespaces src="/assets/extended-pdf-viewer/page-view-mode/ts.md"> </app-ie11-markdown>
           </div>
-        }
+        </div>
       </div>
     </div>
   }

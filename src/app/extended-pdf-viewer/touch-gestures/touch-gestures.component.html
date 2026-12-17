@@ -22,7 +22,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (touchgesturescomponentTab === 'doubleclick') {
+          <div [style.display]="(touchgesturescomponentTab === 'doubleclick') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>
                 The double-tap (or double-click) gesture enlarges the PDF file. By default, the target zoom is "page-width". You can define a different target
@@ -41,7 +41,7 @@
                 </li>
               </ul>
             </div>
-          }
+          </div>
         </div>
       </div>
       <div class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-6 mt-1 flex-1 box-border max-w-[48%]">
@@ -73,16 +73,16 @@
           </div>
 
           <!-- Tab content -->
-          @if (codetab === 'htmltemplate') {
+          <div [style.display]="(codetab === 'htmltemplate') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/touch-gestures/html.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (codetab === 'typescript') {
+          </div>
+          <div [style.display]="(codetab === 'typescript') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/touch-gestures/ts.md"> </app-ie11-markdown>
             </div>
-          }
+          </div>
         </div>
       </div>
     </div>

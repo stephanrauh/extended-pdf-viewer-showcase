@@ -1,3 +1,4 @@
+import type { Locator } from '@playwright/test';
 import { test, expect } from '../fixtures';
 import { PdfViewerPage } from '../poms/pdf-viewer.page';
 
@@ -28,7 +29,7 @@ test.describe('T13 — /responsive-design', () => {
     // following-sibling. selectOption matches the rendered option text
     // produced by withExplanation().
     const findDropdown = page
-      .locator('label', { hasText: 'showFindButton' })
+      .locator('label:visible', { hasText: 'showFindButton' })
       .locator('xpath=following-sibling::select[1]');
 
     await findDropdown.selectOption({ label: 'false (hidden)' });
@@ -71,6 +72,71 @@ test.describe('T13 — /responsive-design', () => {
     await xxlInput.blur();
 
     await expect(sidebarBtn).toBeHidden({ timeout: 5_000 });
+  });
+
+  test('the "Currently active breakpoints" list matches the buttons the toolbar shows', async ({
+    page,
+  }) => {
+    const viewer = new PdfViewerPage(page);
+    await viewer.goto('/extended-pdf-viewer/responsive-design');
+    await viewer.waitForFirstPageRender();
+    await page
+      .getByRole('button', { name: 'custom breakpoints demo', exact: true })
+      .click();
+
+    const list = page
+      .locator('p:visible', { hasText: 'Currently active breakpoints' })
+      .first();
+    const activeBreakpoints = async (): Promise<string[]> => {
+      const text = (await list.innerText()).replace(/^.*Currently active breakpoints:/s, '').trim();
+      return text === 'none' ? [] : text.split(/\s+/);
+    };
+
+    // The library hides a breakpoint's buttons while the toolbar is no wider
+    // than the breakpoint, so a breakpoint is "active" exactly when its
+    // buttons are visible. The default toolbar has buttons gated by these
+    // classes. (The list once went stale because the library's CSS is scoped to
+    // the viewer, so the demo can't use the CSS classes itself.)
+    const buttonOf = {
+      xs: page.locator('#toolbarViewer .hiddenTinyView').first(),
+      sm: page.locator('#toolbarViewer .hiddenSmallView').first(),
+      lg: page.locator('#toolbarViewer .hiddenLargeView').first(),
+    };
+
+    // The breakpoint CSS switches `display`. isVisible() would also look at the
+    // element's size, which depends on the toolbar layout, not on the breakpoints.
+    const isShownByBreakpoints = (button: Locator) =>
+      button.evaluate((el) => getComputedStyle(el).display !== 'none');
+
+    const widths = [1400, 1100, 950, 850, 700];
+    const seen = new Set<string>();
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const [name, button] of Object.entries(buttonOf)) {
+        // expect.poll: the list and the toolbar update after the resize event
+        await expect
+          .poll(
+            async () => (await activeBreakpoints()).includes(name) === (await isShownByBreakpoints(button)),
+            { message: `"${name}": list and toolbar agree at ${width}px` },
+          )
+          .toBe(true);
+      }
+      seen.add((await activeBreakpoints()).join(' '));
+    }
+    // the widths must actually make a difference, or the test proves nothing
+    expect(seen.size).toBeGreaterThan(2);
+
+    // Changing a breakpoint updates the list, too. At 850px the viewer is
+    // wider than xs but narrower than the default sm.
+    await page.setViewportSize({ width: 850, height: 900 });
+    await expect.poll(activeBreakpoints).not.toContain('sm');
+    const smInput = page
+      .locator('label', { hasText: /^sm$/ })
+      .locator('xpath=following-sibling::input[1]');
+    await smInput.fill('400');
+    await smInput.blur();
+    await expect.poll(activeBreakpoints).toContain('sm');
+    expect(await isShownByBreakpoints(buttonOf.sm)).toBe(true);
   });
 });
 

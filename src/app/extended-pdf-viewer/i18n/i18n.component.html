@@ -42,7 +42,7 @@
           </div>
 
           <!-- Tab content -->
-          @if (i18ncomponentTab === 'usingaspecificlanguage') {
+          <div [style.display]="(i18ncomponentTab === 'usingaspecificlanguage') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>
                 ngx-extended-pdf-viewer ships with translations for more than 100 languages and dialects. When you copy the
@@ -71,8 +71,8 @@
                 you're switching from one language to another.
               </p>
             </div>
-          }
-          @if (i18ncomponentTab === 'customtranslations') {
+          </div>
+          <div [style.display]="(i18ncomponentTab === 'customtranslations') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>
                 The french translation of this demo has a twist. It shows a custom translation. The zoom factor - by default displayed as "100%" - is displayed
@@ -88,8 +88,8 @@
                 please check the new changes with each major version of pdf.js.
               </p>
             </div>
-          }
-          @if (i18ncomponentTab === 'readingdirection') {
+          </div>
+          <div [style.display]="(i18ncomponentTab === 'readingdirection') ? 'contents' : 'none'">
             <div class="tab-content">
               <p>
                 The <code>[readingDirection]</code> attribute controls the reading direction independently from the UI language.
@@ -134,7 +134,7 @@
                 Use the left/right arrow keys to verify that navigation direction is also reversed.
               </p>
             </div>
-          }
+          </div>
         </div>
       </div>
       <div class="bg-white border border-gray-300 rounded-lg shadow-mat-8 p-6 mt-1 use-available-height flex-1 box-border max-w-[38%]">
@@ -186,26 +186,26 @@
           </div>
 
           <!-- Tab content -->
-          @if (codeTab === 'htmltemplate') {
+          <div [style.display]="(codeTab === 'htmltemplate') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/i18n/html.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (codeTab === 'typescript') {
+          </div>
+          <div [style.display]="(codeTab === 'typescript') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/i18n/ts.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (codeTab === 'angularjson') {
+          </div>
+          <div [style.display]="(codeTab === 'angularjson') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/i18n/angular.json.md"> </app-ie11-markdown>
             </div>
-          }
-          @if (codeTab === 'assetsi18nfrviewerftl') {
+          </div>
+          <div [style.display]="(codeTab === 'assetsi18nfrviewerftl') ? 'contents' : 'none'">
             <div class="tab-content">
               <app-ie11-markdown src="/assets/extended-pdf-viewer/i18n/viewer.ftl.md"> </app-ie11-markdown>
             </div>
-          }
+          </div>
         </div>
       </div>
     </div>

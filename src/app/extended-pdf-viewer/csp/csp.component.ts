@@ -71,7 +71,8 @@ export class CSPComponent implements OnInit, OnDestroy {
     }
   }
 
-  private static readonly VARIANT_TO_TAB: Record<string, 'activating' | 'gettingstarted' | 'wasm'> = {
+  // app.routes.server.ts prerenders one page per variant.
+  public static readonly VARIANT_TO_TAB: Record<string, 'activating' | 'gettingstarted' | 'wasm'> = {
     'webassembly': 'wasm',
     'inline-scripts': 'gettingstarted',
     'activating-csp': 'activating',
