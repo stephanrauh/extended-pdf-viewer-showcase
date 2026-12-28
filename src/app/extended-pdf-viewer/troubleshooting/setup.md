@@ -67,6 +67,8 @@ Since version 30, the viewer no longer writes to your `<html>` tag. If you style
 
 The viewer runs with a strict CSP. `[useInlineScripts]="false"` isn't required, but it avoids a CSP violation report. The <a href="/extended-pdf-viewer/csp">CSP demo</a> describes a minimal policy and what happens if you omit `'wasm-unsafe-eval'`.
 
+If your policy has an `img-src` directive, add `blob:` to it, for example `img-src 'self' data: blob:`. Printing hands every page to the browser as a Blob. Without `blob:`, the console shows "Refused to load the image 'blob:https://...' because it violates the following Content Security Policy directive: "img-src 'self' data:"". Since version 26.0.0-rc.13, pdf.js then falls back to data URLs, so printing still works if `img-src` allows `data:`, but it uses noticeably more memory. If `img-src` allows neither `blob:` nor `data:`, printing fails.
+
 ## Loading PDF files from another server or behind a login
 
 - If the PDF file is on another server, that server must send CORS headers. See <a href="/extended-pdf-viewer/range-requests">range requests</a>.
