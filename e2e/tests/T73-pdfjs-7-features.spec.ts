@@ -11,6 +11,9 @@ test.skip(!usingBleedingEdge, 'tests features of pdf.js 7.0, which only the blee
  *   pdf.js only turns it on with split and merge, so the tests set [enableSplitMerge].
  *   The rectangle's styles live in the library's views_manager.scss, a copy of
  *   pdf.js's views_manager.css: without them, it would be an invisible, unpositioned div.
+ * - Shift+click and Shift+Space select a range of pages in the thumbnail view (mozilla/pdf.js
+ *   PR 22773). The range starts at the current page or at the last thumbnail used, so the
+ *   library's own click and arrow key handlers must not navigate first.
  * - The text layer is rebuilt: generated fonts carry the PDF's own glyph widths, the
  *   spans are laid out in page units, and the whole layer is zoomed with CSS `zoom`.
  *   The library's CSS for the 7.0 text layer must keep it exactly on the page, also in browsers
@@ -154,6 +157,73 @@ test.describe('T73 — selecting pages with a rectangle in the thumbnail view', 
 
     await expect(page.locator('.selectionRectangle')).toHaveCount(0);
     await page.mouse.up();
+  });
+});
+
+test.describe('T73 — selecting a range of pages with Shift in the thumbnail view', () => {
+  const thumbnail = (page: Page, pageNumber: number) => page.locator('#thumbnailsView .thumbnail').nth(pageNumber - 1);
+  const image = (page: Page, pageNumber: number) => thumbnail(page, pageNumber).locator('.thumbnailImageContainer');
+  const checkbox = (page: Page, pageNumber: number) => thumbnail(page, pageNumber).locator('input[type=checkbox]');
+  const currentPage = (page: Page) => page.evaluate(() => (window as any).__ngxApp.page as number);
+
+  const selectedPages = (page: Page) =>
+    page.evaluate(() =>
+      [...document.querySelectorAll('#thumbnailsView .thumbnail')].flatMap((element, i) =>
+        (element.querySelector('input[type=checkbox]') as HTMLInputElement | null)?.checked ? [i + 1] : [],
+      ),
+    );
+
+  async function openThumbnails(page: Page, splitMerge = true): Promise<void> {
+    await open(page, `src=${FLYER}&sidebarVisible=true&enablePageReordering=true&enableSplitMerge=${splitMerge}`);
+    await thumbnail(page, 5).waitFor();
+  }
+
+  test('Shift+click on a thumbnail selects from the current page, and does not navigate', async ({ page }) => {
+    await openThumbnails(page);
+    await image(page, 4).click({ modifiers: ['Shift'] });
+
+    await expect.poll(() => selectedPages(page)).toEqual([1, 2, 3, 4]);
+    expect(await currentPage(page)).toBe(1);
+  });
+
+  test('a click navigates, and the next Shift+click starts there', async ({ page }) => {
+    await openThumbnails(page);
+    await image(page, 2).click();
+    await expect.poll(() => currentPage(page)).toBe(2);
+    expect(await selectedPages(page)).toEqual([]);
+
+    await image(page, 4).click({ modifiers: ['Shift'] });
+    await expect.poll(() => selectedPages(page)).toEqual([2, 3, 4]);
+  });
+
+  test('Shift+click on a checkbox selects from the last checkbox, and Shift+click on a selected page deselects', async ({ page }) => {
+    await openThumbnails(page);
+    await checkbox(page, 2).click();
+    await checkbox(page, 5).click({ modifiers: ['Shift'] });
+    await expect.poll(() => selectedPages(page)).toEqual([2, 3, 4, 5]);
+
+    await checkbox(page, 4).click({ modifiers: ['Shift'] });
+    await expect.poll(() => selectedPages(page)).toEqual([2, 3]);
+  });
+
+  test('Shift+arrow keys and Shift+Space select a range with the keyboard', async ({ page }) => {
+    await openThumbnails(page);
+    await image(page, 1).focus();
+    await page.keyboard.press('Shift+ArrowRight');
+    await page.keyboard.press('Shift+ArrowDown');
+    // how far ArrowDown goes depends on the number of columns
+    const focused = await page.evaluate(() => Number(document.activeElement!.getAttribute('page-number')));
+    expect(focused).toBeGreaterThan(2);
+    expect(await currentPage(page)).toBe(1);
+    await page.keyboard.press('Shift+Space');
+
+    await expect.poll(() => selectedPages(page)).toEqual(Array.from({ length: focused }, (_, i) => i + 1));
+  });
+
+  test('without [enableSplitMerge], Shift+click navigates like a click', async ({ page }) => {
+    await openThumbnails(page, false);
+    await image(page, 3).click({ modifiers: ['Shift'] });
+    await expect.poll(() => currentPage(page)).toBe(3);
   });
 });
 
